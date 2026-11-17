@@ -11,7 +11,7 @@ Surgical, Breast and Head & Neck Oncologist at Iswarya Hospital, Tharamani, Chen
 - **Tailwind CSS v4** via `@tailwindcss/postcss`
 - **pnpm** (see `pnpm-workspace.yaml` — `package-lock.json` is not the source of truth)
 - **sharp + tsx** for asset/audit scripts in `scripts/`
-- Forms submit through [Web3Forms](https://web3forms.com)
+- The appointment form opens WhatsApp (`wa.me`) with a prefilled message; nothing is emailed or stored
 
 ## Getting started
 
@@ -28,7 +28,6 @@ Copy `.env.example` — all vars are optional for local dev:
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_WEB3FORMS_KEY` | Enables the appointment form; without it the form shows a call/WhatsApp fallback |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL override; defaults to `https://drvaradharajan.com` |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | Indexing is **on by default** (site is live). Set to `false` on staging/preview deploys to emit `noindex` + `robots.txt` disallow |
 

@@ -37,6 +37,8 @@ export interface GAEventParams {
  social_platform?: string;
  form_name?: string;
  form_location?: string;
+ form_type?: string;
+ placement?: string;
  error_type?: string;
 }
 

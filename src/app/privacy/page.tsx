@@ -36,7 +36,7 @@ const sections: { heading: string; body: string[] }[] = [
  {
   heading: 'How the form is delivered',
   body: [
-   'Form submissions are delivered to us by email through Web3Forms, a form-relay service that processes the submission only to send it to our inbox. Web3Forms acts as a processor for this delivery step.',
+   'Appointment requests are sent by you through WhatsApp (operated by WhatsApp LLC, part of Meta) to the practice\'s WhatsApp number. The website itself does not store or email them.',
    'Video consultations and messaging take place on WhatsApp, which operates under WhatsApp\'s own privacy policy and encryption terms.',
   ],
  },
