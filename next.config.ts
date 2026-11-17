@@ -15,8 +15,8 @@ const securityHeaders = [
       "img-src 'self' data: https:",
       "font-src 'self'",
       "frame-src https://maps.google.com https://www.google.com https://www.youtube.com https://www.youtube-nocookie.com",
-      "connect-src 'self' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-      "form-action 'self' https://api.web3forms.com",
+      "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+      "form-action 'self'",
     ].join("; "),
   },
 ];

@@ -1,13 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { GA_EVENTS, trackEvent } from '@/lib/analytics';
+import {
+ BOOKING_WHATSAPP_GENERIC_URL,
+ bookingWhatsappUrl,
+ validateBooking,
+ type BookingError,
+} from '@/lib/booking';
 import { MapPin, Clock, Mail, Phone, CheckCircle2, MessageCircle } from 'lucide-react';
-
-const WEB3FORMS_ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
 
 export default function Location() {
  const [formData, setFormData] = useState({
@@ -19,7 +23,11 @@ export default function Location() {
   botcheck: '',
   consent: false,
  });
- const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+ const [errors, setErrors] = useState<BookingError[]>([]);
+ const [sent, setSent] = useState(false);
+ const [sentUrl, setSentUrl] = useState('');
+ const errorSummaryRef = useRef<HTMLDivElement>(null);
+ const sentHeadingRef = useRef<HTMLHeadingElement>(null);
 
  useEffect(() => {
   const setMode = (mode: string) => setFormData((d) => ({ ...d, mode }));
@@ -31,49 +39,44 @@ export default function Location() {
   return () => window.removeEventListener('consult-mode', onEvent);
  }, []);
 
- const handleSubmit = async (e: React.FormEvent) => {
+ useEffect(() => {
+  if (errors.length > 0) errorSummaryRef.current?.focus();
+ }, [errors]);
+
+ useEffect(() => {
+  if (sent) sentHeadingRef.current?.focus();
+ }, [sent]);
+
+ const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
   e.preventDefault();
-  setStatus('sending');
-  try {
-   const res = await fetch('https://api.web3forms.com/submit', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-     access_key: WEB3FORMS_ACCESS_KEY,
-     subject: `New ${formData.mode === 'video' ? 'Video' : 'In-Person'} Consultation Request: ${formData.name}`,
-     from_name: 'Dr. Varadharajan Website',
-     name: formData.name,
-     phone: formData.phone,
-     email: formData.email,
-     consultation_mode: formData.mode === 'video' ? 'Video Consultation' : 'In-Person Consultation',
-     message: formData.message,
-     botcheck: formData.botcheck,
-    }),
-   });
-   const data = await res.json();
-   if (data.success) {
-    setStatus('sent');
-    trackEvent(GA_EVENTS.generateLead, {
-     form_name: 'appointment_form',
-     form_location: 'form',
-     page_path: window.location.pathname,
-    });
-   } else {
-    setStatus('error');
-    trackEvent(GA_EVENTS.formSubmitError, {
-     form_name: 'appointment_form',
-     error_type: 'server',
-     page_path: window.location.pathname,
-    });
-   }
-  } catch {
-   setStatus('error');
-   trackEvent(GA_EVENTS.formSubmitError, {
-    form_name: 'appointment_form',
-    error_type: 'network',
-    page_path: window.location.pathname,
-   });
+  const fd = new FormData(e.currentTarget);
+  if (String(fd.get('botcheck') ?? '').trim()) return; // honeypot: ignore silently
+  const values = {
+   mode: formData.mode,
+   name: String(fd.get('name') ?? ''),
+   phone: String(fd.get('phone') ?? ''),
+   email: String(fd.get('email') ?? ''),
+   message: String(fd.get('message') ?? ''),
+   consent: fd.get('consent') === 'on',
+  };
+  const errs = validateBooking(values);
+  if (errs.length > 0) {
+   setErrors(errs);
+   return;
   }
+  setErrors([]);
+  const url = bookingWhatsappUrl(values);
+  // Open synchronously inside the gesture so popup blockers allow it.
+  if (window.matchMedia('(pointer: coarse)').matches) {
+   window.location.href = url;
+  } else {
+   const w = window.open(url, '_blank', 'noopener,noreferrer');
+   if (!w) window.location.href = url;
+  }
+  trackEvent(GA_EVENTS.whatsappClick, { placement: 'booking_form' });
+  trackEvent(GA_EVENTS.generateLead, { form_type: 'booking_whatsapp' });
+  setSentUrl(url);
+  setSent(true);
  };
 
  return (
@@ -245,307 +248,325 @@ export default function Location() {
       }}
       data-ga-cta-location="form"
      >
-      {!WEB3FORMS_ACCESS_KEY ? (
-       <div className="text-center py-8" role="status">
-        <h3
-         className="text-xl font-bold mb-3"
-         style={{ color: 'var(--color-primary-dark)' }}
-        >
-         Book an Appointment
-        </h3>
-        <p className="text-sm mb-6" style={{ color: 'var(--color-text-muted)' }}>
-         Online booking is temporarily unavailable. Please call{' '}
-         {siteConfig.displayPhone} or message us on WhatsApp.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-         <a
-          href={`tel:${siteConfig.phone}`}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-white"
-          style={{
-           backgroundColor: 'var(--color-primary)',
-           borderRadius: 'var(--radius-button)',
-          }}
-         >
-          <Phone size={18} />
-          Call {siteConfig.displayPhone}
-         </a>
-         <a
-          href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book an appointment.')}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-white"
-          style={{
-           backgroundColor: '#25D366',
-           borderRadius: 'var(--radius-button)',
-          }}
-         >
-          <MessageCircle size={18} />
-          WhatsApp Us
-         </a>
-        </div>
-       </div>
-      ) : status === 'sent' ? (
-       <div className="text-center py-8" aria-live="polite">
-        <CheckCircle2
-         size={48}
-         className="mx-auto mb-4"
-         style={{ color: 'var(--color-primary)' }}
-        />
-        <h3
-         className="text-xl font-bold mb-3"
-         style={{ color: 'var(--color-primary-dark)' }}
-        >
-         Thank you, {formData.name}
-        </h3>
-        <p className="text-sm mb-2" style={{ color: 'var(--color-text-muted)' }}>
-         Your request for a{' '}
-         <strong>
-          {formData.mode === 'video' ? 'video' : 'in-person'} consultation
-         </strong>{' '}
-         has been received.
-        </p>
-        <p className="text-sm mb-6" style={{ color: 'var(--color-text-muted)' }}>
-         Dr. Varadharajan&apos;s team will contact you shortly to confirm your
-         appointment.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
-         <a
-          href={`tel:${siteConfig.phone}`}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-white"
-          style={{
-           backgroundColor: 'var(--color-primary)',
-           borderRadius: 'var(--radius-button)',
-          }}
-         >
-          <Phone size={18} />
-          Call {siteConfig.displayPhone}
-         </a>
-         <a
-          href={`https://wa.me/${siteConfig.whatsapp}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-white"
-          style={{
-           backgroundColor: '#25D366',
-           borderRadius: 'var(--radius-button)',
-          }}
-         >
-          <MessageCircle size={18} />
-          WhatsApp Us
-         </a>
-        </div>
-       </div>
-      ) : (
-       <>
-        <h3
-         className="text-xl font-bold mb-6"
-         style={{ color: 'var(--color-primary-dark)' }}
-        >
-         Book an Appointment
-        </h3>
+      <h3
+       className="text-xl font-bold mb-6"
+       style={{ color: 'var(--color-primary-dark)' }}
+      >
+       Book an Appointment
+      </h3>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-         <div>
-          <label
-           className="block text-sm font-medium mb-2"
-           style={{ color: 'var(--color-primary-dark)' }}
-          >
-           Consultation Type
-          </label>
-          <div className="grid grid-cols-2 gap-3">
-           {[
-            { value: 'in-person', label: 'In-Person Visit' },
-            { value: 'video', label: 'Video Consultation' },
-           ].map((opt) => (
-            <button
-             key={opt.value}
-             type="button"
-             onClick={() => setFormData({ ...formData, mode: opt.value })}
-             className="px-4 py-3 rounded-lg border-2 font-medium text-sm transition-colors"
-             style={{
-              borderColor:
-               formData.mode === opt.value
-                ? 'var(--color-primary)'
-                : 'rgba(0,0,0,0.1)',
-              backgroundColor:
-               formData.mode === opt.value
-                ? 'var(--color-primary)'
-                : '#ffffff',
-              color:
-               formData.mode === opt.value
-                ? '#ffffff'
-                : 'var(--color-primary-dark)',
-              borderRadius: 'var(--radius-button)',
-             }}
-            >
-             {opt.label}
-            </button>
-           ))}
-          </div>
-          {formData.mode === 'video' && (
-           <p
-            className="text-xs mt-2"
-            style={{ color: 'var(--color-text-muted)' }}
+      {errors.length > 0 && (
+       <div
+        ref={errorSummaryRef}
+        tabIndex={-1}
+        role="alert"
+        className="mb-4 p-4 outline-none"
+        style={{
+         border: '1px solid rgba(185, 28, 28, 0.3)',
+         borderRadius: 'var(--radius-button)',
+        }}
+       >
+        <p className="text-sm font-medium mb-2" style={{ color: '#b91c1c' }}>
+         Please check the following:
+        </p>
+        <ul className="list-disc pl-5 space-y-1">
+         {errors.map((err) => (
+          <li key={err.fieldId}>
+           <a
+            href={`#${err.fieldId}`}
+            onClick={(ev) => {
+             ev.preventDefault();
+             document.getElementById(err.fieldId)?.focus();
+            }}
+            className="text-sm underline underline-offset-2"
+            style={{ color: '#b91c1c' }}
            >
-            Video consultations take place on WhatsApp. We will message you on
-            your number to arrange a time.
-           </p>
-          )}
-         </div>
+            {err.message}
+           </a>
+          </li>
+         ))}
+        </ul>
+       </div>
+      )}
 
-         <div>
-          <label
-           htmlFor="appt-name"
-           className="block text-sm font-medium mb-2"
-           style={{ color: 'var(--color-primary-dark)' }}
-          >
-           Name
-          </label>
-          <input
-           id="appt-name"
-           name="name"
-           type="text"
-           autoComplete="name"
-           value={formData.name}
-           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-           required
-           className="w-full px-4 py-3 rounded-lg border-2 focus:outline-none"
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+       <div>
+        <label
+         className="block text-sm font-medium mb-2"
+         style={{ color: 'var(--color-primary-dark)' }}
+        >
+         Consultation Type
+        </label>
+        <div className="grid grid-cols-2 gap-3">
+         {[
+          { value: 'in-person', label: 'In-Person Visit' },
+          { value: 'video', label: 'Video Consultation' },
+         ].map((opt) => (
+          <button
+           key={opt.value}
+           type="button"
+           onClick={() => setFormData({ ...formData, mode: opt.value })}
+           className="px-4 py-3 rounded-lg border-2 font-medium text-sm transition-colors"
            style={{
-            borderColor: 'rgba(0,0,0,0.1)',
+            borderColor:
+             formData.mode === opt.value
+              ? 'var(--color-primary)'
+              : 'rgba(0,0,0,0.1)',
+            backgroundColor:
+             formData.mode === opt.value
+              ? 'var(--color-primary)'
+              : '#ffffff',
+            color:
+             formData.mode === opt.value
+              ? '#ffffff'
+              : 'var(--color-primary-dark)',
             borderRadius: 'var(--radius-button)',
            }}
-          />
-         </div>
-
-         <div>
-          <label
-           htmlFor="appt-phone"
-           className="block text-sm font-medium mb-2"
-           style={{ color: 'var(--color-primary-dark)' }}
           >
-           Phone
-          </label>
-          <input
-           id="appt-phone"
-           name="phone"
-           type="tel"
-           inputMode="tel"
-           autoComplete="tel"
-           value={formData.phone}
-           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-           required
-           className="w-full px-4 py-3 rounded-lg border-2 focus:outline-none"
-           style={{
-            borderColor: 'rgba(0,0,0,0.1)',
-            borderRadius: 'var(--radius-button)',
-           }}
-          />
-         </div>
-
-         <div>
-          <label
-           htmlFor="appt-email"
-           className="block text-sm font-medium mb-2"
-           style={{ color: 'var(--color-primary-dark)' }}
-          >
-           Email <span style={{ color: 'var(--color-text-muted)' }}>(optional)</span>
-          </label>
-          <input
-           id="appt-email"
-           name="email"
-           type="email"
-           autoComplete="email"
-           value={formData.email}
-           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-           className="w-full px-4 py-3 rounded-lg border-2 focus:outline-none"
-           style={{
-            borderColor: 'rgba(0,0,0,0.1)',
-            borderRadius: 'var(--radius-button)',
-           }}
-          />
-         </div>
-
-         <div>
-          <label
-           htmlFor="appt-message"
-           className="block text-sm font-medium mb-2"
-           style={{ color: 'var(--color-primary-dark)' }}
-          >
-           Message
-          </label>
-          <textarea
-           id="appt-message"
-           name="message"
-           value={formData.message}
-           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-           rows={4}
-           className="w-full px-4 py-3 rounded-lg border-2 focus:outline-none resize-none"
-           style={{
-            borderColor: 'rgba(0,0,0,0.1)',
-            borderRadius: 'var(--radius-button)',
-           }}
-          />
-         </div>
-
-         <input
-          type="text"
-          name="botcheck"
-          value={formData.botcheck}
-          onChange={(e) => setFormData({ ...formData, botcheck: e.target.value })}
-          className="hidden"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-         />
-
-         <p className="text-xs" style={{ color: 'var(--color-text-muted)' }}>
-          We use your name, phone and message only to arrange this
-          consultation. They are not used for marketing and are deleted on
-          request. See our Privacy Policy.
+           {opt.label}
+          </button>
+         ))}
+        </div>
+        {formData.mode === 'video' && (
+         <p
+          className="text-xs mt-2"
+          style={{ color: 'var(--color-text-muted)' }}
+         >
+          Video consultations take place on WhatsApp. We will message you on
+          your number to arrange a time.
          </p>
+        )}
+       </div>
 
-         <div className="flex items-start gap-3">
-          <input
-           id="appt-consent"
-           type="checkbox"
-           required
-           checked={formData.consent}
-           onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-           className="mt-1"
-          />
-          <label
-           htmlFor="appt-consent"
-           className="text-sm"
+       <div>
+        <label
+         htmlFor="appt-name"
+         className="block text-sm font-medium mb-2"
+         style={{ color: 'var(--color-primary-dark)' }}
+        >
+         Name
+        </label>
+        <input
+         id="appt-name"
+         name="name"
+         type="text"
+         autoComplete="name"
+         value={formData.name}
+         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+         required
+         className="w-full px-4 py-3 rounded-lg border-2 focus:outline-none"
+         style={{
+          borderColor: 'rgba(0,0,0,0.1)',
+          borderRadius: 'var(--radius-button)',
+         }}
+        />
+       </div>
+
+       <div>
+        <label
+         htmlFor="appt-phone"
+         className="block text-sm font-medium mb-2"
+         style={{ color: 'var(--color-primary-dark)' }}
+        >
+         Phone
+        </label>
+        <input
+         id="appt-phone"
+         name="phone"
+         type="tel"
+         inputMode="tel"
+         autoComplete="tel"
+         value={formData.phone}
+         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+         required
+         className="w-full px-4 py-3 rounded-lg border-2 focus:outline-none"
+         style={{
+          borderColor: 'rgba(0,0,0,0.1)',
+          borderRadius: 'var(--radius-button)',
+         }}
+        />
+       </div>
+
+       <div>
+        <label
+         htmlFor="appt-email"
+         className="block text-sm font-medium mb-2"
+         style={{ color: 'var(--color-primary-dark)' }}
+        >
+         Email <span style={{ color: 'var(--color-text-muted)' }}>(optional)</span>
+        </label>
+        <input
+         id="appt-email"
+         name="email"
+         type="email"
+         autoComplete="email"
+         value={formData.email}
+         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+         className="w-full px-4 py-3 rounded-lg border-2 focus:outline-none"
+         style={{
+          borderColor: 'rgba(0,0,0,0.1)',
+          borderRadius: 'var(--radius-button)',
+         }}
+        />
+       </div>
+
+       <div>
+        <label
+         htmlFor="appt-message"
+         className="block text-sm font-medium mb-2"
+         style={{ color: 'var(--color-text-muted)' }}
+        >
+         Message
+        </label>
+        <textarea
+         id="appt-message"
+         name="message"
+         value={formData.message}
+         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+         rows={4}
+         className="w-full px-4 py-3 rounded-lg border-2 focus:outline-none resize-none"
+         style={{
+          borderColor: 'rgba(0,0,0,0.1)',
+          borderRadius: 'var(--radius-button)',
+         }}
+        />
+       </div>
+
+       <input
+        type="text"
+        name="botcheck"
+        value={formData.botcheck}
+        onChange={(e) => setFormData({ ...formData, botcheck: e.target.value })}
+        className="hidden"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+       />
+
+       <p className="text-xs" style={{ color: 'var(--color-text-muted)' }}>
+        We use your name, phone and message only to arrange this
+        consultation. They are not used for marketing and are deleted on
+        request. See our Privacy Policy.
+       </p>
+
+       <div className="flex items-start gap-3">
+        <input
+         id="appt-consent"
+         name="consent"
+         type="checkbox"
+         required
+         checked={formData.consent}
+         onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+         className="mt-1"
+        />
+        <label
+         htmlFor="appt-consent"
+         className="text-sm"
+         style={{ color: 'var(--color-text-muted)' }}
+        >
+         I agree to be contacted about my appointment request. See our{' '}
+         <a href="/privacy" className="underline" style={{ color: 'var(--color-primary)' }}>
+          Privacy Policy
+         </a>
+         .
+        </label>
+       </div>
+
+       {sent ? (
+        <div
+         role="status"
+         aria-live="polite"
+         className="p-6 text-center"
+         style={{
+          backgroundColor: 'var(--color-off-white)',
+          borderRadius: '16px',
+         }}
+        >
+         <CheckCircle2
+          size={40}
+          className="mx-auto mb-3"
+          style={{ color: 'var(--color-primary)' }}
+         />
+         <h4
+          ref={sentHeadingRef}
+          tabIndex={-1}
+          className="text-lg font-bold mb-2 outline-none"
+          style={{ color: 'var(--color-primary-dark)' }}
+         >
+          Your message is ready in WhatsApp
+         </h4>
+         <p className="text-sm mb-5" style={{ color: 'var(--color-text-muted)' }}>
+          Press Send in WhatsApp to request your appointment.{' '}
+          {siteConfig.doctorName}&apos;s team will confirm your time by
+          WhatsApp or phone.
+         </p>
+         <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+           href={sentUrl}
+           target="_blank"
+           rel="noopener noreferrer"
+           className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg font-medium text-white"
+           style={{
+            backgroundColor: 'var(--color-primary)',
+            borderRadius: 'var(--radius-button)',
+           }}
+          >
+           <MessageCircle size={18} />
+           Open WhatsApp again
+          </a>
+          <button
+           type="button"
+           onClick={() => setSent(false)}
+           className="text-sm underline underline-offset-2"
            style={{ color: 'var(--color-text-muted)' }}
           >
-           I agree to be contacted about my appointment request. See our{' '}
-           <a href="/privacy" className="underline" style={{ color: 'var(--color-primary)' }}>
-            Privacy Policy
-           </a>
-           .
-          </label>
+           Edit details
+          </button>
          </div>
-
-         {status === 'error' && (
-          <p className="text-sm" role="alert" style={{ color: '#b91c1c' }}>
-           Something went wrong. Please call or WhatsApp us directly instead.
-          </p>
-         )}
-
+         <a
+          href={`tel:${siteConfig.phone}`}
+          className="inline-block text-sm underline underline-offset-2 mt-4"
+          style={{ color: 'var(--color-primary)' }}
+         >
+          No WhatsApp? Call {siteConfig.displayPhone}
+         </a>
+        </div>
+       ) : (
+        <>
          <button
           type="submit"
-          disabled={status === 'sending'}
-          className="w-full px-6 py-3 text-white font-medium disabled:opacity-60"
+          className="w-full px-6 py-3 text-white font-medium inline-flex items-center justify-center gap-2"
           style={{
            backgroundColor: 'var(--color-primary)',
            borderRadius: 'var(--radius-button)',
           }}
          >
-          {status === 'sending' ? 'Sending…' : 'Request Appointment'}
+          <MessageCircle size={18} />
+          Send on WhatsApp
          </button>
-        </form>
-       </>
-      )}
+         <p className="text-xs" style={{ color: 'var(--color-text-muted)' }}>
+          WhatsApp opens with your details written for you. Press Send in
+          WhatsApp to finish.
+         </p>
+        </>
+       )}
+      </form>
+
+      <noscript>
+       <p className="text-xs mt-4" style={{ color: 'var(--color-text-muted)' }}>
+        Online booking needs JavaScript. You can{' '}
+        <a
+         href={BOOKING_WHATSAPP_GENERIC_URL}
+         target="_blank"
+         rel="noopener noreferrer"
+         className="underline"
+         style={{ color: 'var(--color-primary)' }}
+        >
+         message us on WhatsApp
+        </a>{' '}
+        or call {siteConfig.displayPhone}.
+       </p>
+      </noscript>
      </div>
     </div>
 
