@@ -41,8 +41,7 @@ Copy `.env.example` — all vars are optional for local dev:
 | `src/components/` | Homepage sections + shared components |
 | `src/app/` | Routes below, plus `manifest.ts`, `sitemap.ts`, `robots.txt`, `llms.txt`, `llms-full.txt` |
 | `scripts/` | Maintenance scripts (run with `npx tsx`) |
-| `docs/audit/` | SEO audit findings and fix report |
-| `_reference/` | Assets scraped from the old site (source material, not served) |
+| `docs/` | Project docs (`analytics-tracking.md`) |
 
 ## Routes
 
