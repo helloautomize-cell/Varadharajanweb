@@ -182,7 +182,7 @@ export default function Footer() {
       © Dr. Varadharajan V 2026 · {siteConfig.clinicName}, Chennai
      </p>
      <p className="text-left text-sm opacity-70">
-      Website by{' '}
+      Powered by{' '}
       <a
        href="https://www.automizemedialabs.com/"
        target="_blank"
