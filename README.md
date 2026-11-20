@@ -68,4 +68,4 @@ Old iCareHeal URLs redirect home via `next.config.ts` (`/website-doctor-profile/
 - `llms.txt` / `llms-full.txt` provide machine-readable site summaries
 - After deploys, submit `https://drvaradharajan.com/sitemap.xml` in Google Search Console
 
-Built and marketed by Automize Media Labs - https://www.automizemedialabs.com/
+Powered by Automize Media Labs - https://www.automizemedialabs.com/

@@ -66,7 +66,7 @@ export function GET() {
     `${siteConfig.reviewerLine} ${siteConfig.lastReviewed}`,
     'Information is for general education and does not replace a personal consultation. In an emergency, go to the nearest hospital.',
     '',
-    'Website by Automize Media Labs (https://www.automizemedialabs.com/)'
+    'Website powered by Automize Media Labs (https://www.automizemedialabs.com/)'
   );
 
   return new Response(parts.join('\n'), {

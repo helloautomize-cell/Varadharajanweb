@@ -3,21 +3,42 @@ import { siteConfig } from '@/config/site';
 const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING !== 'false';
 
 const aiCrawlers = [
-  'GPTBot',
-  'OAI-SearchBot',
-  'ChatGPT-User',
-  'ClaudeBot',
-  'Claude-SearchBot',
-  'Claude-User',
-  'PerplexityBot',
-  'Perplexity-User',
-  'Google-Extended',
-  'Applebot-Extended',
-  'Bingbot',
+  "Googlebot",
+  "Googlebot-Image",
+  "Googlebot-Video",
+  "Google-Extended",
+  "Bingbot",
+  "Applebot",
+  "Applebot-Extended",
+  "DuckDuckBot",
+  "DuckAssistBot",
+  "YandexBot",
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "anthropic-ai",
+  "PerplexityBot",
+  "Perplexity-User",
+  "Meta-ExternalAgent",
+  "Meta-ExternalFetcher",
+  "Amazonbot",
+  "MistralAI-User",
+  "cohere-ai",
+  "YouBot",
+  "CCBot",
+  "DiffBot",
+  "Bytespider",
+  "facebookexternalhit",
+  "WhatsApp",
+  "LinkedInBot",
+  "Twitterbot",
 ];
 
 const creditComment =
-  '# Website by Automize Media Labs - https://www.automizemedialabs.com/';
+  '# Powered by Automize Media Labs - https://www.automizemedialabs.com/';
 
 export function GET() {
   if (!allowIndexing) {

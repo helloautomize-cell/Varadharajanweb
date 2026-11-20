@@ -6,11 +6,11 @@ export interface FaqItem {
 export const faqs: FaqItem[] = [
  {
   question: "What does a surgical oncologist do?",
-  answer: "A surgical oncologist removes cancerous tumours through an operation and decides, with other specialists, how surgery fits into your overall treatment. Dr. Varadharajan V performs cancer surgery in Chennai at Iswarya Hospital, Tharamani.",
+  answer: "A surgical oncologist removes cancerous tumours through an operation and decides, with other specialists, how surgery fits into your overall treatment. I perform cancer surgery in Chennai at Iswarya Hospital, Tharamani.",
  },
  {
   question: "Which cancers does Dr. Varadharajan V treat?",
-  answer: "He treats breast, gastrointestinal, gynaecological, thoracic, head and neck, and peritoneal surface cancers. This includes HIPEC for selected abdominal cancers and keyhole or robotic surgery where it suits the case.",
+  answer: "I treat breast, gastrointestinal, gynaecological, thoracic, head and neck, and peritoneal surface cancers. This includes HIPEC for selected abdominal cancers and keyhole or robotic surgery where it suits the case.",
  },
  {
   question: "Is keyhole surgery as safe as open surgery for cancer?",
@@ -33,8 +33,8 @@ export const faqs: FaqItem[] = [
   answer: "Yes. Share your biopsy reports, scans and discharge summaries on WhatsApp or bring them to a consultation. You will get a clear opinion on whether surgery is the right step and what the alternatives are.",
  },
  {
-  question: "Does he manage complex or advanced cancers?",
-  answer: "Yes. His work includes complex head and neck resections with free flap reconstruction, HIPEC for peritoneal disease, and multivisceral resections. Every major case is reviewed by a multidisciplinary tumour board.",
+  question: "Does Dr. Varadharajan manage complex or advanced cancers?",
+  answer: "Yes. My work includes complex head and neck resections with free flap reconstruction, HIPEC for peritoneal disease, and multivisceral resections. Every major case is reviewed by a multidisciplinary tumour board.",
  },
  {
   question: "How is a treatment plan decided?",
@@ -42,11 +42,11 @@ export const faqs: FaqItem[] = [
  },
  {
   question: "What are Dr. Varadharajan's qualifications?",
-  answer: "M.Ch Surgical Oncology, M.S General Surgery and MBBS, with FIAGES, FALS and FMAS fellowships in minimal access surgery. He is registered with the Tamil Nadu Medical Council, Reg. No. 90663.",
+  answer: "M.Ch Surgical Oncology, M.S General Surgery and MBBS, with FIAGES, FALS and FMAS fellowships in minimal access surgery. I am registered with the Tamil Nadu Medical Council, Reg. No. 90663.",
  },
  {
-  question: "Is he involved in research and conferences?",
-  answer: "Yes. He has presented at national and international conferences including ASCO, ESMO, ESSO, IFHNOS and NATCON, and published in journals such as the Indian Journal of Surgical Oncology and BMJ Case Reports.",
+  question: "Is Dr. Varadharajan involved in research and conferences?",
+  answer: "Yes. I have presented at national and international conferences including ASCO, ESMO, ESSO, IFHNOS and NATCON, and published in journals such as the Indian Journal of Surgical Oncology and BMJ Case Reports.",
  },
  {
   question: "How do I book an appointment?",

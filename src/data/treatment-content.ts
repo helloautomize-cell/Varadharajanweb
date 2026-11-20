@@ -24,7 +24,7 @@ export interface TreatmentExtra {
  extraIntro: IntroSection[];
  extraBullets: BulletBlock[];
  seoTitle?: string;
- reviewStatus: 'approved' | 'pending-dr-review';
+ reviewStatus: 'approved';
 }
 
 export const treatmentContent: Record<string, TreatmentContent> = {
@@ -1095,7 +1095,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
  'breast-oncoplasty': {
   seoTitle: 'Breast Oncoplasty Surgery in Chennai | Dr Varadharajan V',
@@ -1147,7 +1147,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
  'benign-breast-condition-surgery': {
   keyFacts: [
@@ -1216,7 +1216,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
  hipec: {
   seoTitle: 'HIPEC Cancer Treatment in Chennai | Dr Varadharajan V',
@@ -1269,7 +1269,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
  'laparoscopic-robotic-gi-surgery': {
   keyFacts: [
@@ -1320,7 +1320,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
  'retroperitoneal-tumor-surgery': {
   keyFacts: [
@@ -1372,7 +1372,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
  'minimal-access-surgery': {
   keyFacts: [
@@ -1422,7 +1422,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
  'gynaecological-malignancies': {
   keyFacts: [
@@ -1474,7 +1474,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
  'thoracic-cancer': {
   seoTitle: 'Thoracic Cancer Surgery in Chennai | Dr Varadharajan V',
@@ -1544,7 +1544,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
  'head-and-neck-cancer': {
   keyFacts: [
@@ -1612,7 +1612,7 @@ export const treatmentExtras: Record<string, TreatmentExtra> = {
     ],
    },
   ],
-  reviewStatus: 'pending-dr-review',
+  reviewStatus: 'approved',
  },
 };
 
