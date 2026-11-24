@@ -1,6 +1,7 @@
 import { siteConfig, allTreatments } from '@/config/site';
 import { faqs } from '@/data/faqs';
 import { pillars } from '@/lib/blog';
+import { answers } from '@/lib/answers';
 
 export const dynamic = 'force-static';
 
@@ -47,11 +48,18 @@ export function GET() {
       (t) => `- [${t.title}](${siteConfig.url}/services/${t.slug}): ${t.shortDescription}`
     ),
     `- [Blog](${siteConfig.url}/blog): 60 medically reviewed articles on cancer surgery, screening and recovery`,
+    `- [Answer Pages](${siteConfig.url}/answers): ${answers.length} direct answers to common patient questions about cancer surgery`,
     '',
     '## Pillar guides',
     '',
     ...pillars.map(
       (p) => `- [${p.title}](${siteConfig.url}/blog/${p.slug}): ${p.description}`
+    ),
+    '',
+    '## Answer pages',
+    '',
+    ...answers.map(
+      (a) => `- [${a.title}](${siteConfig.url}/answers/${a.slug}): ${a.description}`
     ),
     '',
     '## Services',
