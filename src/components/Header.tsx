@@ -17,6 +17,7 @@ export default function Header() {
   { label: 'Meet Doctor', href: '/about' },
   { label: 'Updates', href: '/#updates' },
   { label: 'Blog', href: '/blog' },
+  { label: 'Answer Pages', href: '/answers' },
   { label: 'Contact Us', href: '/contact' },
  ];
 
