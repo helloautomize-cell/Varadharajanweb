@@ -1,14 +1,16 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
 import {
  answerTopics,
  answersIndexGraph,
  formatAnswerDate,
+ pageIcon,
+ topicIcon,
  type AnswerPage,
 } from '@/lib/answers';
 import { siteConfig } from '@/config/site';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import AnswerIcon from '@/components/answers/AnswerIcon';
 
 export const metadata: Metadata = {
  title: { absolute: 'Answer Pages: Cancer Surgery Questions | Dr Varadharajan V' },
@@ -28,52 +30,64 @@ function AnswerCard({ page }: { page: AnswerPage }) {
  return (
   <Link
    href={`/answers/${page.slug}`}
-   className="block rounded-2xl overflow-hidden card-hover h-full"
+   className="group flex flex-col rounded-2xl card-hover h-full p-6 sm:p-7"
    style={{
     backgroundColor: '#ffffff',
     boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
+    border: '1px solid rgba(0,0,0,0.04)',
    }}
   >
-   <div className="w-full overflow-hidden">
-    <Image
-     src={page.image}
-     alt={page.imageAlt}
-     width={1280}
-     height={720}
-     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-     className="object-cover w-full h-auto"
-    />
-   </div>
-   <div className="p-5">
+   <div className="flex items-start justify-between gap-4 mb-6">
+    <span
+     className="flex items-center justify-center flex-shrink-0"
+     style={{
+      width: '56px',
+      height: '56px',
+      borderRadius: '16px',
+      backgroundColor: 'var(--color-accent-tint)',
+      color: 'var(--color-primary)',
+     }}
+    >
+     <AnswerIcon name={pageIcon(page)} size={26} />
+    </span>
     <p
-     className="text-xs font-medium uppercase tracking-wide mb-2"
-     style={{ color: 'var(--color-primary)' }}
+     className="text-xs font-semibold uppercase text-right pt-2"
+     style={{ color: 'var(--color-primary)', letterSpacing: '0.14em' }}
     >
      {page.category}
     </p>
-    <h3
-     className="font-bold mb-2 leading-snug"
-     style={{ color: 'var(--color-primary-dark)' }}
-    >
-     {page.title}
-    </h3>
-    <p
-     className="text-xs mb-2"
-     style={{ color: 'var(--color-text-muted)' }}
-    >
-     Written by {siteConfig.doctorName}
-     {' • '}
-     <time dateTime={page.datePublished}>{formatAnswerDate(page.datePublished)}</time>
-     {' • '}
-     {page.readTime}
-    </p>
-    <p
-     className="text-sm"
-     style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
-    >
-     {page.excerpt}
-    </p>
    </div>
+   <h3
+    className="text-xl font-bold mb-3 leading-snug"
+    style={{ color: 'var(--color-primary-dark)' }}
+   >
+    {page.title}
+   </h3>
+   <p
+    className="text-sm mb-4"
+    style={{ color: 'var(--color-text-muted)', lineHeight: '1.65' }}
+   >
+    {page.excerpt}
+   </p>
+   <p
+    className="text-xs mb-5"
+    style={{ color: 'var(--color-text-muted)' }}
+   >
+    <time dateTime={page.datePublished}>{formatAnswerDate(page.datePublished)}</time>
+    {' • '}
+    {page.readTime}
+   </p>
+   <span
+    className="mt-auto inline-flex items-center gap-2 font-semibold"
+    style={{ color: 'var(--color-primary)' }}
+   >
+    Read the answer
+    <AnswerIcon
+     name="arrow-right"
+     size={18}
+     className="transition-transform group-hover:translate-x-1"
+    />
+   </span>
   </Link>
  );
 }
@@ -126,12 +140,31 @@ export default function AnswersIndex() {
      }}
     >
      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2
-       className="text-2xl sm:text-3xl font-bold mb-8"
-       style={{ color: 'var(--color-primary-dark)' }}
-      >
-       {topic.name}
-      </h2>
+      <div className="flex items-center gap-4 sm:gap-5 mb-8">
+       <span
+        className="flex items-center justify-center flex-shrink-0"
+        style={{
+         width: '64px',
+         height: '64px',
+         borderRadius: '18px',
+         backgroundColor: 'var(--color-accent-tint)',
+         color: 'var(--color-primary)',
+        }}
+       >
+        <AnswerIcon name={topicIcon(topic.name)} size={30} />
+       </span>
+       <div>
+        <h2
+         className="text-2xl sm:text-3xl font-bold leading-tight"
+         style={{ color: 'var(--color-primary-dark)' }}
+        >
+         {topic.name}
+        </h2>
+        <p className="text-sm mt-1" style={{ color: 'var(--color-text-muted)' }}>
+         {topic.pages.length} {topic.pages.length === 1 ? 'answer' : 'answers'}
+        </p>
+       </div>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
        {topic.pages.map((p) => (
         <AnswerCard key={p.slug} page={p} />

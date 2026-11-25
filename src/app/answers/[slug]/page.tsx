@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Image from 'next/image';
 import type { Metadata } from 'next';
 import { siteConfig } from '@/config/site';
 import {
@@ -11,6 +10,8 @@ import {
  topicAnchor,
  formatAnswerDate,
  ANSWERS_REVIEWED_LABEL,
+ ANSWER_SHARE_IMAGE,
+ pageIcon,
  type AnswerPage,
 } from '@/lib/answers';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -18,6 +19,7 @@ import FAQ from '@/components/FAQ';
 import Location from '@/components/Location';
 import AuthorBox from '@/components/blog/AuthorBox';
 import InlineText from '@/components/answers/InlineText';
+import AnswerIcon from '@/components/answers/AnswerIcon';
 
 export const dynamicParams = false;
 
@@ -41,7 +43,7 @@ export async function generateMetadata({
    type: 'article',
    title: page.seoTitle,
    description: page.description,
-   images: [{ url: page.image, width: 1280, height: 720, alt: page.imageAlt }],
+   images: [{ url: ANSWER_SHARE_IMAGE, width: 1200, height: 630 }],
    publishedTime: page.datePublished,
    modifiedTime: page.datePublished,
    authors: [siteConfig.doctorName],
@@ -51,7 +53,7 @@ export async function generateMetadata({
    card: 'summary_large_image',
    title: page.seoTitle,
    description: page.description,
-   images: [page.image],
+   images: [ANSWER_SHARE_IMAGE],
   },
  };
 }
@@ -60,6 +62,108 @@ const boxStyle = {
  backgroundColor: 'var(--color-accent-tint)',
  borderRadius: '16px',
  border: '1px solid rgba(46,111,142,0.25)',
+};
+
+function shortDate(iso: string): string {
+ return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+ });
+}
+
+const badgeStyle = {
+ backgroundColor: '#ffffff',
+ borderRadius: '14px',
+ boxShadow: '0 8px 24px rgba(0,0,0,0.10)',
+ border: '1px solid rgba(0,0,0,0.05)',
+};
+
+/** Decorative icon roundel for the hero, with reviewer and date badges. */
+function HeroVisual({ page }: { page: AnswerPage }) {
+ return (
+  <div className="relative hidden lg:block mx-auto" style={{ width: '260px', height: '260px' }}>
+   <div
+    className="absolute rounded-full"
+    style={{ inset: '-18px', border: '2px dashed rgba(46,111,142,0.22)' }}
+    aria-hidden="true"
+   />
+   <div
+    className="absolute inset-0 rounded-full flex items-center justify-center"
+    style={{
+     background:
+      'radial-gradient(circle at 30% 25%, var(--color-primary) 0%, var(--color-primary-dark) 70%)',
+     boxShadow: '0 20px 40px rgba(30,58,95,0.25)',
+     color: '#ffffff',
+    }}
+   >
+    <AnswerIcon name={pageIcon(page)} size={96} strokeWidth={1.6} />
+    <span
+     className="absolute rounded-full"
+     style={{
+      width: '14px',
+      height: '14px',
+      top: '22%',
+      right: '20%',
+      backgroundColor: 'rgba(255,255,255,0.55)',
+     }}
+     aria-hidden="true"
+    />
+   </div>
+   <div
+    className="absolute flex items-center gap-3 px-4 py-3"
+    style={{ ...badgeStyle, top: '6px', left: '-56px' }}
+   >
+    <span style={{ color: 'var(--color-primary)' }}>
+     <AnswerIcon name="shield-check" size={20} />
+    </span>
+    <span className="leading-tight">
+     <span
+      className="block text-[10px] font-semibold uppercase"
+      style={{ color: 'var(--color-text-muted)', letterSpacing: '0.14em' }}
+     >
+      Reviewed by
+     </span>
+     <span
+      className="block text-sm font-semibold whitespace-nowrap"
+      style={{ color: 'var(--color-primary-dark)' }}
+     >
+      Dr. Varadharajan V
+     </span>
+    </span>
+   </div>
+   <div
+    className="absolute flex items-center gap-3 px-4 py-3"
+    style={{ ...badgeStyle, bottom: '0px', right: '-28px' }}
+   >
+    <span style={{ color: 'var(--color-primary)' }}>
+     <AnswerIcon name="calendar" size={20} />
+    </span>
+    <span className="leading-tight">
+     <span
+      className="block text-[10px] font-semibold uppercase"
+      style={{ color: 'var(--color-text-muted)', letterSpacing: '0.14em' }}
+     >
+      Published
+     </span>
+     <span
+      className="block text-sm font-semibold whitespace-nowrap"
+      style={{ color: 'var(--color-primary-dark)' }}
+     >
+      {shortDate(page.datePublished)}
+     </span>
+    </span>
+   </div>
+  </div>
+ );
+}
+
+const chipStyle = {
+ backgroundColor: '#ffffff',
+ borderRadius: '999px',
+ border: '1px solid rgba(0,0,0,0.08)',
+ color: 'var(--color-primary-dark)',
 };
 
 function RelatedBlock({ page }: { page: AnswerPage }) {
@@ -169,7 +273,7 @@ export default async function AnswerPageRoute({
      background: 'linear-gradient(135deg, var(--color-accent-tint) 0%, white 100%)',
     }}
    >
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
      <Breadcrumbs
       items={[
        { name: 'Answer Pages', path: '/answers' },
@@ -177,54 +281,68 @@ export default async function AnswerPageRoute({
        { name: page.title, path: `/answers/${page.slug}` },
       ]}
      />
-     <p
-      className="text-sm font-medium mb-3 uppercase tracking-wide"
-      style={{ color: 'var(--color-primary)' }}
-     >
-      {page.category}
-     </p>
-     <h1
-      className="text-3xl sm:text-4xl font-bold leading-tight mb-4"
-      style={{ color: 'var(--color-primary-dark)' }}
-     >
-      {page.title}
-     </h1>
-     <p className="text-sm mb-2" style={{ color: 'var(--color-text-muted)' }}>
-      Written by{' '}
-      <Link
-       href="/about"
-       className="underline underline-offset-2 font-medium"
-       style={{ color: 'var(--color-primary)' }}
-      >
-       Dr. Varadharajan V, Surgical Oncologist, Chennai
-      </Link>
-     </p>
-     <p className="text-sm mb-6" style={{ color: 'var(--color-text-muted)' }}>
-      Published{' '}
-      <time dateTime={page.datePublished}>{formatAnswerDate(page.datePublished)}</time>
-      {' · '}
-      Medically reviewed by Dr. Varadharajan V
-      {' · '}
-      Last reviewed: {ANSWERS_REVIEWED_LABEL}
-      {' · '}
-      {page.readTime}
-     </p>
-     <div
-      className="w-full overflow-hidden mb-8"
-      style={{
-       borderRadius: '16px',
-       boxShadow: '0 10px 30px rgba(0,0,0,0.10), 0 0 0 1px rgba(0,0,0,0.04)',
-      }}
-     >
-      <Image
-       src={page.image}
-       alt={page.imageAlt}
-       width={1280}
-       height={720}
-       priority
-       sizes="(max-width: 1024px) 100vw, 896px"
-       className="object-cover w-full h-auto"
-      />
+     <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-16 items-center mb-10">
+      <div>
+       <div className="flex items-center gap-3 mb-3">
+        <span
+         className="flex lg:hidden items-center justify-center flex-shrink-0"
+         style={{
+          width: '44px',
+          height: '44px',
+          borderRadius: '12px',
+          backgroundColor: 'var(--color-accent-tint)',
+          color: 'var(--color-primary)',
+         }}
+        >
+         <AnswerIcon name={pageIcon(page)} size={22} />
+        </span>
+        <p
+         className="text-sm font-medium uppercase tracking-wide"
+         style={{ color: 'var(--color-primary)' }}
+        >
+         {page.category}
+        </p>
+       </div>
+       <h1
+        className="text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-4"
+        style={{ color: 'var(--color-primary-dark)' }}
+       >
+        {page.title}
+       </h1>
+       <p className="text-sm mb-2" style={{ color: 'var(--color-text-muted)' }}>
+        Written by{' '}
+        <Link
+         href="/about"
+         className="underline underline-offset-2 font-medium"
+         style={{ color: 'var(--color-primary)' }}
+        >
+         Dr. Varadharajan V, Surgical Oncologist, Chennai
+        </Link>
+       </p>
+       <p className="text-sm mb-5" style={{ color: 'var(--color-text-muted)' }}>
+        Published{' '}
+        <time dateTime={page.datePublished}>{formatAnswerDate(page.datePublished)}</time>
+        {' · '}
+        Medically reviewed by Dr. Varadharajan V
+        {' · '}
+        Last reviewed: {ANSWERS_REVIEWED_LABEL}
+       </p>
+       <div className="flex flex-wrap gap-3">
+        <span className="inline-flex items-center gap-2 px-4 py-2 text-sm" style={chipStyle}>
+         <span style={{ color: 'var(--color-primary)' }}>
+          <AnswerIcon name={pageIcon(page)} size={16} />
+         </span>
+         {page.category}
+        </span>
+        <span className="inline-flex items-center gap-2 px-4 py-2 text-sm" style={chipStyle}>
+         <span style={{ color: 'var(--color-primary)' }}>
+          <AnswerIcon name="clock" size={16} />
+         </span>
+         {page.readTime}
+        </span>
+       </div>
+      </div>
+      <HeroVisual page={page} />
      </div>
 
      {/* Direct answer callout directly under the H1 */}
