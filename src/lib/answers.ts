@@ -36,7 +36,14 @@ export interface AnswerPage {
  datePublished: string;
 }
 
-export const answers = rawPages as unknown as AnswerPage[];
+/** Reviewer line shown at the foot of every answer page. */
+export const REVIEWER_LINE =
+ 'Medically reviewed and approved by Dr. Varadharajan V, MBBS, MS (General Surgery), MCh (Surgical Oncology), FMAS, FIAGES, FALS · Tamil Nadu Medical Council Reg. No. 90663';
+
+export const answers = (rawPages as unknown as AnswerPage[]).map((p) => ({
+ ...p,
+ reviewer: REVIEWER_LINE,
+}));
 
 export const answerBySlug = new Map(answers.map((a) => [a.slug, a]));
 
