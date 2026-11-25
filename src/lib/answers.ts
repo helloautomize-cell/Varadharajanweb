@@ -1,6 +1,7 @@
 import rawPages from '@/data/answer-pages/index';
 import { siteConfig } from '@/config/site';
 import { siteGraph } from '@/lib/schema';
+import type { AnswerIconName } from '@/components/answers/AnswerIcon';
 
 /**
  * Answer pages: 30 patient questions answered by Dr. Varadharajan V.
@@ -24,8 +25,6 @@ export interface AnswerPage {
  excerpt: string;
  category: string;
  readTime: string;
- image: string;
- imageAlt: string;
  quickAnswer: string;
  body: AnswerBlock[];
  faqs: { q: string; a: string }[];
@@ -40,6 +39,66 @@ export interface AnswerPage {
 export const answers = rawPages as unknown as AnswerPage[];
 
 export const answerBySlug = new Map(answers.map((a) => [a.slug, a]));
+
+/** Icon shown on each answer page's card and hero, by page number. */
+const PAGE_ICONS: Record<number, AnswerIconName> = {
+ 1: 'doctor',
+ 2: 'map-pin',
+ 3: 'stethoscope',
+ 4: 'scale',
+ 5: 'file-search',
+ 6: 'clipboard',
+ 7: 'ribbon',
+ 8: 'sparkles',
+ 9: 'scale',
+ 10: 'question',
+ 11: 'scan',
+ 12: 'trending-up',
+ 13: 'layers',
+ 14: 'activity',
+ 15: 'target',
+ 16: 'microscope',
+ 17: 'activity',
+ 18: 'thermometer',
+ 19: 'user-check',
+ 20: 'bot',
+ 21: 'scale',
+ 22: 'venus',
+ 23: 'scale',
+ 24: 'wind',
+ 25: 'video',
+ 26: 'stethoscope',
+ 27: 'smile',
+ 28: 'mic',
+ 29: 'shield-plus',
+ 30: 'message',
+};
+
+/** Icon shown beside each topic heading on the index. */
+const TOPIC_ICONS: Record<string, AnswerIconName> = {
+ 'About the Doctor': 'doctor',
+ 'Plan Your Visit': 'map-pin',
+ 'Surgical Oncology': 'stethoscope',
+ 'Breast Cancer': 'ribbon',
+ 'Breast Health': 'scan',
+ 'GI and Abdominal Cancer': 'activity',
+ 'Peritoneal Cancer': 'thermometer',
+ 'Minimal Access Surgery': 'video',
+ 'Gynaecological Cancer': 'venus',
+ 'Thoracic Cancer': 'wind',
+ 'Head and Neck Cancer': 'mic',
+};
+
+export function pageIcon(page: AnswerPage): AnswerIconName {
+ return PAGE_ICONS[page.n] ?? 'stethoscope';
+}
+
+export function topicIcon(category: string): AnswerIconName {
+ return TOPIC_ICONS[category] ?? 'stethoscope';
+}
+
+/** Social share image for answer pages (no per-page photos). */
+export const ANSWER_SHARE_IMAGE = '/og/og-default.webp';
 
 export const ANSWERS_REVIEWED_LABEL = 'November 2026';
 
@@ -92,7 +151,7 @@ const url = () => siteConfig.url;
 export function answerGraph(page: AnswerPage) {
  const path = `/answers/${page.slug}`;
  const pageUrl = `${url()}${path}`;
- const imageUrl = `${url()}${page.image}`;
+ const imageUrl = `${url()}${ANSWER_SHARE_IMAGE}`;
  const crumbs = [
   { name: 'Answer Pages', path: '/answers' },
   { name: page.category, path: `/answers#${topicAnchor(page.category)}` },
