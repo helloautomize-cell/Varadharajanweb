@@ -157,12 +157,6 @@ select:focus-visible,
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wl-float {
-    animation: wl-float 7s ease-in-out infinite;
-  }
-  .wl-float-delay {
-    animation-delay: -3.5s;
-  }
   .wl-blob {
     animation: wl-blob 18s ease-in-out infinite alternate;
   }
@@ -179,10 +173,6 @@ select:focus-visible,
   }
 }
 
-@keyframes wl-float {
-  0%, 100% { transform: translateY(0) rotate(var(--wl-rot, 0deg)); }
-  50% { transform: translateY(-12px) rotate(var(--wl-rot, 0deg)); }
-}
 @keyframes wl-blob {
   0% { transform: translate(0, 0) scale(1); }
   100% { transform: translate(-40px, 30px) scale(1.15); }

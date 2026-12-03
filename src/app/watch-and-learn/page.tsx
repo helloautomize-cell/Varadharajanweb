@@ -11,7 +11,6 @@ import FeaturedVideos from '@/components/watch/FeaturedVideos';
 import InstagramWall from '@/components/watch/InstagramWall';
 import {
  CellsIllustration,
- HelixIllustration,
  HospitalIllustration,
  PulseLine,
 } from '@/components/watch/Illustrations';
@@ -116,7 +115,6 @@ export default function WatchAndLearnPage() {
      style={{ background: 'radial-gradient(circle, #ee2a7b 0%, transparent 70%)' }}
      aria-hidden="true"
     />
-    <HelixIllustration className="pointer-events-none absolute -left-6 top-10 hidden h-[420px] w-auto opacity-60 lg:block" />
 
     <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 sm:pb-24 lg:px-8">
      <div style={{ ['--color-primary' as string]: 'rgba(255,255,255,0.9)', ['--color-text-muted' as string]: 'rgba(255,255,255,0.7)' }}>
@@ -156,17 +154,14 @@ export default function WatchAndLearnPage() {
        <PulseLine className="mt-10 hidden h-10 w-full max-w-md sm:block" />
       </div>
 
-      {/* Visual: phone with a reel, floating glass cards */}
-      <div className="relative mx-auto h-[400px] w-full max-w-[420px] sm:h-[500px]" aria-hidden="true">
-       <div
-        className="wl-float absolute left-1/2 top-0 w-[205px] -translate-x-1/2 sm:w-[260px]"
-        style={{ ['--wl-rot' as string]: '-4deg' }}
-       >
+      {/* Visual: phone with a reel, stats below it */}
+      <div className="mx-auto flex w-full max-w-[420px] flex-col items-center gap-6" aria-hidden="true">
+       <div className="w-[210px] sm:w-[250px]">
         <div className="wl-ring rounded-[38px] p-[3px] shadow-2xl">
          <div className="overflow-hidden rounded-[35px] bg-black p-2">
           <div className="relative overflow-hidden rounded-[28px]" style={{ aspectRatio: '9/16' }}>
            {heroPost && (
-            <Image src={heroPost.image} alt="" fill priority sizes="260px" className="object-cover" />
+            <Image src={heroPost.image} alt="" fill priority sizes="250px" className="object-cover" />
            )}
            <div className="absolute inset-x-0 top-0 flex items-center gap-2 bg-gradient-to-b from-black/60 to-transparent p-3">
             <Image
@@ -183,32 +178,28 @@ export default function WatchAndLearnPage() {
         </div>
        </div>
 
-       <div className="wl-glass wl-float wl-float-delay absolute -left-2 bottom-24 hidden w-52 rounded-2xl p-4 sm:block">
-        <div className="flex items-center gap-3">
-         <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/20">
-          <PlayCircle size={22} />
+       <div className="grid w-full grid-cols-3 gap-3">
+        <div className="wl-glass flex flex-col items-center rounded-2xl px-2 py-3 text-center">
+         <span className="wl-ring mb-2 flex h-9 w-9 items-center justify-center rounded-xl text-white">
+          <InstagramIcon size={18} />
          </span>
-         <div>
-          <p className="text-2xl font-bold leading-none">{featured.length}</p>
-          <p className="mt-1 text-xs text-white/80">videos with the doctor</p>
-         </div>
+         <span className="text-xl font-bold leading-none">{posts.length}</span>
+         <span className="mt-1 text-[11px] leading-tight text-white/80">Instagram explainers</span>
         </div>
-       </div>
-
-       <div className="wl-glass wl-float absolute -right-2 top-16 hidden w-48 rounded-2xl p-4 sm:block">
-        <div className="flex items-center gap-3">
-         <span className="wl-ring flex h-10 w-10 items-center justify-center rounded-xl text-white">
-          <InstagramIcon size={20} />
+        <div className="wl-glass flex flex-col items-center rounded-2xl px-2 py-3 text-center">
+         <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-white/20">
+          <PlayCircle size={20} />
          </span>
-         <div>
-          <p className="text-2xl font-bold leading-none">{posts.length}</p>
-          <p className="mt-1 text-xs text-white/80">Instagram explainers</p>
-         </div>
+         <span className="text-xl font-bold leading-none">{featured.length}</span>
+         <span className="mt-1 text-[11px] leading-tight text-white/80">videos with the doctor</span>
         </div>
-       </div>
-
-       <div className="wl-glass wl-float wl-float-delay absolute bottom-2 right-4 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium">
-        <Languages size={16} /> English · தமிழ்
+        <div className="wl-glass flex flex-col items-center rounded-2xl px-2 py-3 text-center">
+         <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-white/20">
+          <Languages size={18} />
+         </span>
+         <span className="text-sm font-bold leading-tight">EN · தமிழ்</span>
+         <span className="mt-1 text-[11px] leading-tight text-white/80">two languages</span>
+        </div>
        </div>
       </div>
      </div>

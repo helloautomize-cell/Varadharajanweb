@@ -1,36 +1,5 @@
 /** Decorative, theme-matched line illustrations for the Watch & Learn page. */
 
-export function HelixIllustration({ className = '' }: { className?: string }) {
- const rungs = Array.from({ length: 11 }, (_, i) => i);
- return (
-  <svg viewBox="0 0 120 420" className={className} fill="none" aria-hidden="true">
-   <path
-    d="M20 0 C 100 52, 100 105, 20 157 S -60 262, 20 314 S 100 400, 60 420"
-    stroke="rgba(158,224,245,0.55)"
-    strokeWidth="2"
-   />
-   <path
-    d="M100 0 C 20 52, 20 105, 100 157 S 180 262, 100 314 S 20 400, 60 420"
-    stroke="rgba(255,210,228,0.45)"
-    strokeWidth="2"
-   />
-   {rungs.map((i) => {
-    const y = 14 + i * 37;
-    const t = Math.abs(Math.sin((y / 157) * Math.PI));
-    const x1 = 60 - 34 * t;
-    const x2 = 60 + 34 * t;
-    return (
-     <g key={i}>
-      <line x1={x1} y1={y} x2={x2} y2={y} stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
-      <circle cx={x1} cy={y} r="3" fill="rgba(158,224,245,0.8)" />
-      <circle cx={x2} cy={y} r="3" fill="rgba(255,210,228,0.8)" />
-     </g>
-    );
-   })}
-  </svg>
- );
-}
-
 export function PulseLine({ className = '' }: { className?: string }) {
  return (
   <svg viewBox="0 0 600 80" className={`wl-draw ${className}`} fill="none" aria-hidden="true">
