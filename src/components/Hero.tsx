@@ -1,6 +1,6 @@
 import { siteConfig } from '@/config/site';
 import Image from 'next/image';
-import Link from 'next/link';
+import BookLink from '@/components/BookLink';
 
 export default function Hero() {
  return (
@@ -33,18 +33,16 @@ export default function Hero() {
        </p>
       </div>
       <div className="flex flex-col sm:flex-row gap-4 pt-4 lg:pt-0 order-2">
-       <Link
-        href="#location"
+       <BookLink
+        from="hero"
         className="px-8 py-3 text-white font-medium text-center"
         style={{
          backgroundColor: 'var(--color-primary)',
          borderRadius: 'var(--radius-button)',
         }}
-        data-ga-event="book_appointment_click"
-        data-ga-cta-text="Book an appointment"
        >
         Book an appointment
-       </Link>
+       </BookLink>
        <a
         href={`tel:${siteConfig.phone}`}
         className="px-8 py-3 font-medium text-center border-2"

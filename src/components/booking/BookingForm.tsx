@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { allTreatments, siteConfig } from '@/config/site';
 import { GA_EVENTS, trackEvent } from '@/lib/analytics';
@@ -39,6 +39,24 @@ function nextWorkingDays(count: number): string[] {
  return days;
 }
 
+// Working days depend on the visitor's timezone, so they must be computed on
+// the client, never during prerender. useSyncExternalStore keeps the server
+// snapshot empty instead of risking a hydration mismatch.
+let workingDaysCache: string[] | null = null;
+
+function clientWorkingDays(): string[] {
+ if (!workingDaysCache) workingDaysCache = nextWorkingDays(6);
+ return workingDaysCache;
+}
+
+function serverWorkingDays(): string[] {
+ return [];
+}
+
+function subscribeNoop(): () => void {
+ return () => {};
+}
+
 const inputStyle = {
  borderColor: 'rgba(0,0,0,0.1)',
  borderRadius: 'var(--radius-button)',
@@ -71,18 +89,12 @@ export default function BookingForm() {
   botcheck: '',
   consent: false,
  });
- const [dayOptions, setDayOptions] = useState<string[]>([]);
+ const dayOptions = useSyncExternalStore(subscribeNoop, clientWorkingDays, serverWorkingDays);
  const [errors, setErrors] = useState<BookingError[]>([]);
  const [sent, setSent] = useState(false);
  const [sentUrl, setSentUrl] = useState('');
  const errorSummaryRef = useRef<HTMLDivElement>(null);
  const sentHeadingRef = useRef<HTMLHeadingElement>(null);
-
- // Working days depend on the visitor's timezone, so compute them only
- // after mount; server-rendered markup stays a stable empty placeholder.
- useEffect(() => {
-  setDayOptions(nextWorkingDays(6));
- }, []);
 
  // Analytics: one form view per page mount.
  useEffect(() => {
@@ -101,6 +113,8 @@ export default function BookingForm() {
    if (!raw) return;
    const saved = JSON.parse(raw) as { sent?: boolean; url?: string };
    if (saved.sent && saved.url) {
+    // One-time restore from an external system (sessionStorage) on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSentUrl(saved.url);
     setSent(true);
    }

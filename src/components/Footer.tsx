@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
+import BookLink from '@/components/BookLink';
 import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
 const careLinks = [
@@ -45,29 +46,26 @@ export default function Footer() {
       </p>
 
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-6">
-       <Link
-        href="/#location"
+       <BookLink
+        from="footer"
         className="inline-flex px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0"
         style={{
          backgroundColor: 'var(--color-primary)',
          borderRadius: 'var(--radius-button)',
          boxShadow: '0 10px 24px rgba(6,20,38,0.22)',
         }}
-        data-ga-event="book_appointment_click"
-        data-ga-cta-text="Book an appointment"
        >
         Book an appointment
-       </Link>
-       <a
-        href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book a video consultation.')}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Book a video consultation on WhatsApp"
+       </BookLink>
+       <BookLink
+        mode="video"
+        from="footer"
+        aria-label="Book a video consultation"
         className="inline-flex min-h-10 items-center gap-2 py-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
        >
         <MessageCircle size={16} aria-hidden="true" />
-        WhatsApp consult
-       </a>
+        Book a video consultation
+       </BookLink>
       </div>
 
       <address className="mt-5 space-y-2 text-sm not-italic text-white/70 lg:mt-7">

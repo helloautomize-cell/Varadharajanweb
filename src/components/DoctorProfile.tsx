@@ -2,7 +2,7 @@
 
 import { siteConfig } from '@/config/site';
 import Image from 'next/image';
-import Link from 'next/link';
+import BookLink from '@/components/BookLink';
 import { Phone, Video } from 'lucide-react';
 
 export default function DoctorProfile() {
@@ -197,10 +197,9 @@ export default function DoctorProfile() {
         <Phone size={20} />
         Call
        </a>
-       <a
-        href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book a video consultation.')}`}
-        target="_blank"
-        rel="noopener noreferrer"
+       <BookLink
+        mode="video"
+        from="doctor_profile"
         className="flex items-center gap-2 px-6 py-3 rounded-lg font-medium border-2 transition-colors"
         style={{
          borderColor: 'var(--color-primary)',
@@ -209,22 +208,21 @@ export default function DoctorProfile() {
         }}
        >
         <Video size={20} />
-        Video Consult on WhatsApp
-       </a>
+        Book a video consultation
+       </BookLink>
       </div>
 
-      <Link
-       href="#location"
+      <BookLink
+       mode="in-person"
+       from="doctor_profile"
        className="block w-full px-8 py-4 text-white font-medium mt-4 text-center"
        style={{
         backgroundColor: 'var(--color-primary)',
         borderRadius: 'var(--radius-button)',
        }}
-       data-ga-event="book_appointment_click"
-       data-ga-cta-text="Book an appointment"
       >
        Book an appointment
-      </Link>
+      </BookLink>
      </div>
     </div>
    </div>

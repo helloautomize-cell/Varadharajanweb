@@ -7,6 +7,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import ReviewerLine from '@/components/ReviewerLine';
 import FAQ from '@/components/FAQ';
 import { pageGraph, faqNode } from '@/lib/schema';
+import BookLink from '@/components/BookLink';
 import { Phone, MessageCircle } from 'lucide-react';
 
 const specialitiesFaqs = [
@@ -235,10 +236,9 @@ export default function SpecialitiesPage() {
                 <Phone size={18} />
                 Call {siteConfig.displayPhone}
               </a>
-              <a
-                href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book a video consultation.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BookLink
+                mode="video"
+                from="cta_block"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3 font-medium text-white"
                 style={{
                   backgroundColor: '#25D366',
@@ -246,8 +246,8 @@ export default function SpecialitiesPage() {
                 }}
               >
                 <MessageCircle size={18} />
-                Video Consult on WhatsApp
-              </a>
+                Book a video consultation
+              </BookLink>
             </div>
           </div>
         </div>
