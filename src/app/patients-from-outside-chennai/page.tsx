@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { siteConfig } from '@/config/site';
+import { directionsUrl, siteConfig } from '@/config/site';
 import { pageGraph } from '@/lib/schema';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ReviewerLine from '@/components/ReviewerLine';
@@ -184,7 +184,7 @@ export default function PatientsTravelPage() {
             </div>
             <p className="text-sm mt-4" style={{ color: 'var(--color-text-muted)' }}>
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${siteConfig.mapLat},${siteConfig.mapLng}`}
+                href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 underline underline-offset-2"
