@@ -24,7 +24,7 @@ const specialitiesFaqs = [
  },
  {
   question: 'How do I book a consultation for a speciality?',
-  answer: 'Call +91 94442 64315 or message on WhatsApp to request an appointment. Consultations run Monday to Saturday, 9 AM to 5 PM at Iswarya Hospital, Tharamani, Chennai.',
+  answer: 'Call +91 94442 46315 or message on WhatsApp to request an appointment. Consultations run Monday to Saturday, 9 AM to 5 PM at Iswarya Hospital, Tharamani, Chennai.',
  },
 ];
 

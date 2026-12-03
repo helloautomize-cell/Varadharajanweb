@@ -50,6 +50,6 @@ export const faqs: FaqItem[] = [
  },
  {
   question: "How do I book an appointment?",
-  answer: "Call +91 94442 64315, message on WhatsApp, or use the appointment form on this site. If you are travelling from outside Chennai, reports can be reviewed on WhatsApp before you plan the visit.",
+  answer: "Call +91 94442 46315, message on WhatsApp, or use the appointment form on this site. If you are travelling from outside Chennai, reports can be reviewed on WhatsApp before you plan the visit.",
  },
 ];
