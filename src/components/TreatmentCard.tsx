@@ -9,6 +9,8 @@ export default function TreatmentCard({
  treatment: Treatment;
  imageSize?: number;
 }) {
+ const imageHeight = Math.round(imageSize * 0.75);
+
  return (
   <Link
    href={`/services/${treatment.slug}`}
@@ -27,7 +29,7 @@ export default function TreatmentCard({
      src={`/images/treatments/photos/v2/${treatment.slug}.webp`}
      alt={`${treatment.title} at Iswarya Hospital, Chennai`}
      width={imageSize}
-     height={imageSize}
+     height={imageHeight}
      className="object-cover"
      style={{ borderRadius: '12px' }}
     />
