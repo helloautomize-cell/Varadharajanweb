@@ -1,6 +1,29 @@
 import Link from 'next/link';
-import { allTreatments, siteConfig, treatmentCategories, categoryAnchor } from '@/config/site';
-import { Mail, Phone, MessageCircle } from 'lucide-react';
+import { siteConfig } from '@/config/site';
+import { Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+
+const careLinks = [
+ { href: '/specialities', label: 'All specialities' },
+ { href: '/services/breast-cancer-surgeries', label: 'Breast cancer surgeries' },
+ { href: '/services/gi-oncology', label: 'GI oncology' },
+ { href: '/services/head-and-neck-cancer', label: 'Head and neck cancer' },
+ { href: '/services/hipec', label: 'HIPEC' },
+];
+
+const patientLinks = [
+ { href: '/about', label: 'About Dr. Varadharajan' },
+ { href: '/patients-from-outside-chennai', label: 'Travelling for treatment' },
+ { href: '/blog', label: 'Blog' },
+ { href: '/answers', label: 'Answer pages' },
+ { href: '/contact', label: 'Contact' },
+];
+
+const policyLinks = [
+ { href: '/editorial-policy', label: 'Editorial policy' },
+ { href: '/medical-disclaimer', label: 'Medical disclaimer' },
+ { href: '/terms', label: 'Terms of use' },
+ { href: '/privacy', label: 'Privacy policy' },
+];
 
 export default function Footer() {
  return (
@@ -9,190 +32,146 @@ export default function Footer() {
    style={{
     backgroundColor: 'var(--color-primary-dark)',
     color: '#ffffff',
-    padding: '64px 0 32px',
    }}
    data-ga-cta-location="footer"
   >
-   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
-     {/* Specialities */}
+   <div className="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="grid gap-8 pb-6 lg:grid-cols-[1.1fr_1.4fr] lg:gap-16 lg:pb-8">
      <div>
-      <p className="text-lg font-bold mb-4">Specialities</p>
-      <ul className="space-y-2">
-       <li>
-        <Link href="/specialities" className="hover:opacity-80 transition-opacity">
-         All Specialities
-        </Link>
-       </li>
-       {treatmentCategories.map((category) => (
-        <li key={category.id}>
-         <Link
-          href={`/specialities#${categoryAnchor(category.id)}`}
-          className="hover:opacity-80 transition-opacity"
-         >
-          {category.label}
-         </Link>
-        </li>
-       ))}
-      </ul>
-     </div>
+      <p className="text-xl font-bold tracking-tight">Dr. Varadharajan V</p>
+      <p className="mt-3 max-w-md text-sm leading-6 text-white/70">
+       Surgical oncology care at {siteConfig.clinicName}, Chennai, using laparoscopic,
+       robotic and HIPEC techniques.
+      </p>
 
-     {/* Treatments */}
-     <div>
-      <p className="text-lg font-bold mb-4">Treatments</p>
-      <ul className="space-y-2">
-       {allTreatments.map((treatment) => (
-        <li key={treatment.slug}>
-         <Link
-          href={`/services/${treatment.slug}`}
-          className="hover:opacity-80 transition-opacity"
-         >
-          {treatment.title}
-         </Link>
-        </li>
-       ))}
-      </ul>
-     </div>
-
-     {/* Contact Us */}
-     <div>
-      <p className="text-lg font-bold mb-4">Contact Us</p>
-      <div className="space-y-3">
-       <a
-        href={`mailto:${siteConfig.email}`}
-        className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-       >
-        <Mail size={16} />
-        {siteConfig.email}
-       </a>
-       <a
-        href={`tel:${siteConfig.phone}`}
-        className="flex items-center gap-2 hover:opacity-80 transition-opacity"
-       >
-        <Phone size={16} />
-        {siteConfig.displayPhone}
-       </a>
-       <Link href="/contact" className="block hover:opacity-80 transition-opacity">
-        Location
-       </Link>
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-6">
        <Link
-        href="/contact"
-        className="block hover:opacity-80 transition-opacity"
+        href="/#location"
+        className="inline-flex px-5 py-2.5 text-sm font-medium text-white whitespace-nowrap transition duration-200 hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0"
+        style={{
+         backgroundColor: 'var(--color-primary)',
+         borderRadius: 'var(--radius-button)',
+         boxShadow: '0 10px 24px rgba(6,20,38,0.22)',
+        }}
         data-ga-event="book_appointment_click"
-        data-ga-cta-text="Book an Appointment"
+        data-ga-cta-text="Book an appointment"
        >
-        Book an Appointment
+        Book an appointment
        </Link>
        <a
         href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book a video consultation.')}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center gap-2 hover:opacity-80 transition-opacity"
+        aria-label="Book a video consultation on WhatsApp"
+        className="inline-flex items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
        >
-        <MessageCircle size={16} />
-        Video consultation on WhatsApp
+        <MessageCircle size={16} aria-hidden="true" />
+        WhatsApp consult
        </a>
-       <p className="text-sm opacity-80">{siteConfig.workingHours}</p>
       </div>
-     </div>
 
-     {/* Policy */}
-     <div>
-      <p className="text-lg font-bold mb-4">About &amp; Policy</p>
-      <ul className="space-y-2">
-       <li>
-        <Link href="/about" className="hover:opacity-80 transition-opacity">
-         About Dr. Varadharajan
-        </Link>
-       </li>
-       <li>
-        <Link href="/editorial-policy" className="hover:opacity-80 transition-opacity">
-         Editorial Policy
-        </Link>
-       </li>
-       <li>
-        <Link href="/medical-disclaimer" className="hover:opacity-80 transition-opacity">
-         Medical Disclaimer
-        </Link>
-       </li>
-       <li>
-        <Link href="/terms" className="hover:opacity-80 transition-opacity">
-         Terms of Use
-        </Link>
-       </li>
-       <li>
-        <Link href="/privacy" className="hover:opacity-80 transition-opacity">
-         Privacy Policy
-        </Link>
-       </li>
-       <li>
-        <Link
-         href="/patients-from-outside-chennai"
-         className="hover:opacity-80 transition-opacity"
+      <address className="mt-5 space-y-2 text-sm not-italic text-white/70 lg:mt-7">
+       <div className="flex flex-wrap gap-x-5 gap-y-2">
+        <a
+         href={`tel:${siteConfig.phone}`}
+         className="flex items-center gap-2.5 transition-colors hover:text-white"
         >
-         Travelling for Treatment
-        </Link>
-       </li>
-      </ul>
+         <Phone size={15} aria-hidden="true" />
+         {siteConfig.displayPhone}
+        </a>
+        <a
+         href={`mailto:${siteConfig.email}`}
+         className="flex items-center gap-2.5 break-all transition-colors hover:text-white"
+        >
+         <Mail size={15} aria-hidden="true" />
+         {siteConfig.email}
+        </a>
+       </div>
+       <Link
+        href="/contact"
+        className="flex items-center gap-2.5 transition-colors hover:text-white"
+       >
+        <MapPin size={15} aria-hidden="true" />
+        {siteConfig.clinicName}, OMR, Tharamani, Chennai
+       </Link>
+       <p className="flex items-center gap-2.5">
+        <Clock size={15} aria-hidden="true" />
+        {siteConfig.workingHours}
+       </p>
+      </address>
      </div>
 
-     {/* Social Media */}
-     <div>
-      <p className="text-lg font-bold mb-4">Social Media</p>
-      <div className="flex gap-4 mb-4">
-       {siteConfig.socialLinks.map((link) => {
-        return link.url ? (
-         <a
-          key={link.platform}
-          href={link.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hover:opacity-80 transition-opacity capitalize"
-         >
-          {link.platform}
-         </a>
-        ) : null;
-       })}
-      </div>
-      <Link
-       href="/#location"
-       className="block w-full px-6 py-3 text-white font-medium text-center"
-       style={{
-        backgroundColor: 'var(--color-primary)',
-        borderRadius: 'var(--radius-button)',
-       }}
-       data-ga-event="book_appointment_click"
-       data-ga-cta-text="Book an appointment"
-      >
-       Book an appointment
-      </Link>
+     <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 lg:pt-1">
+      <nav aria-label="Cancer care">
+       <p className="text-sm font-semibold text-white">Cancer care</p>
+       <ul className="mt-4 space-y-2 text-sm text-white/70 sm:space-y-2.5">
+        {careLinks.map((link) => (
+         <li key={link.href}>
+          <Link href={link.href} className="transition-colors hover:text-white">
+           {link.label}
+          </Link>
+         </li>
+        ))}
+       </ul>
+      </nav>
+
+      <nav aria-label="Patient resources">
+       <p className="text-sm font-semibold text-white">Patient resources</p>
+       <ul className="mt-4 space-y-2 text-sm text-white/70 sm:space-y-2.5">
+        {patientLinks.map((link) => (
+         <li key={link.href}>
+          <Link href={link.href} className="transition-colors hover:text-white">
+           {link.label}
+          </Link>
+         </li>
+        ))}
+       </ul>
+      </nav>
      </div>
     </div>
 
-    {/* Bottom Bar */}
-    <div
-     className="pt-8 border-t"
-     style={{ borderColor: 'rgba(255,255,255,0.1)' }}
-    >
-     <p className="text-left text-xs opacity-70 mb-3 max-w-3xl">
-      Information on this website is for general education and does not replace a
-      personal consultation. In an emergency, go to the nearest hospital.
-     </p>
-     <p className="text-left text-sm opacity-80 mb-2">
-      © Dr. Varadharajan V 2026 · {siteConfig.clinicName}, Chennai
-     </p>
-     <p className="text-left text-sm opacity-70">
-      Powered by{' '}
-      <a
-       href="https://www.automizemedialabs.com/"
-       target="_blank"
-       rel="noopener nofollow"
-       className="font-medium hover:underline"
-       style={{ color: 'color-mix(in srgb, var(--color-primary) 45%, white)' }}
-      >
-       Automize Media Labs
-      </a>
-     </p>
+    <div className="border-t pt-5" style={{ borderColor: 'rgba(255,255,255,0.12)' }}>
+     <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+      <p className="max-w-2xl text-xs leading-5 text-white/60">
+       Information on this website is for general education and does not replace a
+       personal consultation. In an emergency, go to the nearest hospital.
+      </p>
+      <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/70">
+       {policyLinks.map((link) => (
+        <Link key={link.href} href={link.href} className="transition-colors hover:text-white">
+         {link.label}
+        </Link>
+       ))}
+      </nav>
+     </div>
+
+     <div className="mt-5 flex flex-col gap-3 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© Dr. Varadharajan V 2026 · {siteConfig.clinicName}, Chennai</p>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+       {siteConfig.socialLinks.map((link) => (
+        <a
+         key={link.platform}
+         href={link.url}
+         target="_blank"
+         rel="noopener noreferrer"
+         className="capitalize transition-colors hover:text-white"
+        >
+         {link.platform}
+        </a>
+       ))}
+       <p className="sm:border-l sm:border-white/20 sm:pl-4">
+        Powered by{' '}
+        <a
+         href="https://www.automizemedialabs.com/"
+         target="_blank"
+         rel="noopener nofollow"
+         className="font-medium text-white/75 transition-colors hover:text-white"
+        >
+         Automize Media Labs
+        </a>
+       </p>
+      </div>
+     </div>
     </div>
    </div>
   </footer>
