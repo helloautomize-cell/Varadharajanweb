@@ -7,7 +7,7 @@
  * themselves. The WhatsApp number comes only from `siteConfig.whatsapp`.
  */
 
-import { siteConfig } from '@/config/site';
+import { allTreatments, siteConfig } from '@/config/site';
 
 export interface BookingValues {
  mode: string;
@@ -16,6 +16,12 @@ export interface BookingValues {
  email: string;
  message: string;
  consent: boolean;
+ /** Treatment slug from allTreatments, or a free-text option label. Optional. */
+ treatment?: string;
+ /** Human-readable preferred day, e.g. "Mon, 8 Dec". Optional. */
+ preferredDay?: string;
+ /** "Morning" or "Afternoon". Optional. */
+ preferredTime?: string;
 }
 
 export interface BookingError {
@@ -99,6 +105,18 @@ export function buildBookingMessage(values: BookingValues): string {
   `*Name:* ${cleanText(values.name)}`,
   `*Phone:* ${cleanText(values.phone)}`,
  ];
+
+ const treatment = values.treatment?.trim();
+ if (treatment) {
+  const known = allTreatments.find((t) => t.slug === treatment);
+  lines.push(`*Need help with:* ${cleanText(known ? known.title : treatment)}`);
+ }
+
+ const preferredDay = cleanText(values.preferredDay ?? '', 60);
+ if (preferredDay) lines.push(`*Preferred day:* ${preferredDay}`);
+
+ const preferredTime = cleanText(values.preferredTime ?? '', 30);
+ if (preferredTime) lines.push(`*Preferred time:* ${preferredTime}`);
 
  const email = cleanText(values.email);
  if (email) lines.push(`*Email:* ${email}`);
