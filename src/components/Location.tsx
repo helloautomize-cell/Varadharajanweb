@@ -82,7 +82,7 @@ export default function Location() {
  return (
   <section
    id="location"
-   className="reveal w-full"
+   className="reveal w-full scroll-mt-24"
    style={{
     padding: 'var(--section-padding-y) 0',
     backgroundColor: 'var(--color-off-white)',

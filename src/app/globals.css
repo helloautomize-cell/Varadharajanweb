@@ -72,8 +72,6 @@ select:focus-visible,
       animation: reveal-in 0.5s ease forwards;
       animation-timeline: view();
       animation-range: entry 0% entry 35%;
-      content-visibility: auto;
-      contain-intrinsic-size: auto 480px;
     }
   }
 
