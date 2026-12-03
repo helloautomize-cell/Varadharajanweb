@@ -14,6 +14,7 @@ const careLinks = [
 const patientLinks = [
  { href: '/about', label: 'About Dr. Varadharajan' },
  { href: '/patients-from-outside-chennai', label: 'Travelling for treatment' },
+ { href: '/watch-and-learn', label: 'Watch & Learn' },
  { href: '/blog', label: 'Blog' },
  { href: '/answers', label: 'Answer pages' },
  { href: '/contact', label: 'Contact' },

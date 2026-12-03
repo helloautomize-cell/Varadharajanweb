@@ -1,7 +1,9 @@
 import InstagramGrid from './InstagramGrid';
 import VideoGrid from './VideoGrid';
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import FollowInstagram from './FollowInstagram';
-import { getInstagramPosts, getVideos, treatmentSocial, HOSPITAL_YOUTUBE } from '@/data/social';
+import { getInstagramPosts, getVideos, treatmentSocial, HOSPITAL_YOUTUBE, WATCH_PAGE_PATH } from '@/data/social';
 
 /** Instagram posts and hospital-channel videos relevant to one treatment page. */
 export default function TreatmentSocial({ slug, title }: { slug: string; title: string }) {
@@ -63,6 +65,17 @@ export default function TreatmentSocial({ slug, title }: { slug: string; title: 
       <VideoGrid videos={videos} location="service_videos" />
      </div>
     )}
+
+    <div className="mt-10 flex justify-center">
+     <Link
+      href={WATCH_PAGE_PATH}
+      className="inline-flex min-h-[44px] items-center gap-2 font-semibold"
+      style={{ color: 'var(--color-primary)' }}
+      data-ga-cta-location="service_watch"
+     >
+      See all videos and reels <ArrowRight size={18} />
+     </Link>
+    </div>
    </div>
   </section>
  );

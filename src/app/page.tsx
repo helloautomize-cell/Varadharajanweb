@@ -6,7 +6,6 @@ import Conferences from '@/components/Conferences';
 import Treatments from '@/components/Treatments';
 import Updates from '@/components/Updates';
 import InstagramFeed from '@/components/InstagramFeed';
-import Videos from '@/components/Videos';
 import Gallery from '@/components/Gallery';
 import FAQ from '@/components/FAQ';
 import Location from '@/components/Location';
@@ -52,7 +51,6 @@ export default function Home() {
    <Conferences />
    <Treatments />
    <Updates />
-   <Videos />
    <InstagramFeed />
    <Gallery />
    <ReviewerLine />

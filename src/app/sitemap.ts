@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
    priority: 0.7,
   },
   {
+   url: `${SITE_URL}/watch-and-learn`,
+   lastModified: LAST_MODIFIED,
+   changeFrequency: 'weekly',
+   priority: 0.7,
+  },
+  {
    url: `${SITE_URL}/book`,
    lastModified: LAST_MODIFIED,
    changeFrequency: 'monthly',

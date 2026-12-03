@@ -21,7 +21,32 @@ export interface InstagramPost {
  postedAt: string;
  excerpt: string;
  image: string;
+ category: InstagramCategory;
+ language: 'en' | 'ta';
 }
+
+export type InstagramCategory =
+ | 'breast'
+ | 'awareness'
+ | 'academic'
+ | 'head-neck'
+ | 'lung'
+ | 'sarcoma'
+ | 'gi'
+ | 'gynae'
+ | 'surgery';
+
+export const CATEGORY_LABELS: Record<InstagramCategory, string> = {
+ breast: 'Breast cancer',
+ awareness: 'Cancer awareness',
+ academic: 'Conferences & teaching',
+ 'head-neck': 'Head & neck',
+ lung: 'Lung & chest',
+ sarcoma: 'Sarcoma',
+ gi: 'GI & peritoneal',
+ gynae: 'Gynaecological',
+ surgery: 'Surgery',
+};
 
 export interface YouTubeVideo {
  id: string;
@@ -32,6 +57,7 @@ export interface YouTubeVideo {
  duration: string | null;
  channel: string;
  featuresDoctor: boolean;
+ description: string | null;
 }
 
 export const INSTAGRAM_PROFILE = {
@@ -47,6 +73,8 @@ export const HOSPITAL_YOUTUBE = {
 const instagram = new Map((instagramData as InstagramPost[]).map((p) => [p.id, p]));
 const youtube = new Map((youtubeData as YouTubeVideo[]).map((v) => [v.id, v]));
 
+export const allInstagramPosts = instagramData as InstagramPost[];
+
 export function getInstagramPosts(ids: string[]): InstagramPost[] {
  return ids.map((id) => instagram.get(id)).filter((p): p is InstagramPost => Boolean(p));
 }
@@ -55,19 +83,11 @@ export function getVideos(ids: string[]): YouTubeVideo[] {
  return ids.map((id) => youtube.get(id)).filter((v): v is YouTubeVideo => Boolean(v));
 }
 
-export const homeInstagram = [
- 'DbUbgG8TgCL',
- 'DaaDfkpzNos',
- 'DewV0SoFa1I',
- 'DfqhEzBC03X',
- 'DZ0Br6hTctH',
- 'DfwGdGpEwqv',
- 'DeCeHpWzbmD',
- 'DgAGQ3wlF77',
-];
+/** Home page teaser: one row. */
+export const homeInstagram = ['DbUbgG8TgCL', 'DaaDfkpzNos', 'DewV0SoFa1I', 'DfqhEzBC03X'];
 
-/** Home page "Videos" section: only videos in which Dr. Varadharajan appears. */
-export const homeVideos = [
+/** /watch-and-learn: videos in which Dr. Varadharajan appears, featured first. */
+export const doctorVideos = [
  '8tF8ImgXjBo',
  'p40SASkSxsg',
  'YGj_LsrazjA',
@@ -75,6 +95,18 @@ export const homeVideos = [
  'jCkym_mbXY8',
  'FDpyrlgc6-U',
 ];
+
+/** /watch-and-learn: treatment-related videos from the hospital channel (not of the doctor). */
+export const hospitalVideos = [
+ 'rqkS7rmfIIU',
+ 'rd8GwUuprjI',
+ 'i9x8mau2kGY',
+ 'Y6CPr4I4n0U',
+ 'r40mrX_v4nE',
+ 'z1lGbvJyKac',
+];
+
+export const WATCH_PAGE_PATH = '/watch-and-learn';
 
 /** Per treatment page (keys are slugs from allTreatments in config/site.ts). */
 export const treatmentSocial: Record<string, { instagram: string[]; youtube: string[] }> = {
