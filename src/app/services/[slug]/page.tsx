@@ -191,7 +191,7 @@ export default async function ServicePage({
        </p>
       </div>
       {photo && (
-       <div className="w-full lg:w-[46%] flex-shrink-0">
+       <div className="order-3 lg:order-none w-full lg:w-[46%] flex-shrink-0">
         <div
          className="relative w-full overflow-hidden aspect-[4/3]"
          style={{
@@ -210,8 +210,8 @@ export default async function ServicePage({
         </div>
        </div>
       )}
-      {/* Mobile-only CTA, after the photo on <lg */}
-      <div className="lg:hidden w-full text-center">
+      {/* Mobile-only CTA, before the photo on <lg */}
+      <div className="order-2 lg:hidden w-full text-center">
        <Link
         href="#location"
         className="inline-block px-8 py-3 text-white font-medium"
@@ -502,7 +502,7 @@ export default async function ServicePage({
    {/* Medical disclaimer */}
    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
     <p
-     className="text-xs"
+     className="text-sm"
      style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
     >
      This page is general education about {treatment.title.toLowerCase()} and is not

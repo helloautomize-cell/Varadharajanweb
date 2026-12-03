@@ -102,7 +102,7 @@ export default function Header() {
 
       {/* Mobile Menu Button */}
       <button
-       className="xl:hidden"
+       className="xl:hidden inline-flex items-center justify-center p-3 -m-3"
        onClick={() => setIsMenuOpen(!isMenuOpen)}
        aria-label="Toggle menu"
       >
@@ -131,6 +131,7 @@ export default function Header() {
        <button
         onClick={() => setIsMenuOpen(false)}
         aria-label="Close menu"
+        className="inline-flex items-center justify-center p-3 -m-3"
        >
         <X size={24} />
        </button>

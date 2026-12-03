@@ -487,7 +487,7 @@ export default async function BlogPostPage({
    {/* Disclaimer + red-flag line */}
    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
     <p
-     className="text-xs mb-3"
+     className="text-sm mb-3"
      style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
     >
      <strong>Seek urgent medical care</strong> for severe bleeding, fever above
@@ -495,7 +495,7 @@ export default async function BlogPostPage({
      that opens or leaks, or any sudden worsening after surgery.
     </p>
     <p
-     className="text-xs"
+     className="text-sm"
      style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
     >
      This article is general medical information only. It is not a diagnosis

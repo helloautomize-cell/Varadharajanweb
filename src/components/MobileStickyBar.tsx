@@ -8,7 +8,7 @@ export default function MobileStickyBar() {
  return (
   <div
    className="fixed bottom-0 left-0 right-0 z-50 lg:hidden"
-   style={{ backgroundColor: 'var(--color-primary-dark)' }}
+   style={{ backgroundColor: 'var(--color-primary-dark)', paddingBottom: 'env(safe-area-inset-bottom)' }}
    data-ga-cta-location="sticky_mobile"
   >
    <div className="flex">
@@ -19,7 +19,7 @@ export default function MobileStickyBar() {
      data-ga-cta-text="Book Now"
     >
      <Phone size={20} />
-     <span className="text-[10px] mt-1">Book Now</span>
+     <span className="text-xs mt-1">Book Now</span>
     </Link>
     <a
      href={`tel:${siteConfig.phone}`}
@@ -27,7 +27,7 @@ export default function MobileStickyBar() {
      style={{ borderColor: 'rgba(255,255,255,0.2)' }}
     >
      <Phone size={20} />
-     <span className="text-[10px] mt-1">Call Now</span>
+     <span className="text-xs mt-1">Call Now</span>
     </a>
     <a
      href={`https://wa.me/${siteConfig.whatsapp}`}
@@ -37,7 +37,7 @@ export default function MobileStickyBar() {
      style={{ borderColor: 'rgba(255,255,255,0.2)' }}
     >
      <MessageCircle size={20} />
-     <span className="text-[11px] mt-1 whitespace-nowrap">WhatsApp</span>
+     <span className="text-xs mt-1 whitespace-nowrap">WhatsApp</span>
     </a>
    </div>
   </div>

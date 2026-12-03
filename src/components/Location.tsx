@@ -171,7 +171,7 @@ export default function Location() {
          </h4>
          <a
           href={`tel:${siteConfig.phone}`}
-          className="text-sm"
+          className="inline-flex min-h-11 items-center py-2 text-sm"
           style={{ color: 'var(--color-primary)' }}
          >
           {siteConfig.displayPhone}
@@ -193,7 +193,7 @@ export default function Location() {
          </h4>
          <a
           href={`mailto:${siteConfig.email}`}
-          className="text-sm"
+          className="inline-flex min-h-11 items-center break-all py-2 text-sm"
           style={{ color: 'var(--color-primary)' }}
          >
           {siteConfig.email}
@@ -220,7 +220,7 @@ export default function Location() {
         href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book a video consultation.')}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-sm underline underline-offset-2"
+        className="inline-flex min-h-11 items-center gap-2 py-2 text-sm underline underline-offset-2"
         style={{ color: 'var(--color-primary)' }}
        >
         <MessageCircle size={16} />
@@ -228,7 +228,7 @@ export default function Location() {
        </a>
        <Link
         href="/patients-from-outside-chennai"
-        className="text-sm underline underline-offset-2"
+        className="inline-flex min-h-11 items-center py-2 text-sm underline underline-offset-2"
         style={{ color: 'var(--color-primary)' }}
         data-ga-event="cta_click"
         data-ga-cta-text="Travelling for treatment?"
@@ -297,7 +297,7 @@ export default function Location() {
         >
          Consultation Type
         </label>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
          {[
           { value: 'in-person', label: 'In-Person Visit' },
           { value: 'video', label: 'Video Consultation' },
@@ -329,7 +329,7 @@ export default function Location() {
         </div>
         {formData.mode === 'video' && (
          <p
-          className="text-xs mt-2"
+          className="text-sm mt-2"
           style={{ color: 'var(--color-text-muted)' }}
          >
           Video consultations take place on WhatsApp. We will message you on
@@ -443,7 +443,7 @@ export default function Location() {
         aria-hidden="true"
        />
 
-       <p className="text-xs" style={{ color: 'var(--color-text-muted)' }}>
+       <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>
         We use your name, phone and message only to arrange this
         consultation. They are not used for marketing and are deleted on
         request. See our Privacy Policy.
@@ -457,7 +457,7 @@ export default function Location() {
          required
          checked={formData.consent}
          onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
-         className="mt-1"
+         className="mt-0.5 h-5 w-5 shrink-0"
         />
         <label
          htmlFor="appt-consent"
@@ -544,7 +544,7 @@ export default function Location() {
           <MessageCircle size={18} />
           Send on WhatsApp
          </button>
-         <p className="text-xs" style={{ color: 'var(--color-text-muted)' }}>
+         <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>
           WhatsApp opens with your details written for you. Press Send in
           WhatsApp to finish.
          </p>
@@ -553,7 +553,7 @@ export default function Location() {
       </form>
 
       <noscript>
-       <p className="text-xs mt-4" style={{ color: 'var(--color-text-muted)' }}>
+       <p className="text-sm mt-4" style={{ color: 'var(--color-text-muted)' }}>
         Online booking needs JavaScript. You can{' '}
         <a
          href={BOOKING_WHATSAPP_GENERIC_URL}

@@ -6,7 +6,7 @@ export default function Hero() {
  return (
   <section
    id="home"
-   className="relative w-full"
+   className="relative w-full overflow-hidden"
    style={{
     padding: 'var(--section-padding-y) 0',
     background: 'linear-gradient(135deg, var(--color-accent-tint) 0%, white 100%)',
@@ -32,10 +32,10 @@ export default function Hero() {
         {siteConfig.heroSubheading}
        </p>
       </div>
-      <div className="flex flex-col sm:flex-row gap-4 pt-4 lg:pt-0 order-3">
+      <div className="flex flex-col sm:flex-row gap-4 pt-4 lg:pt-0 order-2">
        <Link
         href="#location"
-        className="px-8 py-3 text-white font-medium"
+        className="px-8 py-3 text-white font-medium text-center"
         style={{
          backgroundColor: 'var(--color-primary)',
          borderRadius: 'var(--radius-button)',
@@ -60,17 +60,15 @@ export default function Hero() {
      </div>
 
      {/* Right Column - Doctor Photo */}
-     <div className="relative flex justify-center lg:justify-end order-2 lg:order-none">
+     <div className="relative flex justify-center lg:justify-end order-3 lg:order-none">
       <div className="relative w-full max-w-[400px] aspect-square hero-stagger hero-stagger-3">
        {/* Blurred background circle */}
        <div
-        className="absolute rounded-full blur-3xl opacity-50"
+        aria-hidden="true"
+        className="pointer-events-none absolute rounded-full blur-3xl opacity-50"
         style={{
-         width: '500px',
-         height: '500px',
+         inset: '-6%',
          backgroundColor: 'var(--color-accent-tint)',
-         top: '-50px',
-         left: '-50px',
         }}
        />
 

@@ -79,7 +79,7 @@ export default function Updates() {
         </p>
         <a
          href={`tel:${siteConfig.phone}`}
-         className="inline-flex items-center gap-2 font-medium"
+         className="inline-flex min-h-11 min-w-11 items-center gap-2 py-2 pr-3 font-medium"
          style={{ color: 'var(--color-primary)' }}
         >
          Call Us

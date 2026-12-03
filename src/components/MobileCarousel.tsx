@@ -65,14 +65,19 @@ export default function MobileCarousel({
       key={i}
       type="button"
       aria-label={`Go to slide ${i + 1}`}
+      aria-current={i === active ? 'true' : undefined}
       onClick={() => scrollToIndex(i)}
-      className="h-2 rounded-full transition-all"
-      style={{
-       width: i === active ? '24px' : '8px',
-       backgroundColor:
-        i === active ? 'var(--color-primary)' : 'rgba(0,0,0,0.15)',
-      }}
-     />
+      className="flex h-10 w-10 items-center justify-center rounded-full"
+     >
+      <span
+       className="h-2 rounded-full transition-all"
+       style={{
+        width: i === active ? '24px' : '8px',
+        backgroundColor:
+         i === active ? 'var(--color-primary)' : 'rgba(0,0,0,0.15)',
+       }}
+      />
+     </button>
     ))}
    </div>
   </div>

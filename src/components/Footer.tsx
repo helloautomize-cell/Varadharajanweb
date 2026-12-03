@@ -63,7 +63,7 @@ export default function Footer() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Book a video consultation on WhatsApp"
-        className="inline-flex items-center gap-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
+        className="inline-flex min-h-10 items-center gap-2 py-2 text-sm font-medium text-white/80 transition-colors hover:text-white"
        >
         <MessageCircle size={16} aria-hidden="true" />
         WhatsApp consult
@@ -74,14 +74,14 @@ export default function Footer() {
        <div className="flex flex-wrap gap-x-5 gap-y-2">
         <a
          href={`tel:${siteConfig.phone}`}
-         className="flex items-center gap-2.5 transition-colors hover:text-white"
+         className="flex min-h-10 items-center gap-2.5 py-2 transition-colors hover:text-white"
         >
          <Phone size={15} aria-hidden="true" />
          {siteConfig.displayPhone}
         </a>
         <a
          href={`mailto:${siteConfig.email}`}
-         className="flex items-center gap-2.5 break-all transition-colors hover:text-white"
+         className="flex min-h-10 items-center gap-2.5 break-all py-2 transition-colors hover:text-white"
         >
          <Mail size={15} aria-hidden="true" />
          {siteConfig.email}
@@ -89,7 +89,7 @@ export default function Footer() {
        </div>
        <Link
         href="/contact"
-        className="flex items-center gap-2.5 transition-colors hover:text-white"
+        className="flex min-h-10 items-center gap-2.5 py-2 transition-colors hover:text-white"
        >
         <MapPin size={15} aria-hidden="true" />
         {siteConfig.clinicName}, OMR, Tharamani, Chennai
@@ -104,10 +104,10 @@ export default function Footer() {
      <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:gap-x-10 lg:pt-1">
       <nav aria-label="Cancer care">
        <p className="text-sm font-semibold text-white">Cancer care</p>
-       <ul className="mt-4 space-y-2 text-sm text-white/70 sm:space-y-2.5">
+       <ul className="mt-4 space-y-1 text-sm text-white/70">
         {careLinks.map((link) => (
          <li key={link.href}>
-          <Link href={link.href} className="transition-colors hover:text-white">
+          <Link href={link.href} className="inline-flex min-h-10 min-w-10 items-center px-1 py-2 transition-colors hover:text-white">
            {link.label}
           </Link>
          </li>
@@ -117,10 +117,10 @@ export default function Footer() {
 
       <nav aria-label="Patient resources">
        <p className="text-sm font-semibold text-white">Patient resources</p>
-       <ul className="mt-4 space-y-2 text-sm text-white/70 sm:space-y-2.5">
+       <ul className="mt-4 space-y-1 text-sm text-white/70">
         {patientLinks.map((link) => (
          <li key={link.href}>
-          <Link href={link.href} className="transition-colors hover:text-white">
+          <Link href={link.href} className="inline-flex min-h-10 min-w-10 items-center px-1 py-2 transition-colors hover:text-white">
            {link.label}
           </Link>
          </li>
@@ -132,20 +132,20 @@ export default function Footer() {
 
     <div className="border-t pt-5" style={{ borderColor: 'rgba(255,255,255,0.12)' }}>
      <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-      <p className="max-w-2xl text-xs leading-5 text-white/60">
+      <p className="max-w-2xl text-sm leading-6 text-white/60">
        Information on this website is for general education and does not replace a
        personal consultation. In an emergency, go to the nearest hospital.
       </p>
-      <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-white/70">
+      <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
        {policyLinks.map((link) => (
-        <Link key={link.href} href={link.href} className="transition-colors hover:text-white">
+        <Link key={link.href} href={link.href} className="inline-flex min-h-10 min-w-10 items-center px-1 py-2 transition-colors hover:text-white">
          {link.label}
         </Link>
        ))}
       </nav>
      </div>
 
-     <div className="mt-5 flex flex-col gap-3 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+     <div className="mt-5 flex flex-col gap-3 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
       <p>© Dr. Varadharajan V 2026 · {siteConfig.clinicName}, Chennai</p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
        {siteConfig.socialLinks.map((link) => (
@@ -154,7 +154,7 @@ export default function Footer() {
          href={link.url}
          target="_blank"
          rel="noopener noreferrer"
-         className="capitalize transition-colors hover:text-white"
+         className="inline-flex min-h-10 min-w-10 items-center px-1 py-2 capitalize transition-colors hover:text-white"
         >
          {link.platform}
         </a>
