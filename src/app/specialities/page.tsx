@@ -122,9 +122,9 @@ export default function SpecialitiesPage() {
                 >
                   {category.label}
                 </h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {items.map((treatment) => (
-                    <TreatmentCard key={treatment.slug} treatment={treatment} />
+                <div className={items.length === 1 ? 'grid grid-cols-1 gap-6 max-w-3xl' : 'grid grid-cols-1 md:grid-cols-2 gap-6'}>
+                  {items.map((treatment, index) => (
+                    <TreatmentCard key={treatment.slug} treatment={treatment} eager={index < 2} />
                   ))}
                 </div>
               </div>

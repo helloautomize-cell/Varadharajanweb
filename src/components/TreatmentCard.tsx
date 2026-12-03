@@ -4,17 +4,15 @@ import type { Treatment } from '@/config/site';
 
 export default function TreatmentCard({
  treatment,
- imageSize = 72,
+ eager = false,
 }: {
  treatment: Treatment;
- imageSize?: number;
+ eager?: boolean;
 }) {
- const imageHeight = Math.round(imageSize * 0.75);
-
  return (
   <Link
    href={`/services/${treatment.slug}`}
-   className="block p-8 rounded-2xl card-hover"
+   className="group block overflow-hidden rounded-2xl card-hover"
    style={{
     backgroundColor: '#ffffff',
     borderRadius: '16px',
@@ -24,28 +22,30 @@ export default function TreatmentCard({
    data-ga-cta-text={treatment.title}
    data-ga-cta-location="treatment_card"
   >
-   <div className="mb-4">
+   <div className="relative aspect-[16/10] overflow-hidden">
     <Image
-     src={`/images/treatments/photos/v2/${treatment.slug}.webp`}
+     src={`/images/treatments/photos/cards/${treatment.slug}.webp`}
      alt={`${treatment.title} at Iswarya Hospital, Chennai`}
-     width={imageSize}
-     height={imageHeight}
-     className="object-cover"
-     style={{ borderRadius: '12px' }}
+     fill
+     sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 640px"
+     loading={eager ? 'eager' : 'lazy'}
+     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
     />
    </div>
-   <h3
-    className="text-lg font-bold mb-2"
-    style={{ color: 'var(--color-primary-dark)', fontSize: '18px' }}
-   >
-    {treatment.title}
-   </h3>
-   <p
-    className="text-sm leading-relaxed"
-    style={{ color: 'var(--color-text-muted)', fontSize: '15px', lineHeight: '1.6' }}
-   >
-    {treatment.shortDescription}
-   </p>
+   <div className="p-6 sm:p-7">
+    <h3
+     className="text-lg font-bold mb-2"
+     style={{ color: 'var(--color-primary-dark)', fontSize: '18px' }}
+    >
+     {treatment.title}
+    </h3>
+    <p
+     className="text-sm leading-relaxed"
+     style={{ color: 'var(--color-text-muted)', fontSize: '15px', lineHeight: '1.6' }}
+    >
+     {treatment.shortDescription}
+    </p>
+   </div>
   </Link>
  );
 }

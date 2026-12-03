@@ -30,14 +30,14 @@ export default function Treatments() {
         {category.label}
        </h3>
        <div
-        className={`grid gap-6 ${
-         items.length === 4
-          ? 'grid-cols-1 md:grid-cols-2'
-          : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
-        }`}
+        className={
+         items.length === 1
+          ? 'grid grid-cols-1 gap-6 max-w-3xl'
+          : 'grid grid-cols-1 md:grid-cols-2 gap-6'
+        }
        >
         {items.map((treatment) => (
-         <TreatmentCard key={treatment.slug} treatment={treatment} imageSize={60} />
+         <TreatmentCard key={treatment.slug} treatment={treatment} />
         ))}
        </div>
       </div>
