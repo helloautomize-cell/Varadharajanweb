@@ -244,7 +244,7 @@ export const siteConfig: SiteConfig = {
  qualifications: "M.Ch Surgical Oncology, FIAGES, FALS, FMAS, M.S General Surgery, MBBS",
  licenceNumber: "90663-TNMC",
  specialty: "Surgical Oncology",
- phone: "919444246315",
+ phone: "+919444246315",
  displayPhone: "+91 94442 46315",
  email: "dr.varadharajan@gmail.com",
  whatsapp: "919444246315",
