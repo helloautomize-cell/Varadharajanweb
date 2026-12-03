@@ -4,11 +4,15 @@ import Image from 'next/image';
 const updates = [
  {
   image: '/images/update-1.webp',
+  imagePosition: 'center 20%',
+  imageFit: 'cover' as const,
   title: 'Participated as faculty in the CHET SURGICON CME',
   date: 'July 17, 2026',
  },
  {
   image: '/images/update-2.jpg',
+  imagePosition: 'center center',
+  imageFit: 'contain' as const,
   title: 'Thyroid cancer treatment depends on the type and stage of disease',
   date: 'April 18, 2026',
  },
@@ -47,13 +51,17 @@ export default function Updates() {
         boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
        }}
       >
-       <div className="relative h-48">
+       <div className="relative aspect-[4/3]">
         <Image
          src={update.image}
          alt={update.title}
          fill
          sizes="(max-width: 768px) 100vw, 50vw"
-         className="object-cover"
+         className={update.imageFit === 'contain' ? 'object-contain' : 'object-cover'}
+         style={{
+          objectPosition: update.imagePosition,
+          backgroundColor: update.imageFit === 'contain' ? 'var(--color-off-white)' : undefined,
+         }}
         />
        </div>
        <div className="p-6">
