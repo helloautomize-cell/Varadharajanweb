@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { pageGraph } from '@/lib/schema';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -45,11 +46,18 @@ export default function ContactPage() {
      >
       Dr. Varadharajan V consults at {siteConfig.clinicName},{' '}
       {siteConfig.address}. Outpatient hours are {siteConfig.workingHours}.
-      Call{' '}
+      <Link
+       href="/book"
+       className="underline underline-offset-2"
+       style={{ color: 'var(--color-primary)' }}
+      >
+       Book an appointment online
+      </Link>
+      , or call{' '}
       <a href={`tel:${siteConfig.phone}`} className="underline underline-offset-2" style={{ color: 'var(--color-primary)' }}>
        {siteConfig.displayPhone}
-      </a>{' '}
-      to book, or request a video consultation on WhatsApp.
+      </a>
+      . Video consultations are available on WhatsApp.
      </p>
     </div>
    </section>

@@ -2,14 +2,14 @@
 
 import { siteConfig } from '@/config/site';
 import Image from 'next/image';
-import Link from 'next/link';
-import { Phone, Video, User } from 'lucide-react';
+import BookLink from '@/components/BookLink';
+import { Phone, Video } from 'lucide-react';
 
 export default function DoctorProfile() {
  return (
   <section
    id="meet_doctor"
-   className="reveal w-full"
+   className="reveal w-full overflow-hidden"
    style={{
     padding: 'var(--section-padding-y) 0',
     backgroundColor: 'var(--color-off-white)',
@@ -20,25 +20,20 @@ export default function DoctorProfile() {
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
      {/* Left Column - Photo and Info */}
      <div className="space-y-6">
-      <div
-       className="relative"
-       style={{ width: '400px', height: '400px' }}
-      >
+      <div className="relative w-full max-w-[400px] aspect-square">
        {/* Blurred background circle */}
        <div
-        className="absolute rounded-full blur-3xl opacity-50"
+        aria-hidden="true"
+        className="pointer-events-none absolute rounded-full blur-3xl opacity-50"
         style={{
-         width: '500px',
-         height: '500px',
+         inset: '-6%',
          backgroundColor: 'var(--color-accent-tint)',
-         top: '-50px',
-         left: '-50px',
         }}
        />
        
        {/* Doctor Portrait Image */}
        <div
-        className="relative rounded-3xl overflow-hidden"
+        className="relative rounded-3xl overflow-hidden h-full"
         style={{
          boxShadow: '0 20px 40px rgba(0,0,0,0.12)',
          borderRadius: '24px',
@@ -130,7 +125,7 @@ export default function DoctorProfile() {
           ))}
          </div>
          <p
-          className="text-xs mt-2"
+          className="text-sm mt-2"
           style={{ color: 'var(--color-text-muted)' }}
          >
           {siteConfig.memberships.map((m) => `${m.abbr}: ${m.name}`).join(' · ')}
@@ -202,10 +197,9 @@ export default function DoctorProfile() {
         <Phone size={20} />
         Call
        </a>
-       <a
-        href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book a video consultation.')}`}
-        target="_blank"
-        rel="noopener noreferrer"
+       <BookLink
+        mode="video"
+        from="doctor_profile"
         className="flex items-center gap-2 px-6 py-3 rounded-lg font-medium border-2 transition-colors"
         style={{
          borderColor: 'var(--color-primary)',
@@ -214,36 +208,21 @@ export default function DoctorProfile() {
         }}
        >
         <Video size={20} />
-        Video Consult on WhatsApp
-       </a>
-       <Link
-        href="#location"
-        className="flex items-center gap-2 px-6 py-3 rounded-lg font-medium border-2 transition-colors"
-        style={{
-         borderColor: 'var(--color-primary)',
-         color: 'var(--color-primary)',
-         borderRadius: 'var(--radius-button)',
-        }}
-        data-ga-event="book_appointment_click"
-        data-ga-cta-text="In Person"
-       >
-        <User size={20} />
-        In Person
-       </Link>
+        Book a video consultation
+       </BookLink>
       </div>
 
-      <Link
-       href="#location"
+      <BookLink
+       mode="in-person"
+       from="doctor_profile"
        className="block w-full px-8 py-4 text-white font-medium mt-4 text-center"
        style={{
         backgroundColor: 'var(--color-primary)',
         borderRadius: 'var(--radius-button)',
        }}
-       data-ga-event="book_appointment_click"
-       data-ga-cta-text="Book an appointment"
       >
        Book an appointment
-      </Link>
+      </BookLink>
      </div>
     </div>
    </div>

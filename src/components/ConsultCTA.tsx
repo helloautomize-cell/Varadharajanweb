@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
+import BookLink from '@/components/BookLink';
 
 export default function ConsultCTA() {
  return (
@@ -49,19 +49,17 @@ export default function ConsultCTA() {
       >
        Book a consultation with Dr. Varadharajan V and get clear guidance on your treatment options.
       </p>
-      <Link
-       href="#location"
+      <BookLink
+       from="consult_cta"
        className="inline-block px-8 py-3 font-medium"
        style={{
         backgroundColor: '#ffffff',
         color: 'var(--color-primary-dark)',
         borderRadius: 'var(--radius-button)',
        }}
-       data-ga-event="book_appointment_click"
-       data-ga-cta-text="Book an appointment"
       >
        Book an appointment
-      </Link>
+      </BookLink>
      </div>
     </div>
    </div>

@@ -3,7 +3,7 @@ import * as cheerio from 'cheerio';
 
 const BASE = process.env.AUDIT_BASE ?? 'http://localhost:4300';
 const ROUTES = [
-  '/', '/specialities', '/patients-from-outside-chennai', '/privacy', '/terms',
+  '/', '/specialities', '/patients-from-outside-chennai', '/privacy', '/terms', '/book',
   ...['surgical-oncology', 'breast-cancer-surgeries', 'breast-oncoplasty',
     'benign-breast-condition-surgery', 'gi-oncology', 'hipec',
     'laparoscopic-robotic-gi-surgery', 'retroperitoneal-tumor-surgery',

@@ -227,6 +227,11 @@ export const allTreatments: Treatment[] = [
  },
 ];
 
+/** Google Maps directions link using the practice name, not raw coordinates. */
+export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
+ 'Dr Varadharajan V Surgical Oncologist, Iswarya Hospital, Tharamani, Chennai',
+)}`;
+
 export const treatmentCategories: { id: TreatmentCategory; label: string }[] = [
  { id: 'General', label: 'General' },
  { id: 'Breast', label: 'Breast' },

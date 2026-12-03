@@ -10,6 +10,7 @@ import { treatmentSources, procedureSameAs, sourceLabel, WHO_CANCER_FACT_SHEET }
 import { pageGraph, procedureNode, faqNode } from '@/lib/schema';
 import FAQ from '@/components/FAQ';
 import Location from '@/components/Location';
+import BookLink from '@/components/BookLink';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import LinkedParagraph from '@/components/LinkedParagraph';
 import ReviewerLine from '@/components/ReviewerLine';
@@ -165,33 +166,32 @@ export default async function ServicePage({
          {definition}
         </p>
        )}
-       <Link
-        href="#location"
+       <BookLink
+        treatment={treatment.slug}
+        from="service_hero"
         className="hidden lg:inline-block px-8 py-3 text-white font-medium"
         style={{
          backgroundColor: 'var(--color-primary)',
          borderRadius: 'var(--radius-button)',
         }}
-        data-ga-event="book_appointment_click"
-        data-ga-cta-text="Book an appointment"
        >
         Book an appointment
-       </Link>
+       </BookLink>
        <p className="hidden lg:block mt-3 text-sm" style={{ color: 'var(--color-text-muted)' }}>
-        <a
-         href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book a video consultation.')}`}
-         target="_blank"
-         rel="noopener noreferrer"
+        <BookLink
+         mode="video"
+         treatment={treatment.slug}
+         from="service_hero"
          className="inline-flex items-center gap-1 underline underline-offset-2"
          style={{ color: 'var(--color-primary)' }}
         >
          <MessageCircle size={14} />
-         Video consultation available on WhatsApp
-        </a>
+         Book a video consultation
+        </BookLink>
        </p>
       </div>
       {photo && (
-       <div className="w-full lg:w-[46%] flex-shrink-0">
+       <div className="order-3 lg:order-none w-full lg:w-[46%] flex-shrink-0">
         <div
          className="relative w-full overflow-hidden aspect-[4/3]"
          style={{
@@ -210,31 +210,30 @@ export default async function ServicePage({
         </div>
        </div>
       )}
-      {/* Mobile-only CTA, after the photo on <lg */}
-      <div className="lg:hidden w-full text-center">
-       <Link
-        href="#location"
+      {/* Mobile-only CTA, before the photo on <lg */}
+      <div className="order-2 lg:hidden w-full text-center">
+       <BookLink
+        treatment={treatment.slug}
+        from="service_hero"
         className="inline-block px-8 py-3 text-white font-medium"
         style={{
          backgroundColor: 'var(--color-primary)',
          borderRadius: 'var(--radius-button)',
         }}
-        data-ga-event="book_appointment_click"
-        data-ga-cta-text="Book an appointment"
        >
         Book an appointment
-       </Link>
+       </BookLink>
        <p className="mt-3 text-sm" style={{ color: 'var(--color-text-muted)' }}>
-        <a
-         href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book a video consultation.')}`}
-         target="_blank"
-         rel="noopener noreferrer"
+        <BookLink
+         mode="video"
+         treatment={treatment.slug}
+         from="service_hero"
          className="inline-flex items-center gap-1 underline underline-offset-2"
          style={{ color: 'var(--color-primary)' }}
         >
          <MessageCircle size={14} />
-         Video consultation available on WhatsApp
-        </a>
+         Book a video consultation
+        </BookLink>
        </p>
       </div>
      </div>
@@ -416,18 +415,17 @@ export default async function ServicePage({
         {siteConfig.specialty} · {siteConfig.clinicName}
        </p>
       </div>
-      <Link
-       href="#location"
+      <BookLink
+       treatment={treatment.slug}
+       from="service_bottom"
        className="px-6 py-3 text-white font-medium flex-shrink-0"
        style={{
         backgroundColor: 'var(--color-primary)',
         borderRadius: 'var(--radius-button)',
        }}
-       data-ga-event="book_appointment_click"
-       data-ga-cta-text="Book Appointment"
       >
        Book Appointment
-      </Link>
+      </BookLink>
      </div>
     </div>
    </section>
@@ -502,7 +500,7 @@ export default async function ServicePage({
    {/* Medical disclaimer */}
    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
     <p
-     className="text-xs"
+     className="text-sm"
      style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
     >
      This page is general education about {treatment.title.toLowerCase()} and is not

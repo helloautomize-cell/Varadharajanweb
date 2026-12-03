@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, Phone, Menu, X } from 'lucide-react';
 import { siteConfig } from '@/config/site';
+import BookLink from '@/components/BookLink';
 
 export default function Header() {
  const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -13,7 +14,6 @@ export default function Header() {
   { label: 'Home', href: '/' },
   { label: 'About Us', href: '/about' },
   { label: 'Our Specialities', href: '/specialities' },
-  { label: 'Meet Doctor', href: '/about' },
   { label: 'Blog', href: '/blog' },
   { label: 'Answer Pages', href: '/answers' },
   { label: 'Contact Us', href: '/contact' },
@@ -85,24 +85,22 @@ export default function Header() {
       </nav>
 
       {/* CTA Button - Desktop */}
-      <div className="hidden xl:block flex-shrink-0">
-       <Link
-        href="/#location"
+      <div className="hidden lg:block flex-shrink-0">
+       <BookLink
+        from="header"
         className="inline-block px-6 py-2.5 text-white font-medium whitespace-nowrap"
         style={{
          backgroundColor: 'var(--color-primary)',
          borderRadius: 'var(--radius-button)',
         }}
-        data-ga-event="book_appointment_click"
-        data-ga-cta-text="Book an appointment"
        >
         Book an appointment
-       </Link>
+       </BookLink>
       </div>
 
       {/* Mobile Menu Button */}
       <button
-       className="xl:hidden"
+       className="xl:hidden inline-flex items-center justify-center p-3 -m-3"
        onClick={() => setIsMenuOpen(!isMenuOpen)}
        aria-label="Toggle menu"
       >
@@ -131,6 +129,7 @@ export default function Header() {
        <button
         onClick={() => setIsMenuOpen(false)}
         aria-label="Close menu"
+        className="inline-flex items-center justify-center p-3 -m-3"
        >
         <X size={24} />
        </button>
@@ -150,20 +149,17 @@ export default function Header() {
        ))}
       </nav>
 
-      <div className="mt-8">
-       <Link
-        href="/#location"
+      <div className="mt-8" onClick={() => setIsMenuOpen(false)}>
+       <BookLink
+        from="mobile_menu"
         className="block w-full px-6 py-3 text-white font-medium text-center"
         style={{
          backgroundColor: 'var(--color-primary)',
          borderRadius: 'var(--radius-button)',
         }}
-        onClick={() => setIsMenuOpen(false)}
-        data-ga-event="book_appointment_click"
-        data-ga-cta-text="Book an appointment"
        >
         Book an appointment
-       </Link>
+       </BookLink>
       </div>
      </div>
     </div>

@@ -59,6 +59,10 @@ const nextConfig: NextConfig = {
         destination: "/",
         permanent: true,
       },
+      // Legacy booking paths collapse onto the dedicated booking page
+      { source: "/appointment", destination: "/book", permanent: true },
+      { source: "/book-appointment", destination: "/book", permanent: true },
+      { source: "/booking", destination: "/book", permanent: true },
     ];
   },
 };

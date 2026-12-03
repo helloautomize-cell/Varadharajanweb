@@ -20,6 +20,7 @@ import {
  type BlogPost,
 } from '@/lib/blog';
 import { articleGraph } from '@/lib/schema';
+import BookLink from '@/components/BookLink';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQ from '@/components/FAQ';
 import Location from '@/components/Location';
@@ -421,15 +422,13 @@ export default async function BlogPostPage({
      <p className="mb-3" style={{ color: 'var(--color-text-muted)', lineHeight: '1.7' }}>
       If you or a family member is dealing with {post.category.toLowerCase()},
       the safest next step is a personal evaluation.{' '}
-      <Link
-       href="/contact"
+      <BookLink
+       from="blog_next_steps"
        className="underline underline-offset-2 font-medium"
        style={{ color: 'var(--color-primary)' }}
-       data-ga-event="book_appointment_click"
-       data-ga-cta-text="Book an appointment"
       >
        Book an appointment with Dr. Varadharajan
-      </Link>{' '}
+      </BookLink>{' '}
       to review your reports and options.
      </p>
      <p style={{ color: 'var(--color-text-muted)', lineHeight: '1.7' }}>
@@ -487,7 +486,7 @@ export default async function BlogPostPage({
    {/* Disclaimer + red-flag line */}
    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
     <p
-     className="text-xs mb-3"
+     className="text-sm mb-3"
      style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
     >
      <strong>Seek urgent medical care</strong> for severe bleeding, fever above
@@ -495,7 +494,7 @@ export default async function BlogPostPage({
      that opens or leaks, or any sudden worsening after surgery.
     </p>
     <p
-     className="text-xs"
+     className="text-sm"
      style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
     >
      This article is general medical information only. It is not a diagnosis

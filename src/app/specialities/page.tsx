@@ -7,6 +7,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import ReviewerLine from '@/components/ReviewerLine';
 import FAQ from '@/components/FAQ';
 import { pageGraph, faqNode } from '@/lib/schema';
+import BookLink from '@/components/BookLink';
 import { Phone, MessageCircle } from 'lucide-react';
 
 const specialitiesFaqs = [
@@ -80,16 +81,6 @@ export default function SpecialitiesPage() {
             page describing what the treatment involves, who it may suit, and what recovery
             generally looks like.
           </p>
-          <p
-            className="text-lg leading-relaxed mb-4 max-w-4xl"
-            style={{ color: 'var(--color-text-muted)' }}
-          >
-            Senior oncology roles at Sri Ramachandra Institute of Higher Education
-            and Gleneagles Global Health City. For patients unsure of the
-            next step, an in-person consultation or a first opinion by video consultation on
-            WhatsApp is available, and patients travelling from other cities can find practical
-            guidance on this site.
-          </p>
           <p className="text-sm mb-12" style={{ color: 'var(--color-text-muted)' }}>
             Consults in {siteConfig.languages.map((l) => l.name).join(', ')}.{' '}
             <Link
@@ -104,29 +95,32 @@ export default function SpecialitiesPage() {
           </p>
         </div>
 
-        <div className="mb-12">
-          <TreatmentPhotoBand
-            src="/images/hospital/hospital-exterior-banner.webp"
-            caption="Iswarya Hospital, OMR, Chennai"
-          />
-        </div>
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {treatmentCategories.map((category) => {
+          {treatmentCategories.map((category, categoryIndex) => {
             const items = allTreatments.filter((t) => t.category === category.id);
             return (
-              <div key={category.id} id={categoryAnchor(category.id)} className="mb-12 last:mb-0 scroll-mt-24">
-                <h2
-                  className="text-2xl font-bold mb-6"
-                  style={{ color: 'var(--color-primary-dark)' }}
-                >
-                  {category.label}
-                </h2>
-                <div className={items.length === 1 ? 'grid grid-cols-1 gap-6 max-w-3xl' : 'grid grid-cols-1 md:grid-cols-2 gap-6'}>
-                  {items.map((treatment, index) => (
-                    <TreatmentCard key={treatment.slug} treatment={treatment} eager={index < 2} />
-                  ))}
+              <div key={category.id}>
+                <div id={categoryAnchor(category.id)} className={`${categoryIndex === treatmentCategories.length - 1 ? 'mb-0' : 'mb-12'} scroll-mt-24`}>
+                  <h2
+                    className="text-2xl font-bold mb-6"
+                    style={{ color: 'var(--color-primary-dark)' }}
+                  >
+                    {category.label}
+                  </h2>
+                  <div className={items.length === 1 ? 'grid grid-cols-1 gap-6 max-w-3xl' : 'grid grid-cols-1 md:grid-cols-2 gap-6'}>
+                    {items.map((treatment, index) => (
+                      <TreatmentCard key={treatment.slug} treatment={treatment} eager={index < 2} />
+                    ))}
+                  </div>
                 </div>
+                {categoryIndex === 0 && (
+                  <div className="mb-12">
+                    <TreatmentPhotoBand
+                      src="/images/hospital/hospital-exterior-banner.webp"
+                      caption="Iswarya Hospital, OMR, Chennai"
+                    />
+                  </div>
+                )}
               </div>
             );
           })}
@@ -176,6 +170,13 @@ export default function SpecialitiesPage() {
               >
                 Planning your visit
               </h2>
+              <p className="leading-relaxed mb-4" style={{ color: 'var(--color-text-muted)' }}>
+                Senior oncology roles at Sri Ramachandra Institute of Higher Education
+                and Gleneagles Global Health City. For patients unsure of the
+                next step, an in-person consultation or a first opinion by video consultation on
+                WhatsApp is available, and patients travelling from other cities can find practical
+                guidance on this site.
+              </p>
               <ul
                 className="list-disc pl-5 space-y-2 leading-relaxed"
                 style={{ color: 'var(--color-text-muted)' }}
@@ -235,10 +236,9 @@ export default function SpecialitiesPage() {
                 <Phone size={18} />
                 Call {siteConfig.displayPhone}
               </a>
-              <a
-                href={`https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Doctor, I would like to book a video consultation.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
+              <BookLink
+                mode="video"
+                from="cta_block"
                 className="inline-flex items-center justify-center gap-2 px-8 py-3 font-medium text-white"
                 style={{
                   backgroundColor: '#25D366',
@@ -246,8 +246,8 @@ export default function SpecialitiesPage() {
                 }}
               >
                 <MessageCircle size={18} />
-                Video Consult on WhatsApp
-              </a>
+                Book a video consultation
+              </BookLink>
             </div>
           </div>
         </div>

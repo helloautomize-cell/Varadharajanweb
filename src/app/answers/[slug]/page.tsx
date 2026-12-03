@@ -14,6 +14,7 @@ import {
  pageIcon,
  type AnswerPage,
 } from '@/lib/answers';
+import BookLink from '@/components/BookLink';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import FAQ from '@/components/FAQ';
 import Location from '@/components/Location';
@@ -515,15 +516,13 @@ export default async function AnswerPageRoute({
      <p className="mb-3" style={{ color: 'var(--color-text-muted)', lineHeight: '1.7' }}>
       Every patient is different, so the safest next step is a personal
       evaluation.{' '}
-      <Link
-       href="/contact"
+      <BookLink
+       from="answer_next_steps"
        className="underline underline-offset-2 font-medium"
        style={{ color: 'var(--color-primary)' }}
-       data-ga-event="book_appointment_click"
-       data-ga-cta-text="Book an appointment"
       >
        Book an appointment with Dr. Varadharajan
-      </Link>{' '}
+      </BookLink>{' '}
       to review your reports and options.
      </p>
      <p style={{ color: 'var(--color-text-muted)', lineHeight: '1.7' }}>
@@ -575,13 +574,13 @@ export default async function AnswerPageRoute({
    {/* Reviewer, disclaimer + red-flag line */}
    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-4">
     <p
-     className="text-xs mb-3"
+     className="text-sm mb-3"
      style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
     >
      <strong>Author and medical reviewer:</strong> {page.reviewer}
     </p>
     <p
-     className="text-xs mb-3"
+     className="text-sm mb-3"
      style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
     >
      <strong>Seek urgent medical care</strong> for severe bleeding, fever above
@@ -589,7 +588,7 @@ export default async function AnswerPageRoute({
      that opens or leaks, or any sudden worsening after surgery. Call 108 or 112.
     </p>
     <p
-     className="text-xs"
+     className="text-sm"
      style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
     >
      This page is general medical information only. It is not a diagnosis

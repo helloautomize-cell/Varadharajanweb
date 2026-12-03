@@ -18,6 +18,9 @@ export const GA_EVENTS = {
  generateLead: 'generate_lead',
  formSubmitError: 'form_submit_error',
  newsletterSignup: 'newsletter_signup',
+ bookFormView: 'book_form_view',
+ bookFormSubmit: 'book_form_submit',
+ bookingWhatsappOpen: 'booking_whatsapp_open',
 } as const;
 
 export type GAEventName = (typeof GA_EVENTS)[keyof typeof GA_EVENTS];
@@ -40,6 +43,8 @@ export interface GAEventParams {
  form_type?: string;
  placement?: string;
  error_type?: string;
+ consult_mode?: string;
+ treatment?: string;
 }
 
 type DataLayerWindow = Window & {
