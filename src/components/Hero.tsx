@@ -23,20 +23,20 @@ export default function Hero() {
       {/* Mobile: doctor photo at the top of the hero */}
       <div className="relative lg:hidden">
        <div
-        className="relative h-[260px] overflow-hidden sm:h-[380px]"
-        style={{ borderRadius: '160px 160px 24px 24px', background: 'var(--paper-2)', boxShadow: '0 16px 32px rgba(27,40,54,0.14)' }}
+        className="relative aspect-square overflow-hidden sm:mx-auto sm:max-w-[480px]"
+        style={{ borderRadius: '24px', background: 'var(--paper-2)', boxShadow: '0 16px 32px rgba(27,40,54,0.14)' }}
        >
         <Image
          src="/images/doctor/hero-photo.webp"
          alt="Dr. Varadharajan V, Surgical Oncologist at Iswarya Hospital, Chennai"
          fill
-         className="object-cover object-top"
+         className="object-cover"
          sizes="(max-width: 1023px) 100vw, 1px"
          preload
         />
        </div>
        <div
-        className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
+        className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 sm:mx-auto sm:max-w-[456px]"
         style={{ backgroundColor: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(8px)', border: '1px solid var(--line)' }}
        >
         <div className="min-w-0 text-sm leading-snug" style={{ color: 'var(--ink)' }}>
