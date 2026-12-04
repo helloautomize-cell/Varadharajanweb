@@ -17,20 +17,6 @@ export default function Hero() {
    style={{ padding: 'var(--section-padding-y) 0', background: 'var(--paper)' }}
    data-ga-cta-location="hero"
   >
-   {/* Large faint brand word behind the portrait (decorative) */}
-   <span
-    aria-hidden="true"
-    className="pointer-events-none absolute -right-10 top-1/2 hidden -translate-y-1/2 select-none lg:block"
-    style={{
-     fontFamily: 'var(--font-display), Georgia, serif',
-     fontStyle: 'italic',
-     fontSize: '260px',
-     lineHeight: 1,
-     color: 'rgba(46,111,142,0.06)',
-    }}
-   >
-    Care
-   </span>
    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 lg:items-center">
      <div className="space-y-6">
