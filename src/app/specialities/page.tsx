@@ -1,14 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
+import { MessageCircle, Clock, FileText, Plane, Languages, ArrowRight } from 'lucide-react';
 import { allTreatments, treatmentCategories, categoryAnchor, siteConfig } from '@/config/site';
-import TreatmentCard from '@/components/TreatmentCard';
-import TreatmentPhotoBand from '@/components/TreatmentPhotoBand';
+import SpecialityCard from '@/components/SpecialityCard';
+import TreatmentIcon from '@/components/icons/TreatmentIcon';
+import ConcernFinder from '@/components/home/ConcernFinder';
+import WhyChooseUs from '@/components/WhyChooseUs';
+import ConsultCTA from '@/components/ConsultCTA';
+import StatusChip from '@/components/home/StatusChip';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ReviewerLine from '@/components/ReviewerLine';
 import FAQ from '@/components/FAQ';
 import { pageGraph, faqNode } from '@/lib/schema';
-import BookLink from '@/components/BookLink';
-import { Phone, MessageCircle } from 'lucide-react';
+import { askAboutUrl } from '@/lib/whatsapp';
 
 const specialitiesFaqs = [
  {
@@ -47,211 +52,200 @@ const graph = pageGraph({
   extra: [faqNode(`${siteConfig.url}/specialities`, specialitiesFaqs)],
 });
 
+const groupMeta: Record<string, { title: string; intro: string }> = {
+ General: { title: 'Surgical oncology', intro: 'For any solid cancer where an operation is part of the plan.' },
+ Breast: { title: 'Breast', intro: 'Breast lumps, breast cancer, and keeping the shape of the breast where it is safe.' },
+ 'GI & Abdominal': {
+  title: 'Stomach, bowel and abdomen',
+  intro: 'Cancers of the food pipe, stomach, bowel, liver and pancreas, and of the lining of the abdomen.',
+ },
+ 'Gynae, Thoracic & Head-Neck': {
+  title: 'Gynae, chest, head and neck',
+  intro: 'The womb, cervix and ovaries; the lungs and chest; the mouth, throat and thyroid.',
+ },
+};
+
 export default function SpecialitiesPage() {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
-      />
-      <section
-        className="reveal w-full flex-1"
-        style={{
-          padding: 'var(--section-padding-y) 0',
-          backgroundColor: 'var(--color-off-white)',
-        }}
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Breadcrumbs items={[{ name: 'Specialities', path: '/specialities' }]} />
-          <h1
-            className="text-3xl sm:text-4xl font-bold mb-6"
-            style={{ color: 'var(--color-primary-dark)' }}
+ const groups = treatmentCategories
+  .map((c) => ({ ...c, ...groupMeta[c.id], items: allTreatments.filter((t) => t.category === c.id) }))
+  .filter((g) => g.items.length > 0);
+ let n = 0;
+
+ return (
+  <>
+   <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }} />
+
+   {/* Hero */}
+   <section className="w-full" style={{ padding: 'var(--section-padding-y) 0', backgroundColor: 'var(--paper)' }}>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <Breadcrumbs items={[{ name: 'Specialities', path: '/specialities' }]} />
+     <div className="mt-4 grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+      <div>
+       <h1 className="text-[40px] sm:text-6xl lg:text-7xl" style={{ color: 'var(--color-primary-dark)', lineHeight: 1.04 }}>
+        <span className="eyebrow mb-4 block" style={{ fontFamily: 'var(--font-figtree)', letterSpacing: '0.14em', lineHeight: 1.4 }}>
+         Cancer surgery specialities in Chennai
+        </span>
+        {allTreatments.length} treatments. <span className="accent">One</span> surgeon.
+       </h1>
+       <p className="mt-6 max-w-2xl text-lg leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
+        Dr. Varadharajan V treats cancers of the breast, digestive system, womb and ovaries, chest, head and neck, and
+        the lining of the abdomen at Iswarya Hospital, Tharamani. Every plan is made case by case, using open, keyhole or
+        robotic surgery, and major decisions are reviewed by a tumour board. You see the same surgeon from the first
+        consultation to follow-up.
+       </p>
+       {/* Jump chips */}
+       <ul className="mt-8 flex flex-wrap gap-2">
+        {groups.map((g) => (
+         <li key={g.id}>
+          <a
+           href={`#${categoryAnchor(g.id)}`}
+           className="inline-flex min-h-12 items-center gap-2 rounded-full pl-2 pr-4 text-[15px] font-semibold"
+           style={{ backgroundColor: '#ffffff', border: '1px solid var(--line)', color: 'var(--ink)' }}
           >
-            Our Specialities
-          </h1>
-          <p
-            className="text-lg leading-relaxed mb-4 max-w-4xl"
-            style={{ color: 'var(--color-text-muted)' }}
-          >
-            Dr. Varadharajan V is a surgical oncologist at Iswarya Hospital, Tharamani,
-            Chennai, treating cancers of the breast, gastrointestinal tract, gynaecological
-            system, chest, head and neck, and peritoneal surface. Surgery is planned case by
-            case, using open, laparoscopic or robotic techniques, with every major decision
-            reviewed by a multidisciplinary tumour board. Each speciality below links to a
-            page describing what the treatment involves, who it may suit, and what recovery
-            generally looks like.
-          </p>
-          <p className="text-sm mb-12" style={{ color: 'var(--color-text-muted)' }}>
-            Consults in {siteConfig.languages.map((l) => l.name).join(', ')}.{' '}
-            <Link
-              href="/patients-from-outside-chennai"
-              className="underline underline-offset-2"
-              style={{ color: 'var(--color-primary)' }}
-              data-ga-event="cta_click"
-              data-ga-cta-text="Travelling for treatment?"
-            >
-              Travelling for treatment?
-            </Link>
-          </p>
-        </div>
+           <span className="inline-flex h-8 w-8 items-center justify-center rounded-full" style={{ backgroundColor: 'var(--paper-2)', color: 'var(--color-primary-dark)' }}>
+            <TreatmentIcon slug={g.items[0].slug} size={20} />
+           </span>
+           {g.title}
+           <span style={{ color: 'var(--color-text-muted)', fontWeight: 500 }}>{g.items.length}</span>
+          </a>
+         </li>
+        ))}
+       </ul>
+      </div>
+      <ConcernFinder />
+     </div>
+    </div>
+   </section>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {treatmentCategories.map((category, categoryIndex) => {
-            const items = allTreatments.filter((t) => t.category === category.id);
-            return (
-              <div key={category.id}>
-                <div id={categoryAnchor(category.id)} className={`${categoryIndex === treatmentCategories.length - 1 ? 'mb-0' : 'mb-12'} scroll-mt-24`}>
-                  <h2
-                    className="text-2xl font-bold mb-6"
-                    style={{ color: 'var(--color-primary-dark)' }}
-                  >
-                    {category.label}
-                  </h2>
-                  <div className={items.length === 1 ? 'grid grid-cols-1 gap-6 max-w-3xl' : 'grid grid-cols-1 md:grid-cols-2 gap-6'}>
-                    {items.map((treatment, index) => (
-                      <TreatmentCard key={treatment.slug} treatment={treatment} eager={index < 2} />
-                    ))}
-                  </div>
-                </div>
-                {categoryIndex === 0 && (
-                  <div className="mb-12">
-                    <TreatmentPhotoBand
-                      src="/images/hospital/hospital-exterior-banner.webp"
-                      caption="Iswarya Hospital, OMR, Chennai"
-                    />
-                  </div>
-                )}
-              </div>
-            );
-          })}
+   {/* Groups */}
+   {groups.map((g, gi) => (
+    <section
+     key={g.id}
+     id={categoryAnchor(g.id)}
+     className="reveal w-full scroll-mt-24"
+     style={{ padding: 'var(--section-padding-y) 0', backgroundColor: gi % 2 === 0 ? 'var(--paper-2)' : 'var(--paper)' }}
+    >
+     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1fr] lg:items-end">
+       <div>
+        <p className="eyebrow mb-2">{String(gi + 1).padStart(2, '0')} · {g.items.length} {g.items.length === 1 ? 'treatment' : 'treatments'}</p>
+        <h2 className="text-4xl sm:text-5xl" style={{ color: 'var(--color-primary-dark)' }}>
+         {g.title}
+        </h2>
+       </div>
+       <p className="text-lg lg:text-right" style={{ color: 'var(--color-text-muted)' }}>{g.intro}</p>
+      </div>
+      {g.items.length === 1 ? (
+       <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <SpecialityCard treatment={g.items[0]} index={++n} />
+        <figure className="relative min-h-[260px] overflow-hidden rounded-3xl lg:col-span-2">
+         <Image
+          src="/images/hospital/hospital-exterior-banner.webp"
+          alt="Iswarya Hospital on OMR, Tharamani, Chennai"
+          fill
+          sizes="(min-width: 1024px) 800px, 100vw"
+          className="object-cover"
+         />
+         <figcaption
+          className="absolute bottom-4 left-4 rounded-full px-4 py-2 text-sm font-medium"
+          style={{ backgroundColor: 'rgba(255,255,255,0.92)', color: 'var(--ink)' }}
+         >
+          Iswarya Hospital, OMR, Chennai. Where he consults and operates.
+         </figcaption>
+        </figure>
+       </div>
+      ) : (
+       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {g.items.map((t) => (
+         <SpecialityCard key={t.slug} treatment={t} index={++n} />
+        ))}
+       </div>
+      )}
+     </div>
+    </section>
+   ))}
 
-          {/* Planning your visit */}
-          <div className="mb-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div
-              className="p-8 rounded-2xl"
-              style={{
-                backgroundColor: '#ffffff',
-                borderRadius: '16px',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
-              }}
-            >
-              <h2
-                className="text-2xl font-bold mb-4"
-                style={{ color: 'var(--color-primary-dark)' }}
-              >
-                How care is planned
-              </h2>
-              <p className="leading-relaxed mb-3" style={{ color: 'var(--color-text-muted)' }}>
-                Every case is reviewed with a multidisciplinary team, so surgical
-                decisions are coordinated with medical and radiation oncology where
-                they are needed. Where a minimally invasive or robotic approach is
-                appropriate, it is discussed openly alongside the open surgical
-                option, with the choice guided by the stage of disease, prior
-                treatment and overall health.
-              </p>
-              <p className="leading-relaxed" style={{ color: 'var(--color-text-muted)' }}>
-                Consultations are in{' '}
-                {siteConfig.languages.map((l) => l.name).join(', ')}, so patients
-                and families can discuss their diagnosis in the language they are
-                most comfortable with.
-              </p>
-            </div>
-            <div
-              className="p-8 rounded-2xl"
-              style={{
-                backgroundColor: '#ffffff',
-                borderRadius: '16px',
-                boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
-              }}
-            >
-              <h2
-                className="text-2xl font-bold mb-4"
-                style={{ color: 'var(--color-primary-dark)' }}
-              >
-                Planning your visit
-              </h2>
-              <p className="leading-relaxed mb-4" style={{ color: 'var(--color-text-muted)' }}>
-                Senior oncology roles at Sri Ramachandra Institute of Higher Education
-                and Gleneagles Global Health City. For patients unsure of the
-                next step, an in-person consultation or a first opinion by video consultation on
-                WhatsApp is available, and patients travelling from other cities can find practical
-                guidance on this site.
-              </p>
-              <ul
-                className="list-disc pl-5 space-y-2 leading-relaxed"
-                style={{ color: 'var(--color-text-muted)' }}
-              >
-                <li>Outpatient consultations run {siteConfig.workingHours}.</li>
-                <li>
-                  Book by phone on {siteConfig.displayPhone}, or message on WhatsApp
-                  to request an appointment.
-                </li>
-                <li>
-                  A video consultation on WhatsApp can be arranged if you are
-                  travelling from outside Chennai.
-                </li>
-                <li>
-                  Bring previous biopsy reports, scans and discharge summaries so
-                  the consultation is productive.
-                </li>
-              </ul>
-            </div>
-          </div>
+   <WhyChooseUs />
 
-          <ReviewerLine />
+   {/* Planning your visit: bento */}
+   <section className="reveal w-full" style={{ padding: 'var(--section-padding-y) 0', backgroundColor: 'var(--paper)' }}>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <p className="eyebrow mb-3">Planning your visit</p>
+     <h2 className="mb-10 text-4xl sm:text-5xl" style={{ color: 'var(--color-primary-dark)' }}>
+      Small steps that make the first visit <span className="accent">count</span>.
+     </h2>
+     <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+      <div className="rounded-3xl p-6 lg:col-span-2" style={{ backgroundColor: 'var(--color-primary-dark)', color: '#fff' }}>
+       <Clock size={24} aria-hidden="true" style={{ color: '#9ed3ea' }} />
+       <p className="mt-4 text-2xl" style={{ fontFamily: 'var(--font-display), Georgia, serif' }}>OPD hours</p>
+       <p className="mt-2" style={{ color: 'rgba(255,255,255,0.82)' }}>
+        Iswarya Hospital, 110 Rajiv Gandhi Salai (OMR), Tharamani. Consultations by appointment.
+       </p>
+       <div className="mt-4">
+        <StatusChip hours={siteConfig.workingHours} tone="dark" />
+       </div>
+      </div>
+      <div className="rounded-3xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid var(--line)' }}>
+       <FileText size={24} aria-hidden="true" style={{ color: 'var(--color-primary)' }} />
+       <p className="mt-4 text-xl font-semibold" style={{ color: 'var(--ink)' }}>What to bring</p>
+       <ul className="mt-2 space-y-1" style={{ color: 'var(--color-text-muted)' }}>
+        <li>Biopsy reports</li>
+        <li>Scan films and CDs</li>
+        <li>Discharge summaries</li>
+        <li>A list of your medicines</li>
+       </ul>
+      </div>
+      <div className="rounded-3xl p-6" style={{ backgroundColor: '#ffffff', border: '1px solid var(--line)' }}>
+       <Languages size={24} aria-hidden="true" style={{ color: 'var(--color-primary)' }} />
+       <p className="mt-4 text-xl font-semibold" style={{ color: 'var(--ink)' }}>Your language</p>
+       <p className="mt-2" style={{ color: 'var(--color-text-muted)' }}>
+        Consults in {siteConfig.languages.map((l) => l.name).join(', ')}.
+       </p>
+      </div>
+      <div className="rounded-3xl p-6 md:col-span-2" style={{ backgroundColor: '#ffffff', border: '1px solid var(--line)' }}>
+       <Plane size={24} aria-hidden="true" style={{ color: 'var(--color-primary)' }} />
+       <p className="mt-4 text-xl font-semibold" style={{ color: 'var(--ink)' }}>Coming from outside Chennai?</p>
+       <p className="mt-2" style={{ color: 'var(--color-text-muted)' }}>
+        A first opinion by WhatsApp video can help you decide before you travel.
+       </p>
+       <Link
+        href="/patients-from-outside-chennai"
+        className="mt-3 inline-flex min-h-12 items-center gap-2 font-semibold"
+        style={{ color: 'var(--color-primary)' }}
+        data-ga-event="cta_click"
+        data-ga-cta-text="Travelling for treatment?"
+       >
+        Travelling for treatment <ArrowRight size={16} aria-hidden="true" />
+       </Link>
+      </div>
+      <div className="rounded-3xl p-6 md:col-span-2" style={{ backgroundColor: 'var(--paper-2)', border: '1px solid var(--line)' }}>
+       <MessageCircle size={24} aria-hidden="true" style={{ color: 'var(--color-primary)' }} />
+       <p className="mt-4 text-xl font-semibold" style={{ color: 'var(--ink)' }}>Not sure which speciality fits?</p>
+       <p className="mt-2" style={{ color: 'var(--color-text-muted)' }}>
+        Share your reports on WhatsApp and the team will point you to the right consultation. Second opinions on a
+        planned surgery are welcome.
+       </p>
+       <a
+        href={askAboutUrl('which speciality fits my reports')}
+        target="_blank"
+        rel="noopener"
+        className="mt-3 inline-flex min-h-12 items-center gap-2 font-semibold"
+        style={{ color: 'var(--color-primary)' }}
+        data-ga-event="whatsapp_click"
+        data-ga-cta-location="specialities_bento"
+       >
+        Ask on WhatsApp <ArrowRight size={16} aria-hidden="true" />
+       </a>
+      </div>
+     </div>
+    </div>
+   </section>
 
-          <FAQ items={specialitiesFaqs} id="specialities-faq" />
-
-          {/* CTA */}
-          <div
-            className="p-8 rounded-2xl text-center"
-            style={{
-              backgroundColor: '#ffffff',
-              borderRadius: '16px',
-              boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
-            }}
-            data-ga-cta-location="cta_block"
-          >
-            <h2
-              className="text-2xl font-bold mb-3"
-              style={{ color: 'var(--color-primary-dark)' }}
-            >
-              Not sure which speciality fits your diagnosis?
-            </h2>
-            <p className="mb-6" style={{ color: 'var(--color-text-muted)' }}>
-              Share your reports on WhatsApp or by phone and we will guide you to the
-              right consultation. Bring your biopsy report, scans and any previous
-              discharge summaries so the first visit is as productive as possible.
-              Second opinions on a planned surgery are welcome too.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={`tel:${siteConfig.phone}`}
-                className="inline-flex items-center justify-center gap-2 px-8 py-3 text-white font-medium"
-                style={{
-                  backgroundColor: 'var(--color-primary)',
-                  borderRadius: 'var(--radius-button)',
-                }}
-              >
-                <Phone size={18} />
-                Call {siteConfig.displayPhone}
-              </a>
-              <BookLink
-                mode="video"
-                from="cta_block"
-                className="inline-flex items-center justify-center gap-2 px-8 py-3 font-medium text-white"
-                style={{
-                  backgroundColor: '#25D366',
-                  borderRadius: 'var(--radius-button)',
-                }}
-              >
-                <MessageCircle size={18} />
-                Book a video consultation
-              </BookLink>
-            </div>
-          </div>
-        </div>
-      </section>
-    </>
-  );
+   <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+    <ReviewerLine />
+   </div>
+   <FAQ items={specialitiesFaqs} id="specialities-faq" />
+   <ConsultCTA />
+  </>
+ );
 }
