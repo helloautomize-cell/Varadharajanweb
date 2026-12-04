@@ -1,15 +1,24 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { faqs, type FaqItem } from '@/data/faqs';
 
 interface FAQProps {
  items?: FaqItem[];
  id?: string;
+ eyebrow?: string;
+ title?: ReactNode;
+ intro?: string;
 }
 
-export default function FAQ({ items = faqs, id = 'faq' }: FAQProps) {
+export default function FAQ({
+ items = faqs,
+ id = 'faq',
+ eyebrow = 'Frequently asked questions',
+ title = <>Before you <span className="accent">book</span>.</>,
+ intro = 'Plain answers to the questions patients ask most, written by Dr. Varadharajan.',
+}: FAQProps) {
  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
  return (
@@ -23,14 +32,14 @@ export default function FAQ({ items = faqs, id = 'faq' }: FAQProps) {
      className="text-4xl sm:text-5xl text-center mb-4"
      style={{ color: 'var(--color-primary-dark)' }}
     >
-     <span className="eyebrow mb-3 block" style={{ fontFamily: 'var(--font-figtree)' }}>Frequently asked questions</span>
-     Before you <span className="accent">book</span>.
+     <span className="eyebrow mb-3 block" style={{ fontFamily: 'var(--font-figtree)' }}>{eyebrow}</span>
+     {title}
     </h2>
     <p
      className="text-center mb-12"
      style={{ color: 'var(--color-text-muted)' }}
     >
-     Plain answers to the questions patients ask most, written by Dr. Varadharajan.
+     {intro}
     </p>
 
     <div className="space-y-4">
