@@ -157,7 +157,6 @@ export default function Header() {
         height={125}
         className="h-10 w-auto"
         sizes="200px"
-        preload
        />
       </Link>
 
@@ -179,10 +178,10 @@ export default function Header() {
          {specActive && <span aria-hidden="true" className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full" style={{ backgroundColor: 'var(--color-primary)' }} />}
         </button>
 
-        {/* Mega panel: always in the HTML so every treatment link is crawlable */}
+        {/* Rendered on demand; treatment links remain crawlable through /specialities. */}
+        {megaOpen && (
         <div
          id="mega-specialities"
-         hidden={!megaOpen}
          className="absolute inset-x-0 top-full z-50 px-6 pt-2"
         >
          <div
@@ -259,6 +258,7 @@ export default function Header() {
           </div>
          </div>
         </div>
+        )}
        </div>
 
        {linksAfter.map(navLink)}

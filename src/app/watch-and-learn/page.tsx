@@ -161,7 +161,7 @@ export default function WatchAndLearnPage() {
          <div className="overflow-hidden rounded-[35px] bg-black p-2">
           <div className="relative overflow-hidden rounded-[28px]" style={{ aspectRatio: '9/16' }}>
            {heroPost && (
-            <Image src={heroPost.image} alt="" fill priority sizes="250px" className="object-cover" />
+            <Image src={heroPost.image} alt="" fill preload fetchPriority="high" sizes="250px" className="object-cover" />
            )}
            <div className="absolute inset-x-0 top-0 flex items-center gap-2 bg-gradient-to-b from-black/60 to-transparent p-3">
             <Image

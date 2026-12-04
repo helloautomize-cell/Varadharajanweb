@@ -1,6 +1,4 @@
-'use client';
-
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { faqs, type FaqItem } from '@/data/faqs';
 
@@ -19,8 +17,6 @@ export default function FAQ({
  title = <>Before you <span className="accent">book</span>.</>,
  intro = 'Plain answers to the questions patients ask most, written by Dr. Varadharajan.',
 }: FAQProps) {
- const [openIndex, setOpenIndex] = useState<number | null>(null);
-
  return (
   <section
    id={id}
@@ -53,32 +49,22 @@ export default function FAQ({
         boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
        }}
       >
-       <button
-        className="w-full p-6 flex items-center justify-between text-left"
-        aria-expanded={openIndex === index}
-        aria-controls={`${id}-panel-${index}`}
-        onClick={() => setOpenIndex(openIndex === index ? null : index)}
-       >
-        <h3
-         className="font-semibold pr-4"
-         style={{ color: 'var(--color-primary-dark)' }}
-        >
-         {faq.question}
-        </h3>
-        <ChevronDown
-         size={20}
-         style={{
-          color: 'var(--color-primary)',
-          transform: openIndex === index ? 'rotate(180deg)' : 'rotate(0deg)',
-          transition: 'transform 0.2s',
-         }}
-        />
-       </button>
-       <div
-        id={`${id}-panel-${index}`}
-        role="region"
-        className={openIndex === index ? 'px-6 pb-6' : 'hidden px-6 pb-6'}
-       >
+       <details name={`${id}-questions`} className="group">
+        <summary className="flex w-full cursor-pointer list-none items-center justify-between p-6 text-left [&::-webkit-details-marker]:hidden">
+         <span
+          className="pr-4 font-semibold"
+          style={{ color: 'var(--color-primary-dark)' }}
+         >
+          {faq.question}
+         </span>
+         <ChevronDown
+          size={20}
+          aria-hidden="true"
+          className="shrink-0 transition-transform group-open:rotate-180"
+          style={{ color: 'var(--color-primary)' }}
+         />
+        </summary>
+        <div id={`${id}-panel-${index}`} className="px-6 pb-6">
          <p
           className="leading-relaxed"
           style={{ color: 'var(--color-text-muted)', fontSize: '15px', lineHeight: '1.6' }}
@@ -86,6 +72,7 @@ export default function FAQ({
           {faq.answer}
          </p>
         </div>
+       </details>
       </div>
      ))}
     </div>

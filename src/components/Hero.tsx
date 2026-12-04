@@ -19,38 +19,7 @@ export default function Hero() {
   >
    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 lg:items-center">
-     <div className="space-y-6">
-      {/* Mobile: doctor photo at the top of the hero */}
-      <div className="relative lg:hidden">
-       <div
-        className="relative aspect-square overflow-hidden sm:mx-auto sm:max-w-[480px]"
-        style={{ borderRadius: '24px', background: 'var(--paper-2)', boxShadow: '0 16px 32px rgba(27,40,54,0.14)' }}
-       >
-        <Image
-         src="/images/doctor/hero-photo.webp"
-         alt="Dr. Varadharajan V, Surgical Oncologist at Iswarya Hospital, Chennai"
-         fill
-         className="object-cover"
-         sizes="(max-width: 1023px) 100vw, 1px"
-         preload
-        />
-       </div>
-       <div
-        className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 sm:mx-auto sm:max-w-[456px]"
-        style={{ backgroundColor: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(8px)', border: '1px solid var(--line)' }}
-       >
-        <div className="min-w-0 text-sm leading-snug" style={{ color: 'var(--ink)' }}>
-         <p className="font-semibold">{siteConfig.doctorName}</p>
-         <p style={{ color: 'var(--color-text-muted)' }}>M.Ch Surgical Oncology</p>
-        </div>
-        <p className="shrink-0 text-right text-xs leading-snug" style={{ color: 'var(--color-text-muted)' }}>
-         TNMC Reg.
-         <br />
-         No. 90663
-        </p>
-       </div>
-      </div>
-
+     <div className="order-2 lg:order-1 space-y-6">
       <h1
        className="hero-stagger text-[40px] sm:text-6xl lg:text-[76px]"
        style={{ color: 'var(--color-primary-dark)', lineHeight: 1.04 }}
@@ -92,26 +61,42 @@ export default function Hero() {
       <StatusChip hours={siteConfig.workingHours} />
      </div>
 
-     {/* Portrait with annotation cards (desktop) */}
-     <div className="relative hidden lg:flex justify-center">
-      <div className="relative w-full max-w-[420px] hero-stagger hero-stagger-3">
+     <div className="order-1 lg:order-2 relative flex justify-center">
+      <div className="relative w-full max-w-[480px] lg:max-w-[420px]">
        <div
-        className="relative aspect-[4/5] overflow-hidden"
-        style={{ borderRadius: '220px 220px 28px 28px', boxShadow: '0 24px 48px rgba(27,40,54,0.16)', background: 'var(--paper-2)' }}
+        className="relative aspect-square lg:aspect-[4/5] overflow-hidden rounded-[24px] lg:rounded-[220px_220px_28px_28px] shadow-[0_16px_32px_rgba(27,40,54,0.14)] lg:shadow-[0_24px_48px_rgba(27,40,54,0.16)]"
+        style={{ background: 'var(--paper-2)' }}
        >
         <Image
          src="/images/doctor/hero-photo.webp"
          alt="Dr. Varadharajan V, Surgical Oncologist at Iswarya Hospital, Chennai"
          fill
          className="object-cover"
-         sizes="(min-width: 1024px) 420px, 1px"
+         sizes="(max-width: 511px) 90vw, (max-width: 1023px) 480px, 420px"
          preload
+         fetchPriority="high"
         />
        </div>
+
+       <div
+        className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3 lg:hidden"
+        style={{ backgroundColor: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(8px)', border: '1px solid var(--line)' }}
+       >
+        <div className="min-w-0 text-sm leading-snug" style={{ color: 'var(--ink)' }}>
+         <p className="font-semibold">{siteConfig.doctorName}</p>
+         <p style={{ color: 'var(--color-text-muted)' }}>M.Ch Surgical Oncology</p>
+        </div>
+        <p className="shrink-0 text-right text-xs leading-snug" style={{ color: 'var(--color-text-muted)' }}>
+         TNMC Reg.
+         <br />
+         No. 90663
+        </p>
+       </div>
+
        {cards.map((c) => (
         <div
          key={c.label}
-         className={`absolute ${c.pos} max-w-[230px] rounded-2xl px-4 py-3`}
+         className={`absolute ${c.pos} hidden lg:block max-w-[230px] rounded-2xl px-4 py-3`}
          style={{
           backgroundColor: 'rgba(255,255,255,0.92)',
           backdropFilter: 'blur(8px)',

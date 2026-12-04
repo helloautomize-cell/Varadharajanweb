@@ -19,9 +19,10 @@ const figtree = Figtree({
 const fraunces = Fraunces({
  variable: "--font-display",
  subsets: ["latin"],
+ weight: ["500", "600"],
  style: ["normal", "italic"],
- axes: ["opsz"],
  display: "swap",
+ preload: false,
 });
 
 const allowIndexing = process.env.NEXT_PUBLIC_ALLOW_INDEXING !== "false";
@@ -78,10 +79,10 @@ export default function RootLayout({
     <Analytics />
         {/* Vercel Web Analytics: cookieless, no personal data, counts every
             visit regardless of the cookie banner. GA4 stays consent-based. */}
-        <Script id="vercel-web-analytics" strategy="afterInteractive">
+        <Script id="vercel-web-analytics" strategy="lazyOnload">
           {`window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};`}
         </Script>
-        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
+        <Script src="/_vercel/insights/script.js" strategy="lazyOnload" />
    </body>
   </html>
  );

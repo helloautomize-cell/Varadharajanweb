@@ -28,7 +28,7 @@ export const metadata: Metadata = {
  },
 };
 
-function PostCard({ post }: { post: BlogPost }) {
+function PostCard({ post, eager = false }: { post: BlogPost; eager?: boolean }) {
  return (
   <Link
    href={`/blog/${post.slug}`}
@@ -44,8 +44,9 @@ function PostCard({ post }: { post: BlogPost }) {
      alt={post.imageAlt}
      width={1280}
      height={720}
-     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+     sizes="(max-width: 767px) 90vw, (max-width: 1200px) 50vw, 33vw"
      className="object-cover w-full h-auto"
+     {...(eager ? { preload: true, fetchPriority: 'high' as const } : {})}
     />
    </div>
    <div className="p-5">
@@ -84,6 +85,7 @@ function PostCard({ post }: { post: BlogPost }) {
 
 export default function BlogIndex() {
  const graph = blogIndexGraph(posts.map((p) => ({ slug: p.slug, title: p.title })));
+ const firstPostSlug = pillars.find((p) => p.cluster === clusters[0]?.n)?.slug;
 
  return (
   <>
@@ -140,7 +142,7 @@ export default function BlogIndex() {
        </h2>
        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {[pillar, ...subs].map((p) => (
-         <PostCard key={p.slug} post={p} />
+         <PostCard key={p.slug} post={p} eager={p.slug === firstPostSlug} />
         ))}
        </div>
       </div>

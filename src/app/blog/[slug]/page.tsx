@@ -302,8 +302,9 @@ export default async function BlogPostPage({
        alt={post.imageAlt}
        width={1280}
        height={720}
-       priority
-       sizes="(max-width: 1024px) 100vw, 896px"
+       preload
+       fetchPriority="high"
+       sizes="(max-width: 1023px) 90vw, 896px"
        className="object-cover w-full h-auto"
       />
      </div>

@@ -66,8 +66,9 @@ export default function AboutPage() {
         width={220}
         height={220}
         className="w-full h-full object-cover"
-        sizes="(min-width: 252px) 220px, calc(100vw - 32px)"
+        sizes="(min-width: 252px) 220px, 90vw"
         preload
+        fetchPriority="high"
        />
       </div>
       <div>

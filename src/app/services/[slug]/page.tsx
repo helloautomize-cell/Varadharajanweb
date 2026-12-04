@@ -205,8 +205,10 @@ export default async function ServicePage({
           src={photo}
           alt={treatment.title}
           fill
-          sizes="(max-width: 1024px) 100vw, 560px"
+          sizes="(max-width: 1023px) 90vw, 560px"
           className="object-cover"
+          preload
+          fetchPriority="high"
          />
         </div>
        </div>

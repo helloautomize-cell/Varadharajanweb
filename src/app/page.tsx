@@ -40,10 +40,6 @@ const graph = pageGraph({
 export default function Home() {
  return (
   <div className="flex flex-col flex-1">
-   <script
-    type="application/ld+json"
-    dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
-   />
    <Hero />
    <CredentialsMarquee />
    <WhyChooseUs />
@@ -57,6 +53,10 @@ export default function Home() {
    <FAQ />
    <ConsultCTA />
    <Location />
+   <script
+    type="application/ld+json"
+    dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
+   />
   </div>
  );
 }
