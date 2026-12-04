@@ -20,19 +20,34 @@ export default function Hero() {
    <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 lg:items-center">
      <div className="space-y-6">
-      {/* Mobile: compact doctor card so his face is visible before the first scroll */}
-      <div className="flex items-center gap-3 lg:hidden">
-       <Image
-        src="/images/doctor/consult-photo.webp"
-        alt="Dr. Varadharajan V"
-        width={64}
-        height={64}
-        className="h-16 w-16 rounded-full object-cover"
-        style={{ border: '3px solid #ffffff', boxShadow: '0 4px 12px rgba(0,0,0,0.12)' }}
-       />
-       <div className="text-sm leading-snug" style={{ color: 'var(--ink)' }}>
-        <p className="font-semibold">{siteConfig.doctorName}</p>
-        <p style={{ color: 'var(--color-text-muted)' }}>M.Ch Surgical Oncology · TNMC Reg. No. 90663</p>
+      {/* Mobile: doctor photo at the top of the hero */}
+      <div className="relative lg:hidden">
+       <div
+        className="relative h-[260px] overflow-hidden sm:h-[380px]"
+        style={{ borderRadius: '160px 160px 24px 24px', background: 'var(--paper-2)', boxShadow: '0 16px 32px rgba(27,40,54,0.14)' }}
+       >
+        <Image
+         src="/images/doctor/hero-photo.webp"
+         alt="Dr. Varadharajan V, Surgical Oncologist at Iswarya Hospital, Chennai"
+         fill
+         className="object-cover object-top"
+         sizes="(max-width: 1023px) 100vw, 1px"
+         preload
+        />
+       </div>
+       <div
+        className="absolute inset-x-3 bottom-3 flex items-center justify-between gap-3 rounded-2xl px-4 py-3"
+        style={{ backgroundColor: 'rgba(255,255,255,0.92)', backdropFilter: 'blur(8px)', border: '1px solid var(--line)' }}
+       >
+        <div className="min-w-0 text-sm leading-snug" style={{ color: 'var(--ink)' }}>
+         <p className="font-semibold">{siteConfig.doctorName}</p>
+         <p style={{ color: 'var(--color-text-muted)' }}>M.Ch Surgical Oncology</p>
+        </div>
+        <p className="shrink-0 text-right text-xs leading-snug" style={{ color: 'var(--color-text-muted)' }}>
+         TNMC Reg.
+         <br />
+         No. 90663
+        </p>
        </div>
       </div>
 
