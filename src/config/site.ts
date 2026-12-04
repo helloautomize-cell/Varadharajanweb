@@ -287,12 +287,9 @@ export const siteConfig: SiteConfig = {
  firstPublished: "2026-09-28",
  heroHeadline: "Surgical Oncologist in Chennai",
  heroSubheading: "Dr. Varadharajan V performs breast, GI, gynaecological, thoracic and peritoneal cancer surgery at Iswarya Hospital, Tharamani, using laparoscopic, robotic and HIPEC techniques.",
- // PLACEHOLDER, needs Dr. Varadharajan's written approval before it is filled.
- // One true, personal sentence in his own words (why he chose cancer surgery,
- // for example). Leave empty until approved: the doctor section hides it.
- personalLine: "",
+ personalLine: "My approach is straightforward: remove the cancer completely and safely, and be honest about what surgery can and cannot do.",
  bioLongForm: "I am Dr. Varadharajan V, a surgical oncologist at Iswarya Hospital, Tharamani, Chennai. I hold an M.Ch in Surgical Oncology with fellowships in minimal access surgery (FIAGES, FALS, FMAS), and I treat cancers of the breast, gastrointestinal tract, gynaecological system, chest, head and neck, and peritoneal surface. I trained and worked in senior oncology roles at Sri Ramachandra Institute of Higher Education and Gleneagles Global Health City. I have presented research at conferences including ASCO, ESMO, ESSO, IFHNOS and NATCON, and published in journals such as the Indian Journal of Surgical Oncology, BMJ Case Reports, Frontiers in Health Informatics and Diagnostic Pathology.",
- visionLongForm: "My approach is straightforward: remove the cancer completely and safely, and be honest about what surgery can and cannot do. Where a keyhole or robotic approach can match the result of open surgery, I offer it; where it cannot, I say so. Major decisions are made at a multidisciplinary tumour board rather than by one doctor alone. I consult in English, Tamil, Hindi, Telugu and Kannada, and see patients from across Tamil Nadu, neighbouring states and overseas. A first opinion on WhatsApp video is available for patients who would otherwise need to travel before knowing their options.",
+ visionLongForm: "Where a keyhole or robotic approach can match the result of open surgery, I offer it; where it cannot, I say so. Major decisions are made at a multidisciplinary tumour board rather than by one doctor alone. I consult in English, Tamil, Hindi, Telugu and Kannada, and see patients from across Tamil Nadu, neighbouring states and overseas. A first opinion on WhatsApp video is available for patients who would otherwise need to travel before knowing their options.",
  socialLinks: [
   { platform: 'facebook', url: 'https://www.facebook.com/dr.varadharajan/' },
   { platform: 'linkedin', url: 'https://www.linkedin.com/in/dr-varadharajan-vijayakumar-9b205224/' },

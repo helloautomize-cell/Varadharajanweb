@@ -88,6 +88,15 @@ export default function AboutPage() {
       </div>
      </div>
 
+     {siteConfig.personalLine && (
+      <blockquote
+       className="border-l-2 pl-5 text-xl sm:text-2xl mb-8"
+       style={{ borderColor: 'var(--color-primary)', fontFamily: 'var(--font-display), Georgia, serif', fontStyle: 'italic', color: 'var(--color-primary-dark)', lineHeight: '1.5' }}
+      >
+       {siteConfig.personalLine}
+      </blockquote>
+     )}
+
      <p className="text-lg leading-relaxed mb-4" style={{ color: 'var(--color-text-muted)', lineHeight: '1.8' }}>
       {siteConfig.bioLongForm}
      </p>
