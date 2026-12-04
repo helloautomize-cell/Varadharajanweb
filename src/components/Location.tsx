@@ -17,10 +17,11 @@ export default function Location() {
   >
    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h2
-     className="text-3xl sm:text-4xl font-bold text-center mb-12"
+     className="text-4xl sm:text-5xl text-center mb-12"
      style={{ color: 'var(--color-primary-dark)' }}
     >
-     Location & Contact
+     <span className="eyebrow mb-3 block" style={{ fontFamily: 'var(--font-figtree)' }}>Location and contact</span>
+     Find us in <span className="accent">Tharamani</span>.
     </h2>
 
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
@@ -38,7 +39,7 @@ export default function Location() {
        className="text-xl font-bold mb-6"
        style={{ color: 'var(--color-primary-dark)' }}
       >
-       Contact Information
+       Contact details
       </h3>
 
       <div className="space-y-6">
@@ -178,7 +179,7 @@ export default function Location() {
        className="text-xl font-bold mb-3"
        style={{ color: 'var(--color-primary-dark)' }}
       >
-       Book an Appointment
+       Book an appointment
       </h3>
       <p
        className="text-sm mb-6"

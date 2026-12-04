@@ -1,100 +1,124 @@
-'use client';
-
-import { Stethoscope, ShieldCheck, HeartHandshake, Microscope, Users, Award } from 'lucide-react';
-
-const features = [
+/**
+ * "Listen, Look, Plan": the consultation story (kit v3, D1.3 / D5.4).
+ * Server-rendered; three steps stack on mobile. Each vignette is labelled
+ * as an example and contains no patient data.
+ */
+const steps = [
  {
-  icon: Stethoscope,
-  title: "Focused Surgical Oncology Practice",
-  description: "Focused practice in surgical oncology across breast, GI, gynecologic, thoracic and peritoneal cancers."
+  n: '01',
+  tag: 'Listen',
+  title: 'You tell your story first.',
+  body: 'Your first consultation starts with your symptoms, your reports and your questions. Bring every scan, biopsy and discharge summary you have. Nothing is decided before Dr. Varadharajan has examined you.',
  },
  {
-  icon: ShieldCheck,
-  title: "Robotic & Minimally Invasive Surgery",
-  description: "Techniques that may reduce pain and shorten recovery for suitable cases, when they can match open surgery's result."
+  n: '02',
+  tag: 'Look',
+  title: 'Every report, read again.',
+  body: 'He goes through your scans and biopsy with you, in plain words. Dr. Varadharajan decides the right tests and treatment for you after examining you, and says so when the picture is not yet clear.',
  },
  {
-  icon: HeartHandshake,
-  title: "Multidisciplinary Approach",
-  description: "Coordinated care with medical and radiation oncology for a complete treatment plan."
+  n: '03',
+  tag: 'Plan',
+  title: 'Decided as a team.',
+  body: 'Major decisions go to a tumour board with medical and radiation oncologists. You leave knowing your options, what each involves, and what surgery can and cannot do.',
  },
- {
-  icon: Users,
-  title: "Ethical, Patient-First Care",
-  description: "Clear communication and honest guidance at every step of the journey."
- },
- {
-  icon: Award,
-  title: "Specialised Fellowship Training",
-  description: "FIAGES, FALS and FMAS fellowships in advanced laparoscopic and endoscopic oncology."
- },
- {
-  icon: Microscope,
-  title: "Academic & Research Active",
-  description: "Regular presenter at ASCO, ESMO, ESSO and IFHNOS with published research."
- }
 ];
+
+function Vignette({ step }: { step: string }) {
+ const box = 'rounded-2xl p-4 text-sm';
+ const boxStyle = { backgroundColor: '#ffffff', border: '1px solid var(--line)', color: 'var(--ink)' };
+ if (step === 'Listen') {
+  return (
+   <div className={box} style={boxStyle}>
+    <div className="space-y-2">
+     <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2" style={{ backgroundColor: 'var(--paper-2)' }}>
+      I found a lump about a month ago.
+     </p>
+     <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-sm px-3 py-2" style={{ backgroundColor: 'var(--paper-2)' }}>
+      My biopsy report is here.
+     </p>
+     <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-sm px-3 py-2 text-white" style={{ backgroundColor: 'var(--color-primary)' }}>
+      Noted: lump, 4 weeks, biopsy done.
+     </p>
+    </div>
+    <p className="eyebrow mt-3" style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Example only</p>
+   </div>
+  );
+ }
+ if (step === 'Look') {
+  return (
+   <div className={box} style={boxStyle}>
+    <ul className="space-y-2">
+     {['Scan reviewed', 'Biopsy reviewed', 'Stage worked out', 'Further tests, only if needed'].map((t, i) => (
+      <li key={t} className="flex items-center gap-2">
+       <span
+        aria-hidden="true"
+        className="inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] text-white"
+        style={{ backgroundColor: i < 3 ? '#1f9d55' : 'var(--line)' }}
+       >
+        {i < 3 ? '✓' : ''}
+       </span>
+       {t}
+      </li>
+     ))}
+    </ul>
+    <p className="eyebrow mt-3" style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Example review</p>
+   </div>
+  );
+ }
+ return (
+  <div className={box} style={boxStyle}>
+   <div className="grid grid-cols-3 gap-2 text-center">
+    {['Option A', 'Option B', 'Option C'].map((o) => (
+     <p key={o} className="rounded-xl px-2 py-3 font-semibold" style={{ backgroundColor: 'var(--paper-2)' }}>
+      {o}
+     </p>
+    ))}
+   </div>
+   <p className="mt-3">Every option explained. You choose.</p>
+   <p className="eyebrow mt-2" style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Example only</p>
+  </div>
+ );
+}
 
 export default function WhyChooseUs() {
  return (
   <section
    id="why_choose"
    className="reveal w-full"
-   style={{
-    padding: 'var(--section-padding-y) 0',
-    backgroundColor: 'var(--color-off-white)',
-   }}
+   style={{ padding: 'var(--section-padding-y) 0', backgroundColor: 'var(--paper-2)' }}
   >
    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2
-     className="text-3xl sm:text-4xl font-bold text-center mb-12"
-     style={{ color: 'var(--color-primary-dark)' }}
-    >
-     How treatment is planned here
-    </h2>
-
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-     {features.map((feature, index) => {
-      const Icon = feature.icon;
-      return (
-       <div
-        key={index}
-        className="p-8 rounded-2xl card-hover"
-        style={{
-         backgroundColor: '#ffffff',
-         borderRadius: '16px',
-         boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
-        }}
-       >
-        <div
-         className="w-14 h-14 rounded-full flex items-center justify-center mb-4"
-         style={{ backgroundColor: 'var(--color-accent-tint)' }}
-        >
-         <Icon
-          size={28}
-          style={{ color: 'var(--color-primary)' }}
-         />
-        </div>
-        <h3
-         className="text-lg font-bold mb-3"
-         style={{ color: 'var(--color-primary-dark)', fontSize: '18px' }}
-        >
-         {feature.title}
-        </h3>
-        <p
-         className="leading-relaxed"
-         style={{ 
-          color: 'var(--color-text-muted)',
-          fontSize: '15px',
-          lineHeight: '1.6'
-         }}
-        >
-         {feature.description}
-        </p>
-       </div>
-      );
-     })}
+    <div className="max-w-2xl mb-12">
+     <p className="eyebrow mb-3">Your first visit</p>
+     <h2 className="text-4xl sm:text-5xl" style={{ color: 'var(--color-primary-dark)' }}>
+      Listen. Look. Then <span className="accent">plan</span>.
+     </h2>
+     <p className="mt-4 text-lg" style={{ color: 'var(--color-text-muted)' }}>
+      How treatment is planned here, before any operation is discussed.
+     </p>
     </div>
+
+    <ol className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+     {steps.map((s) => (
+      <li key={s.n} className="flex flex-col gap-4">
+       <div className="flex items-baseline gap-3 border-t pt-4" style={{ borderColor: 'var(--color-primary)' }}>
+        <span className="eyebrow">Step {s.n}</span>
+        <span className="eyebrow" style={{ color: 'var(--color-text-muted)' }}>{s.tag}</span>
+       </div>
+       <h3
+        className="text-2xl"
+        style={{ fontFamily: 'var(--font-display), Georgia, serif', color: 'var(--color-primary-dark)', fontWeight: 600 }}
+       >
+        {s.title}
+       </h3>
+       <p style={{ color: 'var(--color-text-muted)', fontSize: '17px', lineHeight: 1.65 }}>{s.body}</p>
+       <div className="mt-auto">
+        <Vignette step={s.tag} />
+       </div>
+      </li>
+     ))}
+    </ol>
    </div>
   </section>
  );

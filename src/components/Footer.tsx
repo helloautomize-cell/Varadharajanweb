@@ -14,6 +14,7 @@ const careLinks = [
 const patientLinks = [
  { href: '/about', label: 'About Dr. Varadharajan' },
  { href: '/patients-from-outside-chennai', label: 'Travelling for treatment' },
+ { href: '/watch-and-learn', label: 'Watch & Learn' },
  { href: '/blog', label: 'Blog' },
  { href: '/answers', label: 'Answer pages' },
  { href: '/contact', label: 'Contact' },
@@ -24,6 +25,9 @@ const policyLinks = [
  { href: '/medical-disclaimer', label: 'Medical disclaimer' },
  { href: '/terms', label: 'Terms of use' },
  { href: '/privacy', label: 'Privacy policy' },
+ { href: '/patient-rights', label: 'Patient rights' },
+ { href: '/appointments', label: 'Appointments and cancellation' },
+ { href: '/accessibility', label: 'Accessibility' },
 ];
 
 export default function Footer() {
@@ -132,7 +136,7 @@ export default function Footer() {
      <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
       <p className="max-w-2xl text-sm leading-6 text-white/60">
        Information on this website is for general education and does not replace a
-       personal consultation. In an emergency, go to the nearest hospital.
+       personal consultation. In an emergency, call 108 or 112, or go to the nearest hospital.
       </p>
       <nav aria-label="Legal" className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
        {policyLinks.map((link) => (

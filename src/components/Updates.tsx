@@ -1,4 +1,3 @@
-import { siteConfig } from '@/config/site';
 import Image from 'next/image';
 
 const updates = [
@@ -28,16 +27,17 @@ export default function Updates() {
   >
    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h2
-     className="text-3xl sm:text-4xl font-bold text-center mb-4"
+     className="text-4xl sm:text-5xl text-center mb-4"
      style={{ color: 'var(--color-primary-dark)' }}
     >
-     Updates
+     <span className="eyebrow mb-3 block" style={{ fontFamily: 'var(--font-figtree)' }}>Updates</span>
+     Recent <span className="accent">news</span>.
     </h2>
     <p
      className="text-center mb-12"
      style={{ color: 'var(--color-text-muted)' }}
     >
-     Stay informed with our latest updates, posts and healthcare news.
+     Talks, teaching and short notes from Dr. Varadharajan.
     </p>
 
     <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -77,13 +77,6 @@ export default function Updates() {
         >
          {update.date}
         </p>
-        <a
-         href={`tel:${siteConfig.phone}`}
-         className="inline-flex min-h-11 min-w-11 items-center gap-2 py-2 pr-3 font-medium"
-         style={{ color: 'var(--color-primary)' }}
-        >
-         Call Us
-        </a>
        </div>
       </div>
      ))}

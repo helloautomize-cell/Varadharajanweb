@@ -27,6 +27,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
    priority: 0.7,
   },
   {
+   url: `${SITE_URL}/watch-and-learn`,
+   lastModified: LAST_MODIFIED,
+   changeFrequency: 'weekly',
+   priority: 0.7,
+  },
+  {
    url: `${SITE_URL}/book`,
    lastModified: LAST_MODIFIED,
    changeFrequency: 'monthly',
@@ -52,6 +58,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   },
   {
    url: `${SITE_URL}/medical-disclaimer`,
+   lastModified: LAST_MODIFIED,
+   changeFrequency: 'yearly',
+   priority: 0.3,
+  },
+  {
+   url: `${SITE_URL}/patient-rights`,
+   lastModified: LAST_MODIFIED,
+   changeFrequency: 'yearly',
+   priority: 0.3,
+  },
+  {
+   url: `${SITE_URL}/appointments`,
+   lastModified: LAST_MODIFIED,
+   changeFrequency: 'yearly',
+   priority: 0.3,
+  },
+  {
+   url: `${SITE_URL}/accessibility`,
    lastModified: LAST_MODIFIED,
    changeFrequency: 'yearly',
    priority: 0.3,

@@ -16,6 +16,7 @@ import LinkedParagraph from '@/components/LinkedParagraph';
 import ReviewerLine from '@/components/ReviewerLine';
 import Byline from '@/components/Byline';
 import TreatmentCard from '@/components/TreatmentCard';
+import TreatmentSocial from '@/components/social/TreatmentSocial';
 
 export const dynamicParams = false;
 
@@ -429,6 +430,8 @@ export default async function ServicePage({
      </div>
     </div>
    </section>
+
+   <TreatmentSocial slug={slug} title={treatment.title} />
 
    {/* Page-specific FAQs */}
    {pageFaqs.length > 0 && <FAQ items={pageFaqs} id="service-faq" />}

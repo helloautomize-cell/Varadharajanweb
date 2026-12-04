@@ -5,7 +5,7 @@ import DoctorProfile from '@/components/DoctorProfile';
 import Conferences from '@/components/Conferences';
 import Treatments from '@/components/Treatments';
 import Updates from '@/components/Updates';
-import Videos from '@/components/Videos';
+import InstagramFeed from '@/components/InstagramFeed';
 import Gallery from '@/components/Gallery';
 import FAQ from '@/components/FAQ';
 import Location from '@/components/Location';
@@ -13,7 +13,7 @@ import ConsultCTA from '@/components/ConsultCTA';
 import { faqs } from '@/data/faqs';
 import { siteConfig } from '@/config/site';
 import { pageGraph, faqNode } from '@/lib/schema';
-import StatsStrip from '@/components/StatsStrip';
+import CredentialsMarquee from '@/components/home/CredentialsMarquee';
 import ReviewerLine from '@/components/ReviewerLine';
 
 export const metadata: Metadata = {
@@ -45,18 +45,18 @@ export default function Home() {
     dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
    />
    <Hero />
-   <StatsStrip />
+   <CredentialsMarquee />
    <WhyChooseUs />
+   <Treatments />
    <DoctorProfile />
    <Conferences />
-   <Treatments />
-   <Updates />
-   <Videos />
    <Gallery />
+   <InstagramFeed />
+   <Updates />
    <ReviewerLine />
    <FAQ />
-   <Location />
    <ConsultCTA />
+   <Location />
   </div>
  );
 }

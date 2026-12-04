@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm paper surfaces (kit v3, mood A: editorial warm) */
+  --paper: #f8f4ee;
+  --paper-2: #f1ebe2;
+  --ink: #1b2836;
+  --line: #e4dccf;
+  --background: var(--paper);
+  --foreground: var(--ink);
   --color-primary: #2e6f8e;
   --color-primary-dark: #1e3a5f;
   --color-accent-tint: color-mix(in srgb, var(--color-primary) 8%, white);
-  --color-off-white: #f7fbff;
+  --color-off-white: var(--paper-2);
   --color-text-muted: #4b5563;
   --radius-button: 10px;
   --section-padding-y: 64px;
@@ -27,6 +32,57 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Editorial display headings with one italic accent word per heading */
+h1,
+h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.accent {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+.eyebrow {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Live "Open now" dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #1f9d55;
+  box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.18);
+}
+
+/* Credentials marquee: CSS only, paused on hover/focus, static under reduced motion */
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 50s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 body {
@@ -108,6 +164,97 @@ select:focus-visible,
 }
 
 @keyframes reveal-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Watch & Learn page (/watch-and-learn) ---------- */
+.wl-hero {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(94, 178, 214, 0.35), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(46, 111, 142, 0.55), transparent 60%),
+    linear-gradient(135deg, #0f2440 0%, #1e3a5f 45%, #2e6f8e 100%);
+}
+.wl-grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 70% 30%, black 20%, transparent 75%);
+}
+.wl-glass {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.wl-gradient-text {
+  background: linear-gradient(90deg, #9ee0f5, #ffffff 55%, #ffd2e4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wl-ring {
+  background: conic-gradient(from 0deg, #f9ce34, #ee2a7b, #6228d7, #f9ce34);
+}
+.wl-card {
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+.wl-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(15, 36, 64, 0.16);
+}
+.wl-chip[aria-pressed='true'] {
+  background: var(--color-primary-dark);
+  color: #fff;
+  border-color: var(--color-primary-dark);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wl-blob {
+    animation: wl-blob 18s ease-in-out infinite alternate;
+  }
+  .wl-spin {
+    animation: wl-spin 6s linear infinite;
+  }
+  .wl-pulse {
+    animation: wl-pulse 2.4s ease-out infinite;
+  }
+  .wl-draw path {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: wl-draw 3.5s ease forwards;
+  }
+}
+
+@keyframes wl-blob {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-40px, 30px) scale(1.15); }
+}
+@keyframes wl-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes wl-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
+  100% { box-shadow: 0 0 0 22px rgba(255, 255, 255, 0); }
+}
+@keyframes wl-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Treatment explorer: soft cross-fade when the featured photo changes */
+@media (prefers-reduced-motion: no-preference) {
+  .explorer-fade {
+    animation: explorer-fade 0.45s ease both;
+  }
+}
+@keyframes explorer-fade {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
   to {
     opacity: 1;
     transform: none;
