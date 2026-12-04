@@ -36,17 +36,17 @@ export default function Conferences() {
   >
    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <h2
-     className="text-3xl sm:text-4xl font-bold text-center mb-4"
+     className="text-4xl sm:text-5xl text-center mb-4"
      style={{ color: 'var(--color-primary-dark)' }}
     >
-     Conferences and continuing education
+     <span className="eyebrow mb-3 block" style={{ fontFamily: 'var(--font-figtree)' }}>Conferences and continuing education</span>
+     Always <span className="accent">learning</span>, always sharing.
     </h2>
     <p
      className="text-center text-lg mb-12 max-w-2xl mx-auto"
      style={{ color: 'var(--color-text-muted)' }}
     >
-     Regular participation in national and international surgical oncology
-     conferences and training programmes.
+     Research presented at national and international surgical oncology meetings, and training programmes attended.
     </p>
 
     <MobileCarousel desktopClassName="sm:grid-cols-2 sm:gap-6">

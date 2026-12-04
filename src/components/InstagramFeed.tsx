@@ -19,10 +19,10 @@ export default function InstagramFeed() {
      Watch &amp; Learn
     </p>
     <h2
-     className="text-3xl sm:text-4xl font-bold text-center mb-4"
+     className="text-4xl sm:text-5xl text-center mb-4"
      style={{ color: 'var(--color-primary-dark)' }}
     >
-     Cancer, explained in a minute
+     Cancer, explained in a <span className="accent">minute</span>.
     </h2>
     <p className="text-center max-w-2xl mx-auto mb-12" style={{ color: 'var(--color-text-muted)' }}>
      Short reels and videos by Dr. Varadharajan on signs, tests and surgery, in English and Tamil.

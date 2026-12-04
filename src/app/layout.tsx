@@ -1,6 +1,6 @@
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { Figtree, Fraunces } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -12,6 +12,15 @@ const figtree = Figtree({
  variable: "--font-figtree",
  subsets: ["latin"],
  weight: ["400", "500", "600", "700"],
+ display: "swap",
+});
+
+// Display face for H1/H2 with an italic accent word (kit v3, mood A).
+const fraunces = Fraunces({
+ variable: "--font-display",
+ subsets: ["latin"],
+ style: ["normal", "italic"],
+ axes: ["opsz"],
  display: "swap",
 });
 
@@ -53,7 +62,7 @@ export default function RootLayout({
   <html
    lang="en-IN"
    data-scroll-behavior="smooth"
-   className={`${figtree.variable} h-full antialiased`}
+   className={`${figtree.variable} ${fraunces.variable} h-full antialiased`}
   >
    <body className="min-h-full flex flex-col">
     <a

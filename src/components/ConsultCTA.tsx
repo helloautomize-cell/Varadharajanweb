@@ -1,66 +1,62 @@
 import Image from 'next/image';
+import { MessageCircle, Phone } from 'lucide-react';
 import BookLink from '@/components/BookLink';
+import { siteConfig } from '@/config/site';
+import StatusChip from '@/components/home/StatusChip';
 
+/** Closing CTA: one quiet line with Book, Call and WhatsApp (kit v3, 5.12). */
 export default function ConsultCTA() {
+ const wa = `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent('Hello Dr. Varadharajan, I have a question about an appointment.')}`;
  return (
   <section
    className="reveal w-full"
-   style={{
-    backgroundColor: 'var(--color-primary-dark)',
-    color: '#ffffff',
-    padding: 'var(--section-padding-y) 0',
-   }}
+   style={{ padding: 'var(--section-padding-y) 0', backgroundColor: 'var(--paper)' }}
    data-ga-cta-location="consult_cta"
   >
-   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="flex flex-col md:flex-row items-center gap-8">
-     {/* Photo */}
-     <div className="flex-shrink-0">
-      <div
-       className="rounded-full overflow-hidden"
-       style={{
-        width: '120px',
-        height: '120px',
-        borderRadius: '50%',
-        boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-       }}
-      >
-       <Image
-        src="/images/doctor/consult-photo.webp"
-        alt="Dr. Varadharajan V"
-        width={120}
-        height={120}
-        className="w-full h-full object-cover"
-       />
-      </div>
-     </div>
-
-     {/* Text and Button */}
-     <div className="flex-1 text-center md:text-left">
-      <h2
-       className="text-2xl sm:text-3xl font-bold mb-3"
-       style={{ color: '#ffffff' }}
-      >
-       Ready to Take the Next Step?
-      </h2>
-      <p
-       className="text-base mb-6"
-       style={{ color: 'rgba(255,255,255,0.8)' }}
-      >
-       Book a consultation with Dr. Varadharajan V and get clear guidance on your treatment options.
-      </p>
-      <BookLink
-       from="consult_cta"
-       className="inline-block px-8 py-3 font-medium"
-       style={{
-        backgroundColor: '#ffffff',
-        color: 'var(--color-primary-dark)',
-        borderRadius: 'var(--radius-button)',
-       }}
-      >
-       Book an appointment
-      </BookLink>
-     </div>
+   <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <Image
+     src="/images/doctor/consult-photo.webp"
+     alt="Dr. Varadharajan V"
+     width={96}
+     height={96}
+     className="mx-auto mb-6 h-24 w-24 rounded-full object-cover"
+     style={{ border: '4px solid #ffffff', boxShadow: '0 8px 20px rgba(27,40,54,0.12)' }}
+    />
+    <h2 className="text-4xl sm:text-6xl" style={{ color: 'var(--color-primary-dark)' }}>
+     Start with a <span className="accent">conversation</span>.
+    </h2>
+    <p className="mx-auto mt-4 max-w-xl text-lg" style={{ color: 'var(--color-text-muted)' }}>
+     Bring your reports. Dr. Varadharajan will explain what they mean and what your options are, in plain words.
+    </p>
+    <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+     <BookLink
+      from="consult_cta"
+      className="inline-flex min-h-12 items-center justify-center rounded-full px-8 font-semibold text-white"
+      style={{ backgroundColor: 'var(--color-primary-dark)' }}
+     >
+      Book a consultation
+     </BookLink>
+     <a
+      href={`tel:${siteConfig.phone}`}
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-7 font-semibold"
+      style={{ borderColor: 'var(--color-primary-dark)', color: 'var(--color-primary-dark)' }}
+     >
+      <Phone size={18} aria-hidden="true" /> Call
+     </a>
+     <a
+      href={wa}
+      target="_blank"
+      rel="noopener"
+      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border px-7 font-semibold"
+      style={{ borderColor: 'var(--color-primary-dark)', color: 'var(--color-primary-dark)' }}
+      data-ga-event="whatsapp_click"
+      data-ga-cta-location="consult_cta"
+     >
+      <MessageCircle size={18} aria-hidden="true" /> WhatsApp
+     </a>
+    </div>
+    <div className="mt-6 flex justify-center">
+     <StatusChip hours={siteConfig.workingHours} />
     </div>
    </div>
   </section>

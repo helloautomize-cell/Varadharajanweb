@@ -20,16 +20,17 @@ export default function FAQ({ items = faqs, id = 'faq' }: FAQProps) {
   >
    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
     <h2
-     className="text-3xl sm:text-4xl font-bold text-center mb-4"
+     className="text-4xl sm:text-5xl text-center mb-4"
      style={{ color: 'var(--color-primary-dark)' }}
     >
-     Frequently Asked Questions
+     <span className="eyebrow mb-3 block" style={{ fontFamily: 'var(--font-figtree)' }}>Frequently asked questions</span>
+     Before you <span className="accent">book</span>.
     </h2>
     <p
      className="text-center mb-12"
      style={{ color: 'var(--color-text-muted)' }}
     >
-     Need answers? Find them here...
+     Plain answers to the questions patients ask most, written by Dr. Varadharajan.
     </p>
 
     <div className="space-y-4">

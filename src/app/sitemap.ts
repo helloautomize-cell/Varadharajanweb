@@ -62,6 +62,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
    changeFrequency: 'yearly',
    priority: 0.3,
   },
+  {
+   url: `${SITE_URL}/patient-rights`,
+   lastModified: LAST_MODIFIED,
+   changeFrequency: 'yearly',
+   priority: 0.3,
+  },
+  {
+   url: `${SITE_URL}/appointments`,
+   lastModified: LAST_MODIFIED,
+   changeFrequency: 'yearly',
+   priority: 0.3,
+  },
+  {
+   url: `${SITE_URL}/accessibility`,
+   lastModified: LAST_MODIFIED,
+   changeFrequency: 'yearly',
+   priority: 0.3,
+  },
   ...allTreatments.map((treatment) => ({
    url: `${SITE_URL}/services/${treatment.slug}`,
    lastModified: LAST_MODIFIED,

@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm paper surfaces (kit v3, mood A: editorial warm) */
+  --paper: #f8f4ee;
+  --paper-2: #f1ebe2;
+  --ink: #1b2836;
+  --line: #e4dccf;
+  --background: var(--paper);
+  --foreground: var(--ink);
   --color-primary: #2e6f8e;
   --color-primary-dark: #1e3a5f;
   --color-accent-tint: color-mix(in srgb, var(--color-primary) 8%, white);
-  --color-off-white: #f7fbff;
+  --color-off-white: var(--paper-2);
   --color-text-muted: #4b5563;
   --radius-button: 10px;
   --section-padding-y: 64px;
@@ -27,6 +32,57 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Editorial display headings with one italic accent word per heading */
+h1,
+h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.accent {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+.eyebrow {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* Live "Open now" dot */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #1f9d55;
+  box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.18);
+}
+
+/* Credentials marquee: CSS only, paused on hover/focus, static under reduced motion */
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 50s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 body {

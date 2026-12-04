@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Mail, Phone, Menu, X } from 'lucide-react';
+import { Clock, Phone, Menu, X } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import BookLink from '@/components/BookLink';
 
@@ -21,26 +21,29 @@ export default function Header() {
 
  return (
   <>
-   {/* Top Bar - Desktop Only */}
-   <div className="hidden md:block" style={{ backgroundColor: 'var(--color-off-white)' }} data-ga-cta-location="header">
+   {/* Utility bar (desktop): emergency line, hours, phone (kit v3, 3.1) */}
+   <div className="hidden md:block" style={{ backgroundColor: 'var(--paper-2)', borderBottom: '1px solid var(--line)' }} data-ga-cta-location="header">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div className="flex justify-end items-center py-2 space-x-6">
-      <a
-       href={`mailto:${siteConfig.email}`}
-       className="flex items-center space-x-2 text-sm"
-       style={{ color: 'var(--color-text-muted)' }}
-      >
-       <Mail size={14} />
-       <span>{siteConfig.email}</span>
-      </a>
-      <a
-       href={`tel:${siteConfig.phone}`}
-       className="flex items-center space-x-2 text-sm"
-       style={{ color: 'var(--color-text-muted)' }}
-      >
-       <Phone size={14} />
-       <span>{siteConfig.displayPhone}</span>
-      </a>
+     <div className="flex items-center justify-between gap-6 py-2 text-sm" style={{ color: 'var(--color-text-muted)' }}>
+      <p>
+       Medical emergency? Call{' '}
+       <a href="tel:108" className="font-semibold" style={{ color: '#b42318' }}>108</a> or{' '}
+       <a href="tel:112" className="font-semibold" style={{ color: '#b42318' }}>112</a>
+      </p>
+      <div className="flex items-center gap-6">
+       <span className="hidden lg:flex items-center gap-2">
+        <Clock size={14} aria-hidden="true" />
+        OPD {siteConfig.workingHours}
+       </span>
+       <a
+        href={`tel:${siteConfig.phone}`}
+        className="flex items-center gap-2 font-medium"
+        style={{ color: 'var(--color-primary-dark)' }}
+       >
+        <Phone size={14} aria-hidden="true" />
+        <span>{siteConfig.displayPhone}</span>
+       </a>
+      </div>
      </div>
     </div>
    </div>
@@ -49,8 +52,9 @@ export default function Header() {
    <header
     className="sticky top-0 z-50"
     style={{
-     backgroundColor: '#ffffff',
-     borderBottom: '1px solid rgba(0,0,0,0.1)',
+     backgroundColor: 'rgba(248,244,238,0.94)',
+     backdropFilter: 'blur(10px)',
+     borderBottom: '1px solid var(--line)',
      boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
     }}
     data-ga-cta-location="header"

@@ -1,93 +1,127 @@
 import { siteConfig } from '@/config/site';
 import Image from 'next/image';
 import BookLink from '@/components/BookLink';
+import StatusChip from '@/components/home/StatusChip';
+
+const cards = [
+ { label: 'Your doctor', value: 'M.Ch Surgical Oncology', pos: 'top-6 -left-10' },
+ { label: 'Registration', value: 'TNMC Reg. No. 90663', pos: 'top-1/2 -right-8' },
+ { label: 'Inside', value: 'Breast · GI · Gynae · Chest · Head and neck', pos: 'bottom-8 -left-14' },
+];
 
 export default function Hero() {
  return (
   <section
    id="home"
    className="relative w-full overflow-hidden"
-   style={{
-    padding: 'var(--section-padding-y) 0',
-    background: 'linear-gradient(135deg, var(--color-accent-tint) 0%, white 100%)',
-   }}
+   style={{ padding: 'var(--section-padding-y) 0', background: 'var(--paper)' }}
    data-ga-cta-location="hero"
   >
-   <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 lg:items-center">
-     {/* Text column, display:contents on mobile so its children become
-       grid items and can be reordered around the photo */}
-     <div className="contents lg:block lg:space-y-6">
-      <div className="space-y-6 order-1">
-       <h1
-        className="hero-stagger text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight"
-        style={{ color: 'var(--color-primary-dark)' }}
-       >
-        {siteConfig.heroHeadline}
-       </h1>
-       <p
-        className="hero-stagger hero-stagger-2 text-lg sm:text-xl"
-        style={{ color: 'var(--color-text-muted)' }}
-       >
-        {siteConfig.heroSubheading}
-       </p>
+   {/* Large faint brand word behind the portrait (decorative) */}
+   <span
+    aria-hidden="true"
+    className="pointer-events-none absolute -right-10 top-1/2 hidden -translate-y-1/2 select-none lg:block"
+    style={{
+     fontFamily: 'var(--font-display), Georgia, serif',
+     fontStyle: 'italic',
+     fontSize: '260px',
+     lineHeight: 1,
+     color: 'rgba(46,111,142,0.06)',
+    }}
+   >
+    Care
+   </span>
+   <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-16 lg:items-center">
+     <div className="space-y-6">
+      {/* Mobile: compact doctor card so his face is visible before the first scroll */}
+      <div className="flex items-center gap-3 lg:hidden">
+       <Image
+        src="/images/doctor/consult-photo.webp"
+        alt="Dr. Varadharajan V"
+        width={64}
+        height={64}
+        className="h-16 w-16 rounded-full object-cover"
+        style={{ border: '3px solid #ffffff', boxShadow: '0 4px 12px rgba(0,0,0,0.12)' }}
+       />
+       <div className="text-sm leading-snug" style={{ color: 'var(--ink)' }}>
+        <p className="font-semibold">{siteConfig.doctorName}</p>
+        <p style={{ color: 'var(--color-text-muted)' }}>M.Ch Surgical Oncology · TNMC Reg. No. 90663</p>
+       </div>
       </div>
-      <div className="flex flex-col sm:flex-row gap-4 pt-4 lg:pt-0 order-2">
+
+      <h1
+       className="hero-stagger text-[40px] sm:text-6xl lg:text-[76px]"
+       style={{ color: 'var(--color-primary-dark)', lineHeight: 1.04 }}
+      >
+       <span className="eyebrow mb-4 block" style={{ fontFamily: 'var(--font-figtree)', letterSpacing: '0.14em', lineHeight: 1.4 }}>
+        Surgical oncologist in Chennai
+       </span>
+       Cancer surgery, <span className="accent">clearly</span> explained.
+      </h1>
+      <p
+       className="hero-stagger hero-stagger-2 text-lg sm:text-xl max-w-xl"
+       style={{ color: 'var(--color-text-muted)' }}
+      >
+       {siteConfig.heroSubheading}
+      </p>
+      <div className="flex flex-col sm:flex-row gap-3">
        <BookLink
         from="hero"
-        className="px-8 py-3 text-white font-medium text-center"
-        style={{
-         backgroundColor: 'var(--color-primary)',
-         borderRadius: 'var(--radius-button)',
-        }}
+        className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full py-2 pl-7 pr-2 text-white font-semibold"
+        style={{ backgroundColor: 'var(--color-primary-dark)' }}
        >
-        Book an appointment
+        Book a consultation
+        <span
+         aria-hidden="true"
+         className="inline-flex h-9 w-9 items-center justify-center rounded-full"
+         style={{ backgroundColor: 'var(--color-primary)' }}
+        >
+         →
+        </span>
        </BookLink>
        <a
         href={`tel:${siteConfig.phone}`}
-        className="px-8 py-3 font-medium text-center border-2"
-        style={{
-         borderColor: 'var(--color-primary)',
-         color: 'var(--color-primary)',
-         borderRadius: 'var(--radius-button)',
-        }}
+        className="inline-flex min-h-12 items-center justify-center rounded-full px-7 font-semibold border"
+        style={{ borderColor: 'var(--color-primary-dark)', color: 'var(--color-primary-dark)' }}
        >
-        Call Now
+        Call {siteConfig.displayPhone}
        </a>
       </div>
+      <StatusChip hours={siteConfig.workingHours} />
      </div>
 
-     {/* Right Column - Doctor Photo */}
-     <div className="relative flex justify-center lg:justify-end order-3 lg:order-none">
-      <div className="relative w-full max-w-[400px] aspect-square hero-stagger hero-stagger-3">
-       {/* Blurred background circle */}
+     {/* Portrait with annotation cards (desktop) */}
+     <div className="relative hidden lg:flex justify-center">
+      <div className="relative w-full max-w-[420px] hero-stagger hero-stagger-3">
        <div
-        aria-hidden="true"
-        className="pointer-events-none absolute rounded-full blur-3xl opacity-50"
-        style={{
-         inset: '-6%',
-         backgroundColor: 'var(--color-accent-tint)',
-        }}
-       />
-
-       {/* Doctor Portrait Image */}
-       <div
-        className="relative rounded-3xl overflow-hidden h-full"
-        style={{
-         boxShadow: '0 20px 40px rgba(0,0,0,0.12)',
-         borderRadius: '24px',
-        }}
+        className="relative aspect-[4/5] overflow-hidden"
+        style={{ borderRadius: '220px 220px 28px 28px', boxShadow: '0 24px 48px rgba(27,40,54,0.16)', background: 'var(--paper-2)' }}
        >
         <Image
          src="/images/doctor/hero-photo.webp"
          alt="Dr. Varadharajan V, Surgical Oncologist at Iswarya Hospital, Chennai"
-         width={400}
-         height={400}
-         className="w-full h-full object-cover"
-         sizes="(min-width: 432px) 400px, calc(100vw - 32px)"
+         fill
+         className="object-cover"
+         sizes="(min-width: 1024px) 420px, 1px"
          preload
         />
        </div>
+       {cards.map((c) => (
+        <div
+         key={c.label}
+         className={`absolute ${c.pos} max-w-[230px] rounded-2xl px-4 py-3`}
+         style={{
+          backgroundColor: 'rgba(255,255,255,0.92)',
+          backdropFilter: 'blur(8px)',
+          border: '1px solid var(--line)',
+          boxShadow: '0 10px 24px rgba(27,40,54,0.10)',
+         }}
+        >
+         <p className="eyebrow" style={{ fontSize: '11px' }}>{c.label}</p>
+         <p className="text-sm font-semibold" style={{ color: 'var(--ink)' }}>{c.value}</p>
+        </div>
+       ))}
       </div>
      </div>
     </div>

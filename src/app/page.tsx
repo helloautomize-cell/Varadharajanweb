@@ -13,7 +13,7 @@ import ConsultCTA from '@/components/ConsultCTA';
 import { faqs } from '@/data/faqs';
 import { siteConfig } from '@/config/site';
 import { pageGraph, faqNode } from '@/lib/schema';
-import StatsStrip from '@/components/StatsStrip';
+import CredentialsMarquee from '@/components/home/CredentialsMarquee';
 import ReviewerLine from '@/components/ReviewerLine';
 
 export const metadata: Metadata = {
@@ -45,18 +45,18 @@ export default function Home() {
     dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
    />
    <Hero />
-   <StatsStrip />
+   <CredentialsMarquee />
    <WhyChooseUs />
+   <Treatments />
    <DoctorProfile />
    <Conferences />
-   <Treatments />
-   <Updates />
-   <InstagramFeed />
    <Gallery />
+   <InstagramFeed />
+   <Updates />
    <ReviewerLine />
    <FAQ />
-   <Location />
    <ConsultCTA />
+   <Location />
   </div>
  );
 }
