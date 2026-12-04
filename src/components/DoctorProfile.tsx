@@ -105,7 +105,7 @@ export default function DoctorProfile() {
       <ol className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
        {path.map((p, i) => (
         <li key={p.step} className="relative rounded-2xl p-4" style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}>
-         <span className="eyebrow" style={{ color: 'rgba(255,255,255,0.55)', fontSize: '11px' }}>{String(i + 1).padStart(2, '0')}</span>
+         <span className="eyebrow" style={{ color: panelInk, fontSize: '11px' }}>{String(i + 1).padStart(2, '0')}</span>
          <p className="mt-1 font-semibold">{p.step}</p>
          <p className="text-sm" style={{ color: panelInk }}>{p.line}</p>
         </li>

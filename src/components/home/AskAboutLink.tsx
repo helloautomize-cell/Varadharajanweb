@@ -21,7 +21,7 @@ export default function AskAboutLink({
    data-ga-event="whatsapp_click"
    data-ga-cta-text={`Ask about ${topic}`}
    data-ga-cta-location={location}
-   aria-label={`Ask about ${topic} on WhatsApp`}
+   aria-label={`Ask about this: ${topic} on WhatsApp`}
   >
    <MessageCircle size={16} aria-hidden="true" />
    Ask about this
