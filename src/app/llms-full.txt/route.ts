@@ -53,12 +53,23 @@ export function GET() {
       if (b.t === 'h2') parts.push(`## ${b.text}`, '');
       else if (b.t === 'h3') parts.push(`### ${b.text}`, '');
       else if (b.t === 'p') parts.push(b.text, '');
-      else parts.push(...b.items.map((i) => `- ${i}`), '');
+      else if (b.t === 'table') {
+        parts.push(
+          `| ${b.head.join(' | ')} |`,
+          `| ${b.head.map(() => '---').join(' | ')} |`,
+          ...b.rows.map((r) => `| ${r.join(' | ')} |`),
+          ''
+        );
+      } else parts.push(...b.items.map((i) => `- ${i}`), '');
     }
     if (p.faqs.length) {
       parts.push('## FAQs', ...p.faqs.flatMap((f) => [`### ${f.q}`, f.a, '']));
     }
-    parts.push('Sources:', ...p.citations.map((c) => `- ${c.name}: ${c.url}`), '');
+    parts.push(
+      'Sources:',
+      ...p.citations.map((c) => (c.url ? `- ${c.name}: ${c.url}` : `- ${c.name}`)),
+      ''
+    );
   }
 
   parts.push(

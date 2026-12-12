@@ -13,6 +13,7 @@ import {
 import { blogIndexGraph } from '@/lib/schema';
 import { siteConfig } from '@/config/site';
 import Breadcrumbs from '@/components/Breadcrumbs';
+import { PostCardIcon } from '@/components/blog/PostIconVisual';
 
 export const metadata: Metadata = {
  title: { absolute: 'Blog: Cancer Surgery Guides | Dr Varadharajan V' },
@@ -39,15 +40,19 @@ function PostCard({ post, eager = false }: { post: BlogPost; eager?: boolean }) 
    }}
   >
    <div className="w-full overflow-hidden">
-    <Image
-     src={`/blog/${post.slug}.webp`}
-     alt={post.imageAlt}
-     width={1280}
-     height={720}
-     sizes="(max-width: 767px) 90vw, (max-width: 1200px) 50vw, 33vw"
-     className="object-cover w-full h-auto"
-     {...(eager ? { preload: true, fetchPriority: 'high' as const } : {})}
-    />
+    {post.icon ? (
+     <PostCardIcon icon={post.icon} />
+    ) : (
+     <Image
+      src={`/blog/${post.slug}.webp`}
+      alt={post.imageAlt}
+      width={1280}
+      height={720}
+      sizes="(max-width: 767px) 90vw, (max-width: 1200px) 50vw, 33vw"
+      className="object-cover w-full h-auto"
+      {...(eager ? { preload: true, fetchPriority: 'high' as const } : {})}
+     />
+    )}
    </div>
    <div className="p-5">
     <p

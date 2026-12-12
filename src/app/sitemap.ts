@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { allTreatments, siteConfig } from '@/config/site';
-import { posts, POSTS_DATE_REVIEWED } from '@/lib/blog';
+import { posts, postDateModified, POSTS_LAST_MODIFIED } from '@/lib/blog';
 import { answers } from '@/lib/answers';
 
 const SITE_URL = siteConfig.url;
@@ -88,13 +88,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   })),
   {
    url: `${SITE_URL}/blog`,
-   lastModified: new Date(POSTS_DATE_REVIEWED),
+   lastModified: new Date(POSTS_LAST_MODIFIED),
    changeFrequency: 'weekly' as const,
    priority: 0.8,
   },
   ...posts.map((post) => ({
    url: `${SITE_URL}/blog/${post.slug}`,
-   lastModified: new Date(POSTS_DATE_REVIEWED),
+   lastModified: new Date(postDateModified(post)),
    changeFrequency: 'monthly' as const,
    priority: post.type === 'pillar' ? 0.8 : 0.7,
   })),

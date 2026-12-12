@@ -1,5 +1,5 @@
 import { siteConfig } from '@/config/site';
-import { posts, POSTS_DATE_REVIEWED } from '@/lib/blog';
+import { posts, POSTS_LAST_MODIFIED } from '@/lib/blog';
 
 export const dynamic = 'force-static';
 
@@ -11,7 +11,7 @@ const esc = (s: string) =>
   .replace(/"/g, '&quot;');
 
 export function GET() {
- const buildDate = new Date(POSTS_DATE_REVIEWED).toUTCString();
+ const buildDate = new Date(POSTS_LAST_MODIFIED).toUTCString();
  const items = posts
   .map(
    (p) => `  <item>

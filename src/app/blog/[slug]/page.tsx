@@ -15,8 +15,9 @@ import {
  bodyContainsKeyword,
  clusters,
  formatDate,
- POSTS_DATE_REVIEWED,
- POSTS_REVIEWED_LABEL,
+ postDateModified,
+ postReviewedLabel,
+ postShareImage,
  type BlogPost,
 } from '@/lib/blog';
 import { articleGraph } from '@/lib/schema';
@@ -26,6 +27,7 @@ import FAQ from '@/components/FAQ';
 import Location from '@/components/Location';
 import LinkedText, { type LinkTracker } from '@/components/blog/LinkedText';
 import AuthorBox from '@/components/blog/AuthorBox';
+import { PostHeroIcon } from '@/components/blog/PostIconVisual';
 
 export const dynamicParams = false;
 
@@ -41,6 +43,8 @@ export async function generateMetadata({
  const { slug } = await params;
  const post = postBySlug.get(slug);
  if (!post) return {};
+ const image = postShareImage(post);
+ const size = post.icon ? { width: 1200, height: 630 } : { width: 1280, height: 720 };
  return {
   title: { absolute: post.seoTitle },
   description: post.description,
@@ -50,10 +54,10 @@ export async function generateMetadata({
    title: post.seoTitle,
    description: post.description,
    images: [
-    { url: `/blog/${slug}.webp`, width: 1280, height: 720, alt: post.imageAlt },
+    { url: image, ...size, alt: post.imageAlt },
    ],
    publishedTime: post.datePublished,
-   modifiedTime: POSTS_DATE_REVIEWED,
+   modifiedTime: postDateModified(post),
    authors: [siteConfig.doctorName],
    section: post.category,
   },
@@ -61,7 +65,7 @@ export async function generateMetadata({
    card: 'summary_large_image',
    title: post.seoTitle,
    description: post.description,
-   images: [`/blog/${slug}.webp`],
+   images: [image],
   },
  };
 }
@@ -199,7 +203,8 @@ export default async function BlogPostPage({
  if (!post) notFound();
 
  const cluster = clusters.find((c) => c.n === post.cluster)!;
- const image = `/blog/${post.slug}.webp`;
+ const image = postShareImage(post);
+ const dateModified = postDateModified(post);
  const tracker: LinkTracker = new Set<string>();
  tracker.add(`/blog/${post.slug}`); // never self-link
 
@@ -213,10 +218,11 @@ export default async function BlogPostPage({
   keywords: [post.primaryKeyword, ...post.secondaryKeywords],
   wordCount: post.wordCount,
   datePublished: post.datePublished,
-  dateModified: POSTS_DATE_REVIEWED,
-  lastReviewed: POSTS_DATE_REVIEWED,
+  dateModified,
+  lastReviewed: dateModified,
   about: { type: post.about.t, name: post.about.n },
-  citations: post.citations,
+  // journal references without a url stay visible on the page only
+  citations: post.citations.filter((c) => c.url),
   faqs: post.faqs,
   breadcrumbs: [
    { name: 'Blog', path: '/blog' },
@@ -279,14 +285,18 @@ export default async function BlogPostPage({
      <p className="text-sm mb-6" style={{ color: 'var(--color-text-muted)' }}>
       Published{' '}
       <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time>
-      {' · '}
-      Updated{' '}
-      <time dateTime={POSTS_DATE_REVIEWED}>22 October 2026</time>
+      {(!post.dateModified || post.dateModified !== post.datePublished) && (
+       <>
+        {' · '}
+        Updated{' '}
+        <time dateTime={dateModified}>{formatDate(dateModified)}</time>
+       </>
+      )}
       {' · '}
       Medically reviewed by Dr. Varadharajan V
       {' · '}
       Last reviewed:{' '}
-      <time dateTime={POSTS_DATE_REVIEWED}>{POSTS_REVIEWED_LABEL}</time>
+      <time dateTime={dateModified}>{postReviewedLabel(post)}</time>
       {' · '}
       {post.readTime}
      </p>
@@ -297,16 +307,20 @@ export default async function BlogPostPage({
        boxShadow: '0 10px 30px rgba(0,0,0,0.10), 0 0 0 1px rgba(0,0,0,0.04)',
       }}
      >
-      <Image
-       src={image}
-       alt={post.imageAlt}
-       width={1280}
-       height={720}
-       preload
-       fetchPriority="high"
-       sizes="(max-width: 1023px) 90vw, 896px"
-       className="object-cover w-full h-auto"
-      />
+      {post.icon ? (
+       <PostHeroIcon icon={post.icon} datePublished={post.datePublished} />
+      ) : (
+       <Image
+        src={image}
+        alt={post.imageAlt}
+        width={1280}
+        height={720}
+        preload
+        fetchPriority="high"
+        sizes="(max-width: 1023px) 90vw, 896px"
+        className="object-cover w-full h-auto"
+       />
+      )}
      </div>
 
      {/* Quick Answer callout directly under the H1 */}
@@ -376,6 +390,50 @@ export default async function BlogPostPage({
         >
          <LinkedText text={b.text} candidates={candidates} tracker={tracker} />
         </p>
+       );
+      } else if (b.t === 'table') {
+       cur.push(
+        <div
+         key={i}
+         className="mb-6 w-full overflow-x-auto"
+         style={{
+          borderRadius: '16px',
+          boxShadow: '0 4px 16px rgba(0,0,0,0.06)',
+          backgroundColor: '#ffffff',
+         }}
+        >
+         <table className="w-full text-left text-base border-collapse">
+          <thead style={{ backgroundColor: 'var(--color-accent-tint)' }}>
+           <tr>
+            {b.head.map((h, j) => (
+             <th
+              key={j}
+              scope="col"
+              className="px-4 py-3 font-semibold align-top"
+              style={{ color: 'var(--color-primary-dark)' }}
+             >
+              {h}
+             </th>
+            ))}
+           </tr>
+          </thead>
+          <tbody>
+           {b.rows.map((row, r) => (
+            <tr key={r} style={{ borderTop: '1px solid rgba(0,0,0,0.06)' }}>
+             {row.map((cell, j) => (
+              <td
+               key={j}
+               className="px-4 py-3 align-top"
+               style={{ color: 'var(--color-text-muted)', lineHeight: '1.6' }}
+              >
+               {cell}
+              </td>
+             ))}
+            </tr>
+           ))}
+          </tbody>
+         </table>
+        </div>
        );
       } else {
        const Tag = b.t;
@@ -461,17 +519,21 @@ export default async function BlogPostPage({
      </h2>
      <ul className="space-y-2">
       {post.citations.map((c) => (
-       <li key={c.url}>
-        <a
-         href={c.url}
-         target="_blank"
-         rel="noopener"
-         className="inline-flex items-center gap-1 underline underline-offset-2"
-         style={{ color: 'var(--color-primary)' }}
-        >
-         {c.name}
-         <ExternalLink size={13} aria-hidden="true" />
-        </a>
+       <li key={c.url || c.name}>
+        {c.url ? (
+         <a
+          href={c.url}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex items-center gap-1 underline underline-offset-2"
+          style={{ color: 'var(--color-primary)' }}
+         >
+          {c.name}
+          <ExternalLink size={13} aria-hidden="true" />
+         </a>
+        ) : (
+         <span style={{ color: 'var(--color-text-muted)' }}>{c.name}</span>
+        )}
        </li>
       ))}
      </ul>
