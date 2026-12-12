@@ -1,10 +1,13 @@
 import rawPosts from '@/data/blog-posts.json';
+import decemberPosts from '@/data/blog-posts-2026-12';
+import type { AnswerIconName } from '@/components/answers/AnswerIcon';
 
 export type BlogBlock =
  | { t: 'h2'; text: string }
  | { t: 'h3'; text: string }
  | { t: 'p'; text: string }
- | { t: 'ul' | 'ol'; items: string[] };
+ | { t: 'ul' | 'ol'; items: string[] }
+ | { t: 'table'; head: string[]; rows: string[][] };
 
 export interface BlogFaq {
  q: string;
@@ -24,16 +27,26 @@ export interface BlogPost {
  secondaryKeywords: string[];
  about: { t: string; n: string };
  imageAlt: string;
+ /** Posts with an icon show it in place of a photo on cards and the hero. */
+ icon?: AnswerIconName;
  quickAnswer: string;
  body: BlogBlock[];
  faqs: BlogFaq[];
  suggested: string[];
+ /** A citation without a url is a journal reference shown as plain text. */
  citations: { name: string; url: string }[];
+ /** Extra in-body link phrases for this post only. */
+ links?: { phrase: string; href: string }[];
  wordCount: number;
  datePublished: string;
+ /** Defaults to POSTS_DATE_REVIEWED. */
+ dateModified?: string;
 }
 
-export const posts = rawPosts as BlogPost[];
+export const posts = [
+ ...(rawPosts as BlogPost[]),
+ ...(decemberPosts as unknown as BlogPost[]),
+];
 
 export const postBySlug = new Map(posts.map((p) => [p.slug, p]));
 
@@ -66,6 +79,33 @@ export const clusters: Cluster[] = pillars.map((p) => ({
 
 export const POSTS_DATE_REVIEWED = '2026-10-22';
 export const POSTS_REVIEWED_LABEL = 'October 2026';
+
+/** Image used for social cards and schema when a post has an icon, not a photo. */
+export const ICON_POST_SHARE_IMAGE = '/og/og-default.webp';
+
+export function postDateModified(post: BlogPost): string {
+ return post.dateModified ?? POSTS_DATE_REVIEWED;
+}
+
+/** "October 2026" style label for the post's last review. */
+export function postReviewedLabel(post: BlogPost): string {
+ if (!post.dateModified) return POSTS_REVIEWED_LABEL;
+ return new Date(`${post.dateModified}T00:00:00Z`).toLocaleDateString('en-IN', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+ });
+}
+
+/** Image path for social cards and schema. */
+export function postShareImage(post: BlogPost): string {
+ return post.icon ? ICON_POST_SHARE_IMAGE : `/blog/${post.slug}.webp`;
+}
+
+/** Most recent modified date across all posts. */
+export const POSTS_LAST_MODIFIED = posts
+ .map(postDateModified)
+ .reduce((a, b) => (b > a ? b : a), POSTS_DATE_REVIEWED);
 
 export function formatDate(iso: string): string {
  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', {
@@ -104,6 +144,8 @@ const CROSS: Record<number, number[]> = {
  8: [1],
  9: [2, 3, 4, 7],
  10: [1, 2, 4],
+ 11: [6, 9, 10],
+ 12: [8, 1, 6],
 };
 
 export function siblingPillars(post: BlogPost): BlogPost[] {
@@ -257,6 +299,11 @@ export function bodyLinkCandidates(post: BlogPost): LinkCandidate[] {
   }
  }
 
+ // post-specific phrases
+ for (const l of post.links ?? []) {
+  if (l.href !== self) out.push({ phrase: l.phrase, href: l.href });
+ }
+
  const pillarHref = `/blog/${pillarOf(post).slug}`;
  for (const bp of BLOG_PHRASES) {
   const href = `/blog/${bp.slug}`;
@@ -280,14 +327,18 @@ export function bodyLinkCandidates(post: BlogPost): LinkCandidate[] {
   .sort((a, b) => b.phrase.length - a.phrase.length);
 }
 
+/** Plain text of a body block, for searching and plain-text exports. */
+export function blockText(b: BlogBlock): string {
+ if (b.t === 'p' || b.t === 'h2' || b.t === 'h3') return b.text;
+ if (b.t === 'table') return [b.head, ...b.rows].map((r) => r.join(' ')).join(' ');
+ return b.items.join(' ');
+}
+
 /** Does the body text already contain the pillar's primary keyword? */
 export function bodyContainsKeyword(post: BlogPost, keyword: string): boolean {
  const re = new RegExp(
   `\\b${keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`,
   'i'
  );
- return post.body.some((b) => {
-  const text = b.t === 'p' || b.t === 'h2' || b.t === 'h3' ? b.text : b.items.join(' ');
-  return re.test(text);
- });
+ return post.body.some((b) => re.test(blockText(b)));
 }
