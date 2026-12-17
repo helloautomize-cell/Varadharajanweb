@@ -134,18 +134,20 @@ export function readTimeLabel(post: BlogPost): string {
 
 /** Cross-cluster pillar links from the content calendar link map. */
 const CROSS: Record<number, number[]> = {
- 1: [6, 8, 10],
- 2: [9, 10],
+ 1: [6, 8, 10, 14],
+ 2: [9, 10, 13],
  3: [5, 9],
  4: [9, 10],
  5: [8, 7, 3],
- 6: [1, 7],
+ 6: [1, 7, 14],
  7: [9, 5, 6],
- 8: [1],
- 9: [2, 3, 4, 7],
- 10: [1, 2, 4],
+ 8: [1, 14],
+ 9: [2, 3, 4, 7, 13],
+ 10: [1, 2, 4, 13],
  11: [6, 9, 10],
  12: [8, 1, 6],
+ 13: [2, 9, 10],
+ 14: [1, 6, 8],
 };
 
 export function siblingPillars(post: BlogPost): BlogPost[] {
@@ -249,6 +251,28 @@ export const BLOG_PHRASES: { phrase: string; slug: string }[] = [
  { phrase: 'cancer screening', slug: 'cancer-screening-early-detection' },
  { phrase: 'survivorship', slug: 'cancer-surgery-recovery-survivorship' },
  { phrase: 'hipec', slug: 'crs-hipec' },
+ { phrase: 'benign breast conditions', slug: 'benign-breast-conditions-causes-tests-treatment' },
+ { phrase: 'fibroadenomas', slug: 'fibroadenoma-removal-or-monitoring' },
+ { phrase: 'fibroadenoma', slug: 'fibroadenoma-removal-or-monitoring' },
+ { phrase: 'phyllodes tumours', slug: 'phyllodes-tumour-breast' },
+ { phrase: 'phyllodes tumour', slug: 'phyllodes-tumour-breast' },
+ { phrase: 'nipple discharge', slug: 'nipple-discharge-causes-when-to-see-surgeon' },
+ { phrase: 'breast abscess', slug: 'breast-abscess-mastitis-treatment' },
+ { phrase: 'mastitis', slug: 'breast-abscess-mastitis-treatment' },
+ { phrase: 'breast cysts', slug: 'breast-cysts-cancer-risk' },
+ { phrase: 'breast cyst', slug: 'breast-cysts-cancer-risk' },
+ { phrase: 'gallbladder cancer', slug: 'gallbladder-bile-duct-cancer-symptoms-staging-surgery' },
+ { phrase: 'bile duct cancer', slug: 'gallbladder-bile-duct-cancer-symptoms-staging-surgery' },
+ { phrase: 'cholangiocarcinoma', slug: 'gallbladder-bile-duct-cancer-symptoms-staging-surgery' },
+ { phrase: 'gallstones', slug: 'gallstones-gallbladder-cancer-link' },
+ { phrase: 'gallstone', slug: 'gallstones-gallbladder-cancer-link' },
+ { phrase: 'incidental gallbladder cancer', slug: 'incidental-gallbladder-cancer-after-cholecystectomy' },
+ { phrase: 'radical cholecystectomy', slug: 'radical-cholecystectomy-surgery' },
+ { phrase: 'extended cholecystectomy', slug: 'radical-cholecystectomy-surgery' },
+ { phrase: 'biliary stenting', slug: 'biliary-stenting-before-cancer-surgery' },
+ { phrase: 'biliary stent', slug: 'biliary-stenting-before-cancer-surgery' },
+ { phrase: 'tumour markers', slug: 'tumour-markers-what-they-tell-you' },
+ { phrase: 'tumor markers', slug: 'tumour-markers-what-they-tell-you' },
 ];
 
 /** Service-page phrases, carried over from LinkedParagraph. */
