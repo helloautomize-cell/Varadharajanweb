@@ -43,6 +43,7 @@ export default function BookLink({
   <Link
    href={`/book${query ? `?${query}` : ''}`}
    {...rest}
+   className={['cta-book', rest.className].filter(Boolean).join(' ')}
    data-ga-event="book_appointment_click"
    data-ga-cta-text={childText(children) || 'Book an appointment'}
   >
