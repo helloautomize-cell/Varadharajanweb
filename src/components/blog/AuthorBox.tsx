@@ -3,16 +3,22 @@ import BookLink from '@/components/BookLink';
 import Image from 'next/image';
 import { siteConfig } from '@/config/site';
 
+/** The doctor's FALS fellowship is in oncology; show it that way on articles. */
+const withFalsOncology = (s: string) =>
+ s.replace(/\bFALS\b(?! \(Oncology\))/g, 'FALS (Oncology)');
+
 /**
  * Doctor author box for article pages. Bio is sourced from the site config,
  * excluding any sentence that uses disallowed editorial wording.
  */
 export default function AuthorBox() {
- const bio = siteConfig.bioLongForm
-  .split(/(?<=[.!?])\s+/)
-  .filter((s) => !/\bjourney\b/i.test(s))
-  .slice(0, 4)
-  .join(' ');
+ const bio = withFalsOncology(
+  siteConfig.bioLongForm
+   .split(/(?<=[.!?])\s+/)
+   .filter((s) => !/\bjourney\b/i.test(s))
+   .slice(0, 4)
+   .join(' ')
+ );
 
  return (
   <section
@@ -60,7 +66,7 @@ export default function AuthorBox() {
         {siteConfig.credentials}
        </p>
        <p className="text-sm mb-1" style={{ color: 'var(--color-text-muted)' }}>
-        {siteConfig.qualifications}
+        {withFalsOncology(siteConfig.qualifications)}
        </p>
        <p className="text-sm mb-4" style={{ color: 'var(--color-text-muted)' }}>
         {siteConfig.clinicName}, Chennai
