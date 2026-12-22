@@ -7,7 +7,8 @@ export type BlogBlock =
  | { t: 'h3'; text: string }
  | { t: 'p'; text: string }
  | { t: 'ul' | 'ol'; items: string[] }
- | { t: 'table'; head: string[]; rows: string[][] };
+ | { t: 'table'; head: string[]; rows: string[][] }
+ | { t: 'figure'; id: 'vessel-diagram' };
 
 export interface BlogFaq {
  q: string;
@@ -356,6 +357,7 @@ export function bodyLinkCandidates(post: BlogPost): LinkCandidate[] {
 /** Plain text of a body block, for searching and plain-text exports. */
 export function blockText(b: BlogBlock): string {
  if (b.t === 'p' || b.t === 'h2' || b.t === 'h3') return b.text;
+ if (b.t === 'figure') return '';
  if (b.t === 'table') return [b.head, ...b.rows].map((r) => r.join(' ')).join(' ');
  return b.items.join(' ');
 }

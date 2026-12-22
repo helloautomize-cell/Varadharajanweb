@@ -53,6 +53,7 @@ export function GET() {
       if (b.t === 'h2') parts.push(`## ${b.text}`, '');
       else if (b.t === 'h3') parts.push(`### ${b.text}`, '');
       else if (b.t === 'p') parts.push(b.text, '');
+      else if (b.t === 'figure') continue;
       else if (b.t === 'table') {
         parts.push(
           `| ${b.head.join(' | ')} |`,

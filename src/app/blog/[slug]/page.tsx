@@ -27,6 +27,7 @@ import FAQ from '@/components/FAQ';
 import Location from '@/components/Location';
 import LinkedText, { type LinkTracker } from '@/components/blog/LinkedText';
 import AuthorBox from '@/components/blog/AuthorBox';
+import VesselDiagram from '@/components/blog/VesselDiagram';
 import { PostHeroIcon } from '@/components/blog/PostIconVisual';
 
 export const dynamicParams = false;
@@ -391,6 +392,8 @@ export default async function BlogPostPage({
          <LinkedText text={b.text} candidates={candidates} tracker={tracker} />
         </p>
        );
+      } else if (b.t === 'figure') {
+       cur.push(<VesselDiagram key={i} />);
       } else if (b.t === 'table') {
        cur.push(
         <div
