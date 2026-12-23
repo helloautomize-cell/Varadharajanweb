@@ -49,7 +49,7 @@ export default function TreatmentSocial({ slug, title }: { slug: string; title: 
        From Iswarya Hospital&apos;s YouTube channel
       </h3>
       <p className="text-sm mb-5" style={{ color: 'var(--color-text-muted)' }}>
-       These videos are published by{' '}
+       Dr. Varadharajan&apos;s videos, published by{' '}
        <a
         href={HOSPITAL_YOUTUBE.url}
         target="_blank"
@@ -60,9 +60,9 @@ export default function TreatmentSocial({ slug, title }: { slug: string; title: 
        >
         Iswarya Hospital, OMR
        </a>
-       , where Dr. Varadharajan practises. Videos tagged &ldquo;Features Dr. Varadharajan&rdquo; show him; others are by the hospital&apos;s team.
+       , where he practises.
       </p>
-      <VideoGrid videos={videos} location="service_videos" />
+      <VideoGrid videos={videos} location="service_videos" showFeatureTag={false} />
      </div>
     )}
 

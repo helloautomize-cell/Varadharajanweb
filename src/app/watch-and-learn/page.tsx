@@ -54,6 +54,7 @@ const videoNodes = [...featured, ...hospital]
   contentUrl: v.url,
   ...(v.duration ? { duration: isoDuration(v.duration) } : {}),
   publisher: { '@type': 'Organization', name: v.channel },
+  ...(v.featuresDoctor ? { creator: { '@id': `${siteConfig.url}/#physician` } } : {}),
  }));
 
 function isoDuration(d: string) {
@@ -190,7 +191,7 @@ export default function WatchAndLearnPage() {
          <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-xl bg-white/20">
           <PlayCircle size={20} />
          </span>
-         <span className="text-xl font-bold leading-none">{featured.length}</span>
+         <span className="text-xl font-bold leading-none">{featured.length + hospital.length}</span>
          <span className="mt-1 text-[11px] leading-tight text-white/80">videos with the doctor</span>
         </div>
         <div className="wl-glass flex flex-col items-center rounded-2xl px-2 py-3 text-center">
@@ -278,13 +279,14 @@ export default function WatchAndLearnPage() {
        <HospitalIllustration className="mx-auto h-24 w-auto sm:h-28" />
        <div>
         <p className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: 'var(--color-primary)' }}>
-         <Tv size={16} /> From the hospital&apos;s channel
+         <Tv size={16} /> With Iswarya Hospital, OMR
         </p>
         <h2 className="text-2xl font-bold sm:text-3xl" style={{ color: 'var(--color-primary-dark)' }}>
-         More from Iswarya Hospital, OMR
+         More videos by Dr. Varadharajan
         </h2>
         <p className="mt-3 text-sm sm:text-base" style={{ color: 'var(--color-text-muted)' }}>
-         These videos are published on{' '}
+         Dr. Varadharajan made these videos with Iswarya Hospital, OMR, where he practises. They are
+         published on{' '}
          <a
           href={HOSPITAL_YOUTUBE.url}
           target="_blank"
@@ -293,14 +295,13 @@ export default function WatchAndLearnPage() {
           style={{ color: 'var(--color-primary)' }}
           data-ga-cta-location="watch_hospital"
          >
-          {HOSPITAL_YOUTUBE.name}&apos;s YouTube channel
+          the hospital&apos;s YouTube channel
          </a>
-         , where Dr. Varadharajan practises. They cover conditions he treats but are presented by the
-         hospital&apos;s team, not by him.
+         .
         </p>
        </div>
       </div>
-      <VideoGrid videos={hospital} location="watch_hospital" />
+      <VideoGrid videos={hospital} location="watch_hospital" showFeatureTag={false} />
      </div>
     </section>
    )}

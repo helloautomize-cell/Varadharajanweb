@@ -20,10 +20,7 @@ export default function VideoGrid({ videos, location, showFeatureTag = true }: V
  const narrow = videos.length <= 2 ? 'md:max-w-4xl md:mx-auto' : '';
  const single = videos.length === 1 ? 'max-w-2xl mx-auto' : '';
 
- return (
-  <div className={`${narrow} ${single}`}>
-   <MobileCarousel until="md" desktopClassName={`${cols} md:gap-8`}>
-    {videos.map((video) => (
+ const items = videos.map((video) => (
      <div key={video.id} className="flex flex-col gap-3">
       <div
        className="relative overflow-hidden"
@@ -87,8 +84,18 @@ export default function VideoGrid({ videos, location, showFeatureTag = true }: V
        </p>
       </div>
      </div>
-    ))}
-   </MobileCarousel>
+  ));
+
+ return (
+  <div className={`${narrow} ${single}`}>
+   {/* Two or fewer videos stack in one even column on phones; more scroll as a carousel. */}
+   {videos.length <= 2 ? (
+    <div className={`grid gap-8 ${cols}`}>{items}</div>
+   ) : (
+    <MobileCarousel until="md" desktopClassName={`${cols} md:gap-8`}>
+     {items}
+    </MobileCarousel>
+   )}
   </div>
  );
 }

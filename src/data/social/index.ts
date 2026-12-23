@@ -6,8 +6,8 @@ import youtubeData from './youtube.json';
  *
  * Instagram: https://www.instagram.com/surgoncologist (the doctor's own account).
  * YouTube: https://www.youtube.com/@IswaryaHospitalOMRChennai (the HOSPITAL's channel,
- * not the doctor's). Only videos that feature Dr. Varadharajan or cover a treatment
- * he performs are listed, and the UI always labels them as the hospital's channel.
+ * not the doctor's). Only videos presented by Dr. Varadharajan himself are listed, and the
+ * UI labels them as published on the hospital's channel.
  *
  * Captions are the original text, whitespace collapsed and cut to ~200 characters.
  * To add a post: add it to instagram.json, save its cover as
@@ -96,15 +96,11 @@ export const doctorVideos = [
  'FDpyrlgc6-U',
 ];
 
-/** /watch-and-learn: treatment-related videos from the hospital channel (not of the doctor). */
-export const hospitalVideos = [
- 'rqkS7rmfIIU',
- 'rd8GwUuprjI',
- 'i9x8mau2kGY',
- 'Y6CPr4I4n0U',
- 'r40mrX_v4nE',
- 'z1lGbvJyKac',
-];
+/**
+ * /watch-and-learn: Dr. Varadharajan's own videos made with Iswarya Hospital, OMR (hospital channel).
+ * Per the doctor (23 Dec 2026), videos presented by other doctors are not listed anywhere on the site.
+ */
+export const hospitalVideos = ['i9x8mau2kGY', 'Y6CPr4I4n0U'];
 
 export const WATCH_PAGE_PATH = '/watch-and-learn';
 
@@ -116,7 +112,7 @@ export const treatmentSocial: Record<string, { instagram: string[]; youtube: str
  },
  'breast-cancer-surgeries': {
   instagram: ['DgMyZRdTOzs', 'DeCeHpWzbmD', 'DeE6lYhTYfS', 'DecNW9fz1pu', 'DfXEF4gjT_P', 'DeAIAEyT7ao'],
-  youtube: ['AO8RjQiKl6g', 'rqkS7rmfIIU'],
+  youtube: ['AO8RjQiKl6g'],
  },
  'breast-oncoplasty': {
   instagram: ['DeQYrX4huYf', 'DeE6lYhTYfS', 'DgMyZRdTOzs'],
@@ -124,7 +120,7 @@ export const treatmentSocial: Record<string, { instagram: string[]; youtube: str
  },
  'benign-breast-condition-surgery': {
   instagram: ['DeAIAEyT7ao', 'DeAF5T5zFTm', 'DeCeHpWzbmD'],
-  youtube: ['rd8GwUuprjI'],
+  youtube: [],
  },
  'gi-oncology': {
   instagram: ['Dbydq6xTFKA', 'Df6razBk2J3', 'DZ0Br6hTctH'],
@@ -148,7 +144,7 @@ export const treatmentSocial: Record<string, { instagram: string[]; youtube: str
  },
  'gynaecological-malignancies': {
   instagram: ['DZ0Br6hTctH'],
-  youtube: ['r40mrX_v4nE', 'z1lGbvJyKac', 'TrmAJ4fJVRA'],
+  youtube: [],
  },
  'thoracic-cancer': {
   instagram: ['DbfKHxHipHS', 'DZ0Br6hTctH'],
