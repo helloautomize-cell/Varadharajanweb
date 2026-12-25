@@ -151,6 +151,8 @@ const CROSS: Record<number, number[]> = {
  14: [1, 6, 8],
  15: [1, 16, 10],
  16: [1, 6, 15],
+ 17: [2, 3, 7, 9],
+ 18: [10, 6, 8],
 };
 
 export function siblingPillars(post: BlogPost): BlogPost[] {
