@@ -34,19 +34,8 @@ import a33 from './a33.json';
 import a34 from './a34.json';
 import a35 from './a35.json';
 import a36 from './a36.json';
-import a37 from './a37.json';
-import a38 from './a38.json';
-import a39 from './a39.json';
-import a40 from './a40.json';
-import a41 from './a41.json';
-import a42 from './a42.json';
-import a43 from './a43.json';
-import a44 from './a44.json';
-import a45 from './a45.json';
-import a46 from './a46.json';
-import a48 from './a48.json';
 
-/** December 2026 articles: lung and thoracic cancer, retroperitoneal tumours, benign breast conditions, gallbladder and bile duct cancer, pancreatic tumours and cysts, GIST and neuroendocrine tumours, hereditary cancer, and cancer surgery preparation. */
-const posts = [a01, a02, a03, a04, a05, a06, a07, a08, a09, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31, a32, a33, a34, a35, a36, a37, a38, a39, a40, a41, a42, a43, a44, a45, a46, a48];
+/** December 2026 articles: lung and thoracic cancer, retroperitoneal tumours, benign breast conditions, gallbladder and bile duct cancer, pancreatic tumours and cysts, and GIST and neuroendocrine tumours. */
+const posts = [a01, a02, a03, a04, a05, a06, a07, a08, a09, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31, a32, a33, a34, a35, a36];
 
 export default posts;
