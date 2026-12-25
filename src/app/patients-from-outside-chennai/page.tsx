@@ -61,7 +61,7 @@ const sections: { heading: string; body: string[] }[] = [
       'Scans such as CT, MRI or PET-CT, on CD or as shareable links',
       'Previous discharge summaries and operation notes, if any',
       'A list of medicines you currently take',
-      'Reports in any language are acceptable; consultations are in English, Tamil, Hindi, Telugu and Kannada.',
+      'Reports in any language are acceptable; consultations are in English, Tamil, Hindi and Kannada.',
     ],
   },
   {
