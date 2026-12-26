@@ -52,10 +52,10 @@ export function GET() {
     `# ${siteConfig.url}/llms.txt`,
     `# ${siteConfig.url}/llms-full.txt`,
     '',
-    ...aiCrawlers.flatMap((ua) => [`User-agent: ${ua}`, 'Allow: /', 'Disallow: /api/', '']),
+    ...aiCrawlers.flatMap((ua) => [`User-agent: ${ua}`, 'Allow: /', 'Disallow: /api/', 'Disallow: /*?_rsc=', '']),
     'User-agent: *',
     'Allow: /',
-    'Disallow: /api/',
+    'Disallow: /api/', 'Disallow: /*?_rsc=',
     '',
     `Sitemap: ${siteConfig.url}/sitemap.xml`,
   ];
