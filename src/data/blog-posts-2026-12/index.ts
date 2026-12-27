@@ -46,8 +46,20 @@ import a45 from './a45.json';
 import a46 from './a46.json';
 import a47 from './a47.json';
 import a48 from './a48.json';
+import a49 from './a49.json';
+import a50 from './a50.json';
+import a51 from './a51.json';
+import a52 from './a52.json';
+import a53 from './a53.json';
+import a54 from './a54.json';
+import a55 from './a55.json';
+import a56 from './a56.json';
+import a57 from './a57.json';
+import a58 from './a58.json';
+import a59 from './a59.json';
+import a60 from './a60.json';
 
-/** December 2026 articles: lung and thoracic cancer, retroperitoneal tumours, benign breast conditions, gallbladder and bile duct cancer, pancreatic tumours and cysts, GIST and neuroendocrine tumours, hereditary cancer (including genetic testing and risk-reducing surgery), and preparing for cancer surgery. */
-const posts = [a01, a02, a03, a04, a05, a06, a07, a08, a09, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31, a32, a33, a34, a35, a36, a37, a38, a39, a40, a41, a42, a43, a44, a45, a46, a47, a48];
+/** December 2026 articles: lung and thoracic cancer, retroperitoneal tumours, benign breast conditions, gallbladder and bile duct cancer, pancreatic tumours and cysts, GIST and neuroendocrine tumours, hereditary cancer (including genetic testing and risk-reducing surgery), preparing for cancer surgery, cancer diagnosis and staging, and cancer surgery in older and high-risk patients. */
+const posts = [a01, a02, a03, a04, a05, a06, a07, a08, a09, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24, a25, a26, a27, a28, a29, a30, a31, a32, a33, a34, a35, a36, a37, a38, a39, a40, a41, a42, a43, a44, a45, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60];
 
 export default posts;
