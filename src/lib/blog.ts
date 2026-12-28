@@ -1,5 +1,6 @@
 import rawPosts from '@/data/blog-posts.json';
 import decemberPosts from '@/data/blog-posts-2026-12';
+import sentinelNodeUpdate from '@/data/blog-post-updates/sentinel-lymph-node-biopsy-breast-cancer.json';
 import type { AnswerIconName } from '@/components/answers/AnswerIcon';
 
 export type BlogBlock =
@@ -44,8 +45,13 @@ export interface BlogPost {
  dateModified?: string;
 }
 
+/** Revised versions of earlier articles; each replaces the original with the same slug. */
+const updatedPosts = new Map(
+ ([sentinelNodeUpdate] as unknown as BlogPost[]).map((p) => [p.slug, p])
+);
+
 export const posts = [
- ...(rawPosts as BlogPost[]),
+ ...(rawPosts as BlogPost[]).map((p) => updatedPosts.get(p.slug) ?? p),
  ...(decemberPosts as unknown as BlogPost[]),
 ];
 

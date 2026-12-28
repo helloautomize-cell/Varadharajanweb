@@ -1,0 +1,205 @@
+{
+ "slug": "sentinel-lymph-node-biopsy-breast-cancer",
+ "type": "support",
+ "cluster": 2,
+ "category": "Breast Cancer & Oncoplastic Surgery",
+ "title": "Sentinel Lymph Node Biopsy in Breast Cancer",
+ "seoTitle": "Sentinel Lymph Node Biopsy | Dr Varadharajan V",
+ "description": "Sentinel node biopsy checks whether breast cancer has spread to the armpit by removing only the first few nodes. Learn how it works and why it lowers.",
+ "readTime": "4 min read",
+ "primaryKeyword": "sentinel lymph node biopsy",
+ "secondaryKeywords": [],
+ "about": {
+  "t": "MedicalProcedure",
+  "n": "Sentinel lymph node biopsy"
+ },
+ "imageAlt": "Patient speaking with a surgeon beside a hospital bed before biopsy",
+ "quickAnswer": "SLNB uses a dye, a radioactive tracer or both to identify the sentinel nodes. These are removed and examined. If they show no cancer, further node removal is usually not needed. If cancer is found, the team decides whether more surgery, radiation or other treatment is required. SLNB is standard for most early breast cancers with no obviously enlarged nodes. Some people with small, low-risk cancers may not need it.",
+ "body": [
+  {
+   "t": "p",
+   "text": "Sentinel lymph node biopsy (SLNB) is a procedure to check whether breast cancer has spread to the lymph nodes in the armpit. Instead of removing many nodes, the surgeon finds and removes the first one to three nodes that drain the breast, called sentinel nodes. If these are free of cancer, the rest are usually left alone, which lowers the risk of arm swelling (lymphedema)."
+  },
+  {
+   "t": "h2",
+   "text": "Why Are Lymph Nodes Checked?"
+  },
+  {
+   "t": "p",
+   "text": "Lymph nodes are often the first place breast cancer spreads. Knowing whether nodes are involved helps:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Stage the cancer accurately",
+    "Decide on chemotherapy, radiation or hormone treatment",
+    "Plan further surgery if needed"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "How Is SLNB Done?"
+  },
+  {
+   "t": "ol",
+   "items": [
+    "A blue dye, a radioactive tracer or both are injected near the tumour or nipple",
+    "The tracer travels to the sentinel nodes",
+    "During surgery, the surgeon locates the coloured or radioactive nodes",
+    "One to three nodes are usually removed through a small cut in the armpit",
+    "Nodes are examined by a pathologist"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "It is often done at the same time as lumpectomy or mastectomy."
+  },
+  {
+   "t": "h2",
+   "text": "SLNB vs Axillary Lymph Node Dissection"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "SLNB: removes a few nodes, lower risk of lymphedema, quicker recovery",
+    "Axillary dissection: removes many nodes, higher risk of arm swelling and stiffness, used when nodes are clearly involved"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Who Is Suitable for SLNB?"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Early breast cancer",
+    "No obviously enlarged or cancerous nodes on exam or imaging",
+    "Some patients after chemotherapy, depending on response"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Does Everyone Need a Sentinel Node Biopsy?"
+  },
+  {
+   "t": "p",
+   "text": "Not always. An updated guideline from the American Society of Clinical Oncology (ASCO, 2025) advises against routine sentinel node biopsy for some people with small, low-risk breast cancers. This applies only when all of these are true:"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "You are past menopause and aged 50 or over",
+    "The cancer is 2 cm or smaller and grade 1 or 2",
+    "It is hormone receptor-positive and HER2-negative",
+    "An ultrasound of the armpit before surgery shows no suspicious nodes",
+    "You are having breast-conserving treatment (lumpectomy)"
+   ]
+  },
+  {
+   "t": "p",
+   "text": "Two large studies, SOUND and INSEMA, found similar results in selected patients with and without armpit surgery. Leaving out the biopsy also means less information about the lymph nodes, which can affect decisions about radiation and medicines. Your team should discuss this with you before surgery. If you do not meet all of these points, sentinel node biopsy is still commonly advised."
+  },
+  {
+   "t": "h2",
+   "text": "What Are the Risks?"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Mild pain or numbness in the armpit",
+    "Temporary blue discolouration of skin or urine from the dye",
+    "Rare allergic reaction to dye",
+    "Small risk of lymphedema, much lower than with full dissection",
+    "Fluid collection (seroma)"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Recovery"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "Most people return to light activities within days",
+    "Gentle arm exercises help prevent stiffness",
+    "Watch for swelling, redness or fever"
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Key Takeaways"
+  },
+  {
+   "t": "ul",
+   "items": [
+    "SLNB removes only the first few nodes.",
+    "It accurately stages most early breast cancers.",
+    "It lowers the risk of lymphedema.",
+    "Dye or tracer helps find the nodes.",
+    "Results guide further treatment."
+   ]
+  },
+  {
+   "t": "h2",
+   "text": "Final Thoughts"
+  },
+  {
+   "t": "p",
+   "text": "Sentinel node biopsy is a major advance that spares many women from extensive armpit surgery. Understanding it can ease anxiety before your operation. For breast cancer surgery planning, you can consult Dr. Varadharajan, a surgical oncologist in Chennai."
+  }
+ ],
+ "faqs": [
+  {
+   "q": "What is a sentinel lymph node?",
+   "a": "It is the first lymph node or group of nodes that drains fluid from the breast. If cancer spreads, it is likely to reach these nodes first."
+  },
+  {
+   "q": "Is sentinel node biopsy painful?",
+   "a": "It is done under anaesthesia during breast surgery. Afterwards, mild pain or numbness in the armpit is common and usually improves within weeks."
+  },
+  {
+   "q": "What happens if the sentinel node has cancer?",
+   "a": "Your team will decide whether more nodes need removal, or if radiation and other treatments are enough. Many women with limited node involvement can avoid full dissection."
+  },
+  {
+   "q": "Why does my urine look blue after surgery?",
+   "a": "Blue dye used to find sentinel nodes can pass into the urine and make it blue or green for a day or two. This is harmless."
+  },
+  {
+   "q": "Does SLNB cause lymphedema?",
+   "a": "The risk is much lower than with full axillary dissection, but it is not zero. Arm care and early reporting of swelling help."
+  },
+  {
+   "q": "Can SLNB be done after chemotherapy?",
+   "a": "In some cases, yes. The decision depends on node status before and after chemotherapy. Your surgical team will explain if it applies to you."
+  }
+ ],
+ "suggested": [
+  "Lumpectomy vs Mastectomy: How to Decide",
+  "Recovery After Breast Cancer Surgery and Lymphedema Care",
+  "What Is Oncoplastic Breast Surgery?",
+  "Breast Cancer Screening: Self-Exam and Mammogram",
+  "Breast Cancer and Oncoplastic Surgery: What to Know"
+ ],
+ "citations": [
+  {
+   "name": "NCI: Sentinel Lymph Node Biopsy",
+   "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/sentinel-lymph-node-biopsy"
+  },
+  {
+   "name": "NCI: Axillary Lymph Node Dissection",
+   "url": "https://www.cancer.gov/publications/dictionaries/cancer-terms/def/axillary-lymph-node-dissection"
+  },
+  {
+   "name": "NCI: Lymphedema (PDQ)",
+   "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/lymphedema/lymphedema-pdq"
+  },
+  {
+   "name": "Park KU, et al. Sentinel lymph node biopsy in early-stage breast cancer: ASCO guideline update. J Clin Oncol. 2025",
+   "url": "https://ascopubs.org/doi/10.1200/JCO-25-00099"
+  }
+ ],
+ "wordCount": 771,
+ "datePublished": "2026-10-04",
+ "dateModified": "2026-12-28"
+}
