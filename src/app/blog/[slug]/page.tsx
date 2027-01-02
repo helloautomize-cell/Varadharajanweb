@@ -28,6 +28,7 @@ import Location from '@/components/Location';
 import LinkedText, { type LinkTracker } from '@/components/blog/LinkedText';
 import AuthorBox from '@/components/blog/AuthorBox';
 import VesselDiagram from '@/components/blog/VesselDiagram';
+import MidCta from '@/components/blog/MidCta';
 import { PostHeroIcon } from '@/components/blog/PostIconVisual';
 
 export const dynamicParams = false;
@@ -456,6 +457,22 @@ export default async function BlogPostPage({
       }
      });
      pushSection();
+     // One booking prompt after the "who / symptoms / when" section, or the
+     // middle one; very long posts get a second near the two-thirds mark.
+     {
+      const heads = post.body.filter((b) => b.t === 'h2').map((b) => (b as { text: string }).text);
+      const off = sections.length - heads.length; // intro section(s) before first h2
+      if (heads.length >= 4) {
+       const hit = heads.findIndex((h) => /who (needs|should|is)|symptom|sign|when (to|should)|eligib|diagnos/i.test(h));
+       const fallback = heads.length >= 12 ? Math.floor(heads.length / 3) : Math.floor(heads.length / 2) - 1;
+       const a = (hit >= 1 && hit <= heads.length * 0.5 ? hit : fallback) + off;
+       sections[a]?.nodes.push(<MidCta key="midcta-a" topic={post.title} />);
+       if (heads.length >= 12) {
+        const b = Math.floor((heads.length * 2) / 3) + off;
+        if (b - a > 3) sections[b]?.nodes.push(<MidCta key="midcta-b" topic={post.title} second />);
+       }
+      }
+     }
      return sections.map((s, i) => (
       <section
        key={i}
